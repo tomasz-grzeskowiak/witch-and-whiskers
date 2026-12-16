@@ -47,7 +47,26 @@ ok(seenRooms.size === 21, `all rooms come up across seeds (${seenRooms.size})`);
 {
   const G = E.newRun(E.newMeta(), seeded(3)); const old = E.pack(G); old.v = 3; delete old.rooms; delete old.room; old.foes = [{ id: 9, k: 'shadow_witch', x: 5, y: 4, hp: 50, max: 120, tm: 0 }]; old.floor = 9;
   const U = E.upgrade(E.unpack(G.meta, JSON.parse(JSON.stringify(old)), seeded(4)));
-  ok(U.v === 4 && U.rooms.length === 10 && U.foes[0].k === 'grimble' && U.room === 'heart', 'old save upgraded to rooms');
+  ok(U.v === 5 && U.daily === '' && U.rooms.length === 10 && U.foes[0].k === 'grimble' && U.room === 'heart', 'old save upgraded to rooms');
+}
+// the Daily Cellar: the same for everybody on one day, whatever they did before and whatever they own
+{
+  const lay = G => JSON.stringify([G.room, G.block, G.haz, G.items.map(o => [o.k, o.x, o.y]), G.foes.map(e => [e.k, e.x, e.y]), G.stairs]);
+  const rich = E.newMeta(); Object.assign(rich, { perks: { hat: 5, broom: 2, flask: 2, claws: 2 }, deaths: 9, bond: 200, cat: 'hunter' });
+  const A = E.newRun(E.newMeta(), seeded(11), '2026-12-16'), B = E.newRun(rich, seeded(99), '2026-12-16');
+  ok(JSON.stringify(A.rooms) === JSON.stringify(B.rooms), 'daily: same route for everybody');
+  ok(lay(A) === lay(B), 'daily: same first floor for everybody');
+  ok(A.max === E.DAILY_HP && B.max === E.DAILY_HP && B.dmg === 2 && B.pot === 1 && B.catDmg === 1, 'daily: upgrades are left at home');
+  for (let i = 0; i < 25; i++) E.act(B, 'wait');   // B plays differently before going down
+  A.state = B.state = 'play'; E.descend(A); E.descend(B);
+  ok(lay(A) === lay(B), 'daily: the next floor is the same however you played');
+  const C = E.newRun(E.newMeta(), seeded(11), '2026-12-17');
+  ok(JSON.stringify(C.rooms) !== JSON.stringify(A.rooms) || lay(C) !== lay(A), 'daily: another day, another cellar');
+  const m = E.newMeta(), D = E.newRun(m, seeded(1), '2026-12-16'); D.hp = 1; D.foes = [{ id: 50, k: 'giant_rat', x: D.p.x + 1, y: D.p.y, hp: 9, max: 9, tm: 0 }];
+  for (let i = 0; i < 20 && D.state === 'play'; i++) E.act(D, 'wait');
+  ok(D.state === 'dead' && m.deaths === 0 && m.lives === 9, 'daily: a defeat costs Whiskers no life');
+  const P = E.upgrade(E.unpack(m, JSON.parse(JSON.stringify(E.pack(D)))));
+  ok(P.daily === '2026-12-16' && P.pk('hat') === 0, 'daily: a saved daily stays a daily');
 }
 // the endings: charms, hexes, balance, and balance with the whole Grimoire
 {

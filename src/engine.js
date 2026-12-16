@@ -85,21 +85,29 @@ function newMeta() { return { coins: 0, perks: {}, deaths: 0, lives: 9, nights: 
 // The bond grows with every floor and every kill the cat makes. It unlocks a character for the cat.
 const BOND = [12, 60, 160], ROLES = ['hunter', 'thief', 'lazy'];
 const bondLevel = meta => BOND.filter(n => (meta.bond || 0) >= n).length;
-const role = (G, k) => G.meta.cat === k ? bondLevel(G.meta) : 0;
+const role = (G, k) => !G.daily && G.meta.cat === k ? bondLevel(G.meta) : 0;
 
 // A run can be stored as plain data and picked up later
 const pack = ({ meta, rnd, pk, ev, ...data }) => data;
-const unpack = (meta, data, rnd = Math.random) => ({ ...data, meta, rnd, pk: k => meta.perks[k] || 0, ev: [] });
+const unpack = (meta, data, rnd = Math.random) => ({ ...data, meta, rnd, pk: perksOf(meta, data.daily), ev: [] });
 
-function newRun(meta, rnd = Math.random) {
-  const pk = k => meta.perks[k] || 0;
-  const max = 9 + 2 * pk('hat') + Math.min(9, meta.deaths);
+// The Daily Cellar: one expedition a day, the same for everybody. Its route and every floor come from the date,
+// nobody brings upgrades, skills or a trained cat, and Whiskers does not spend a life when it ends.
+const seeded = s => () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const dayHash = d => { let h = 2166136261; for (const c of 'cellar:' + d) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h | 0; };
+const DAILY_HP = 12;
+const perksOf = (meta, daily) => daily ? () => 0 : k => meta.perks[k] || 0;
+function newRun(meta, rnd = Math.random, daily = '') {
+  const pk = perksOf(meta, daily);
+  const max = daily ? DAILY_HP : 9 + 2 * pk('hat') + Math.min(9, meta.deaths);
   const G = {
     meta, rnd, pk, floor: 0, hp: max, max, dmg: 2 + pk('broom'), catDmg: 1 + pk('claws'),
     pot: 1 + pk('flask'), earned: 0, boons: {}, cd: { fire: 0, swap: 0, nip: 0, item: 0 }, passive: '', active: '', past: [], find: null, kills: 0, hits: 0,
-    ev: [], log: [], state: 'play', v: 4, shield: 0, rage: 0, swings: 0, id: 3, turn: 0, met: [], event: null,
+    ev: [], log: [], state: 'play', v: 5, daily, shield: 0, rage: 0, swings: 0, id: 3, turn: 0, met: [], event: null,
   };
+  if (daily) { G.seed = dayHash(daily); G.rnd = seeded(G.seed); }
   G.rooms = planRooms(G);
+  if (daily) G.rnd = rnd;
   descend(G);
   return G;
 }
@@ -164,7 +172,12 @@ function addFoe(G, k, x, y, hp) {
 }
 const dmgOf = e => FOES[e.k].dmg + (e.plus || 0);
 
+// In the Daily Cellar each floor is built from the date and the floor number, so it does not matter how you played before
 function descend(G) {
+  if (!G.daily) return build(G);
+  const keep = G.rnd; G.rnd = seeded(G.seed + 7919 * (G.floor + 1)); build(G); G.rnd = keep;
+}
+function build(G) {
   G.floor++; G.marks = []; G.stun = 0; G.immune = 0; G.foes = []; G.items = []; G.lm = null;
   const R = roomOf(G); G.room = G.rooms[G.floor]; G.boss = R.t !== 'x';
   const n = G.boss ? 5 : 9 + ri(G, 5), first = G.floor === 1;
@@ -292,7 +305,7 @@ function hurt(G, n, e, who) {
   if (G.rage && b(G, 'blood') === 1) G.rage--;
   G.hp -= n; G.ev.push({ t: 'num', x: G.p.x, y: G.p.y, n: -n, c: 'me', id: 1 }); say(G, e ? 'ouch' : 'spell', e ? [e.k, n] : [who, n]);
   if (e && b(G, 'thorns')) hit(G, e, b(G, 'thorns'), 'thorns');
-  if (G.hp <= 0 && G.state === 'play') { G.hp = 0; G.state = 'dead'; G.meta.deaths++; G.meta.lives--; if (G.meta.lives <= 0) { G.meta.lives = 9; G.meta.nights++; } }
+  if (G.hp <= 0 && G.state === 'play') { G.hp = 0; G.state = 'dead'; if (!G.daily) { G.meta.deaths++; G.meta.lives--; if (G.meta.lives <= 0) { G.meta.lives = 9; G.meta.nights++; } } }
   return true;
 }
 function kick(G, x, y, who) {
@@ -704,6 +717,8 @@ function upgrade(G) {
     const bk = G.foes.find(e => FOES[e.k].boss), r = bk && Object.keys(ROOMS).find(k => ROOMS[k].boss === bk.k);
     if (r) { const i = G.rooms.indexOf(r); if (i > 0) [G.rooms[i], G.rooms[G.floor]] = [G.rooms[G.floor], G.rooms[i]]; else G.rooms[G.floor] = r; G.room = r; }
   }
+  // version 5: the Daily Cellar. Every run from before is an ordinary one.
+  if (G.v === 4) { G.v = 5; G.daily = ''; }
   return G;
 }
 function takeBoon(G, k) { G.boons[k] = b(G, k) + 1; if (k === 'heart') { G.max += 3; G.hp += 3; } }
@@ -755,4 +770,4 @@ function settle(G, i) {
 }
 const perkCost = (meta, k) => PERKS[k][meta.perks[k] || 0];
 function buy(meta, k) { const c = perkCost(meta, k); if (c === undefined || meta.coins < c) return false; meta.coins -= c; meta.perks[k] = (meta.perks[k] || 0) + 1; return true; }
-if (typeof module !== 'undefined') module.exports = { newMeta, newRun, act, offer, takeBoon, buy, perkCost, PERKS, BOONS, descend, canCast, field, foeAt, solid, water, FOES, meet, settle, canTake, pack, unpack, ROLES, BOND, bondLevel, ending, CHARMS, HEXES, upgrade, goOn, USE, WEAR, DIRS, man, cheb, ROOMS, planRooms, STRANGERS, boxAt, DIARY, LAST };
+if (typeof module !== 'undefined') module.exports = { seeded, dayHash, DAILY_HP, newMeta, newRun, act, offer, takeBoon, buy, perkCost, PERKS, BOONS, descend, canCast, field, foeAt, solid, water, FOES, meet, settle, canTake, pack, unpack, ROLES, BOND, bondLevel, ending, CHARMS, HEXES, upgrade, goOn, USE, WEAR, DIRS, man, cheb, ROOMS, planRooms, STRANGERS, boxAt, DIARY, LAST };

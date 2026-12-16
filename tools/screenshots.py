@@ -40,7 +40,8 @@ for name, (pre, js, (w, h)) in shots.items():
     prof = tmp / f'prof-{name}'; shutil.rmtree(prof, ignore_errors=True)
     subprocess.run([chrome, '--headless=new', '--disable-gpu', '--hide-scrollbars', '--allow-file-access-from-files', f'--user-data-dir={prof}', f'--window-size={max(w, 600)},{h}', '--virtual-time-budget=6000', f'--screenshot={out / (name + ".png")}', url], capture_output=True, timeout=90)
     png = out / (name + '.png')
-    # pixel art survives 256 colours well, and the files get three times smaller
-    Image.open(png).convert('RGB').crop((0, 0, w, h)).quantize(256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(png, optimize=True)
+    # pixel art survives 256 colours well, and the files get three times smaller; octree keeps small bright
+    # colours (a purple bat on a brown floor) that median cut merges into grey
+    Image.open(png).convert('RGB').crop((0, 0, w, h)).quantize(256, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE).save(png, optimize=True)
     print('wrote', png.relative_to(root))
 shutil.rmtree(tmp, ignore_errors=True)

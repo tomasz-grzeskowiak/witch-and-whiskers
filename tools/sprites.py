@@ -49,13 +49,6 @@ SHEETS = {
         ("mama", P), ("mama_brew", P), ("mama_laugh", P), ("mama_book", P),
         ("nana", P), ("nana_jar", P), ("nana_stir", P), ("nana_think", P),
     ],
-    # Optional: the monsters of the first version, redrawn in the style of the sheets above.
-    # Until this file exists the old sprites stay. See docs/ART.md for how to make it.
-    "sheet-06-classic-monsters.png": [
-        ("mouse", (32, (20, 16))), ("green_slime", (32, (22, 18))), ("small_bat", (32, (26, 18))), ("red_spider", (32, (26, 20))),
-        ("green_mushroom", M), ("giant_rat", (32, (28, 22))), ("skeleton", B), ("skeleton_bones", (32, (26, 14))),
-        ("mimic_book", M), ("will_o_wisp", (32, (22, 24))), ("armored_spider", (32, (28, 22))), ("snapdragon", M),
-    ],
 }
 # small sprites for the board, made from the big portraits
 SMALL = {"elis": "elis_front", "elis_cast": "elis_cast_s", "mama": "mama_small", "nana": "nana_small"}

@@ -18,18 +18,8 @@ The board draws every creature at double size on a soft shadow, and lets it brea
 - One character per cell, centred, feet on the same line, nothing touching the cell borders, no text, no shadows on the background.
 - Elisabeth: young, dark blonde hair, brown eyes, purple outfit and big hat. Mama: short dark brown hair, emerald, cream and brown. Nana: **red hair**, blue eyes, copper and burgundy (never the grey-haired grandma sprite). Whiskers: black cat with bright eyes.
 
-## Still to redraw: the classic monsters
+## Drawn in code
 
-Ten monsters and the bones come from the first version of the game. They are fine, but simpler than the household monsters. A sheet called `assets/raw/sheet-06-classic-monsters.png` replaces them as soon as it exists; the cells, left to right, top to bottom:
+Some sprites are drawn in code instead, with filled shapes, shading from the top left and the same dark outline: `tools/drawn.py` draws Grimble, Professor Patchwork and the snapdragon (with a second frame, jaws open), and `tools/drawn_classic.py` draws the ten classic monsters of the first version and the skeleton's bones. Each of them got a face with a mood and one cosy detail, so they belong with the household monsters: a crumb of cheese for the mouse, a red knitted scarf for the skeleton, a knitted jumper and a bobble hat for the armoured spider, a bookmark for a tongue for the hungry book.
 
-| Row | Cells |
-|---|---|
-| 1 | mouse, green slime, small bat, red spider |
-| 2 | green mushroom, giant rat, skeleton, a pile of skeleton bones |
-| 3 | hungry book with teeth, will-o'-wisp (blue flame with a face), armoured spider in knitted armour, snapdragon (a biting flower in a pot) |
-
-A prompt that worked for the other sheets, adapted:
-
-> Pixel art sprite sheet, 4 columns by 3 rows, 12 cute cosy fantasy cellar monsters for a children's storybook game, each centred in its own cell on a flat pure magenta #FF00FF background, chunky 32-pixel style scaled up, dark plum outline, light from the top left, warm palette. Row 1: a small grey mouse, a green jelly slime, a small purple bat, a red spider. Row 2: a green spotted mushroom with a face, a big grumpy grey rat, a friendly skeleton, a neat pile of skeleton bones. Row 3: a red book with teeth and one eye, a blue will-o'-wisp flame with a little face, a spider wearing knitted armour, a snapdragon flower with teeth in a clay pot. No text, no background details, no shadows.
-
-Then run `python tools/sprites.py`, look at the result in `assets/sprites/`, and `python tools/build.py --atlas`.
+`python tools/drawn.py` writes all of them and runs after `tools/sprites.py`, so a drawn sprite replaces a cut one with the same name. Then `python tools/build.py --atlas`.

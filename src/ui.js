@@ -70,7 +70,7 @@ const NAMES={mouse:['Mouse','Weak and jumpy. Mostly here for the jam.'],
   grimble:['Grimble','The Lord of Mischief. Blinks around, burns the red tiles and borrows a trick from every boss you met on the way.'],
   storm:['Lightning','Bottled weather, unbottled.']};
 const SPR={snapdragon:'red_mushroom',dust_puff:'dust_bunny',mirror_witch:'elis_walk'};
-const sk=k=>k==='snapdragon'&&F.snapdragon?k:SPR[k]||k; // a drawn snapdragon wins over the red mushroom, once there is one
+const sk=k=>k==='snapdragon'&&F.snapdragon?k:SPR[k]||k; // the drawn snapdragon (tools/drawn.py); the red mushroom only if it is missing
 const PROPER=['slime_king','spider_queen','skeleton_king','patchwork','grimble','kevin'];
 const nm=k=>NAMES[k][0];
 const the=k=>k==='bomb'?'the bomb':PROPER.includes(k)?nm(k):'the '+nm(k).toLowerCase();
@@ -294,7 +294,8 @@ function draw(now=performance.now()){
     else{let x=f.x,y=f.y;if(f.from){x=f.from[0]+(f.x-f.from[0])*Math.min(1,t*1.6);y=f.from[1]+(f.y-f.from[1])*Math.min(1,t*1.6)}spr(f.k,x,y-.2,{a:1-t*t,s:1+t*.5,img:f.img})}}
 }
 const SNACK={mushrooms:'healing',bakery:'teapot',moon:'sparkle',cats:'fish'};
-const frame=e=>{const k=sk(e.k);if(e.k==='pot_crab')return e.flip?'pot_crab_act':k;return (e.act||e.shy||e.loot)&&F[k+'_act']?k+'_act':k};
+const frame=e=>{const k=sk(e.k);if(e.k==='pot_crab')return e.flip?'pot_crab_act':k;if(e.k==='snapdragon'&&F.snapdragon_act)return Math.abs(G.p.x-e.x)+Math.abs(G.p.y-e.y)<=2?'snapdragon_act':k; // jaws open as a warning one step before it can bite
+  return (e.act||e.shy||e.loot)&&F[k+'_act']?k+'_act':k};
 let leap=0;
 const x0=(o,now)=>o.lit&&!calm?o.x+.03*Math.sin(now/25):o.x;
 const loop=n=>{draw(n);requestAnimationFrame(loop)};

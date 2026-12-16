@@ -1,33 +1,80 @@
 # Witch & Whiskers: Nine Lives Below
 
-A cosy, funny, turn-based mini-roguelike in pixel art. Elisabeth, a little witch, and her mischievous black cat Whiskers chase Grimble, a small chaos creature who stole the Family Grimoire, through the magical cellar under the family kitchen. The cellar rearranges itself every time. When Elisabeth is defeated, Whiskers spends one of his nine lives to bring her home.
-
 *One little witch. One mischievous cat. Nine lives. Endless trouble.*
 
-![The kitchen on the title screen](docs/screenshots/title.png)
+A cosy, funny, turn-based mini-roguelike in pixel art. Elisabeth, a little witch in training, and her black cat Whiskers chase Grimble, a small chaos creature who stole the Family Grimoire, through the magical cellar under the family kitchen. The cellar rearranges itself every time you go down. When Elisabeth is defeated, Whiskers spends one of his nine lives to bring her home, and she tries again a little stronger.
 
-## Play
+**Play it in your browser: [tomasz-grzeskowiak.github.io/witch-and-whiskers](https://tomasz-grzeskowiak.github.io/witch-and-whiskers/)**. No install, no account, works on a phone.
 
-**Play online: https://tomasz-grzeskowiak.github.io/witch-and-whiskers/**
+[![Publish the game](https://github.com/tomasz-grzeskowiak/witch-and-whiskers/actions/workflows/pages.yml/badge.svg)](https://github.com/tomasz-grzeskowiak/witch-and-whiskers/actions/workflows/pages.yml)
+![One HTML file](https://img.shields.io/badge/build-one%20HTML%20file-8a4f7d)
+![No dependencies](https://img.shields.io/badge/runtime%20dependencies-none-6b8e23)
+[![MIT License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-Or open `dist/index.html` in a browser. It is one file and needs no server. Progress is saved in that browser only.
+![The kitchen, the family's home base, with Mama, Nana, Elisabeth, Whiskers and the trophies from the cellar](docs/screenshots/kitchen.png)
 
-Arrows or WASD move and attack, 1 to 3 cast spells, 4 drinks a potion, 5 uses an item, Space waits. On a phone, tap the board in the direction you want to go.
+## The story
+
+Elisabeth lives with Mama, Nana and Whiskers. The house has three rules: never mix potions without permission, never feed magical creatures after midnight, and **never go into the cellar without permission**.
+
+One evening Nana is making plum jam. Whiskers knocks an old jar off the top shelf, and out pops Grimble: small, purple, glowing eyes, very bored. He grabs the Family Grimoire, giggles, and dives into the cellar. Whiskers goes after him. So does Elisabeth.
+
+Why was Grimble in a jar? Who made him? And why is the cellar so much bigger than the house? The answers are on the nine Grimoire pages scattered in the cellar, in the memories after each boss, and in the stories by the kitchen fire.
 
 ## What is in the game
 
-- A seeded cellar: 9 floors picked from 20 themed rooms (15 to explore, 4 boss rooms, and the Heart Beneath the House), each with its own look, monsters and tricks: storms, striking clocks, darkness, mirrors
-- 16 kinds of monsters, among them six household ones (Grumpy Jam, Sock Goblin, Dust Bunny, Towel Ghost, Angry Teapot, Pot Crab), 4 bosses (3 per attempt) and Grimble, who borrows their tricks
-- A cat with a mind of his own, whose character the player chooses
-- Charms and hexes: a gentle and a mighty side for the broom and each of the three spells, with different colours
-- 12 odd items in two slots, from duck boots to a love letter for monsters
-- Lava, water, jam, bombs and breakable jars
-- The kitchen as a home base: Mama and Nana teach upgrades, Whiskers' basket, the bestiary, trophies, fireside stories
-- The Family Grimoire in nine pages, nine strangers on the stairs and four endings, one of them secret
+| | |
+|---|---|
+| **A cellar that is never the same** | Every attempt builds 9 floors from 20 themed rooms: 5 of 15 rooms to explore, 3 of 4 boss rooms on floors 3, 5 and 7, and Grimble's room on floor 9. Each room has its own colours, monsters and tricks: lightning every fourth turn, clocks that stop time, a cave lit only by the candles you light, mirrors that copy your steps |
+| **Household monsters** | Grumpy Jam, Sock Goblin, Dust Bunny, Towel Ghost, Angry Teapot and Pot Crab, next to bats, spiders, skeletons and hungry books. Each one plays differently: the goblin steals your coins and runs, the crab has to be flipped, the dust bunny splits in two |
+| **Bosses who talk back** | King Jellybelly, Queen Silka, King Rattlebones and Professor Patchwork, a teddy bear sewn together from failed experiments. Grimble borrows a trick from every boss you met on the way |
+| **A cat with a mind of his own** | Whiskers hunts, naps, gets scared and sulks by himself. Swap places with him, or throw Catnip and he knocks monsters into lava, water or jam. Choose his character as your bond grows |
+| **Gentle or mighty magic** | The broom and each of the three spells have a charm side (heal, shield, protect) and a hex side (burn, stun, blast). What you pick changes your colours, and the ending |
+| **The kitchen** | A painted home base you can click: Mama and Nana teach permanent upgrades, Whiskers' basket, the Grimoire, a bestiary, a trophy shelf that fills the picture with things brought home, family stories by the fire |
+| **Nine strangers on the stairs** | A wizard, a merchant, a ghost, a raven, a lost knight, a bard, a fortune teller, a blacksmith who knits, and a very slow tortoise |
+| **Four endings** | The Little Witch, The Mighty Witch, The Wise Witch, and a secret one for those who find the whole Grimoire |
 
-Everything in detail: [docs/GAME_DESIGN.md](docs/GAME_DESIGN.md).
+<table>
+<tr>
+<td><img src="docs/screenshots/board.png" alt="Nana's Jam Pantry: jam on the floor, breakable jars, a grumpy jam and rats"></td>
+<td><img src="docs/screenshots/grimble.png" alt="The Heart Beneath the House: the final fight with Grimble"></td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/boss.png" alt="Professor Patchwork introduces himself before the fight"></td>
+<td><img src="docs/screenshots/stranger.png" alt="Madame Opaline, the fortune teller, offers a fortune or a look at the next rooms"></td>
+</tr>
+</table>
 
-![On the board](docs/screenshots/board.png)
+## How to play
+
+You act once, then Whiskers, then the monsters. Nothing moves while you think.
+
+| Key | Action |
+|---|---|
+| Arrows or WASD | Move. Walk into a monster to hit it with your broom |
+| 1, 2, 3 | Flame, Swap, Catnip |
+| 4 | Drink a potion |
+| 5 | Use your item |
+| Space | Wait a turn |
+| Phone | Tap the board in the direction you want to go |
+
+Red tiles will be hit right after your next move: step off them. Everything on the board explains itself when you point at it, and new things get a short tip the first time they appear. There is a "Reduce motion" option on the How to play screen.
+
+Progress is saved in your browser after every move.
+
+<img src="docs/screenshots/phone.png" alt="The kitchen on a phone" width="260">
+
+## How it is made
+
+- **Vanilla JavaScript, no framework, no runtime dependencies.** The whole game, with its sprites, the kitchen picture and the music, is built into a single 600 KB HTML file that also works offline from disk.
+- **Rules and drawing are separate.** `src/engine.js` holds only the rules and runs in Node as well as in the browser. Every event goes through one function, `say()`, and the texts live in `src/ui.js`.
+- **Seeded generation.** The route through the cellar and every floor come from the attempt's seed, so the same seed always gives the same game. `tests/check_rooms.js` builds 400 routes and checks that no room repeats, that bosses and Grimble are on the right floors, and that the stairs, every monster and every breakable jar can be reached.
+- **Balance by bot.** `tools/bot.js` plays 150 players' worth of attempts in a few seconds. With the current numbers, half of them win after 3 defeats or fewer, which is the target: hard enough to need the cat's nine lives, never stuck.
+- **Pixel art pipeline.** `tools/sprites.py` cuts AI-generated sprite sheets into clean 32 x 32 and 48 x 48 sprites (background removal, loose speck cleanup, downscale, 20-colour palette); `tools/drawn.py` draws Grimble and Professor Patchwork in code; `tools/build.py` packs everything into one atlas and one HTML file.
+- **Saves that never break.** Old saves are upgraded step by step when the game changes (the save format is on version 4), and progress is never deleted.
+- **Published by GitHub Actions.** Every push to `main` runs the room checks and publishes `dist/` on GitHub Pages.
+
+The full game design document, with every room, monster, item and number: [docs/GAME_DESIGN.md](docs/GAME_DESIGN.md).
 
 ## Project structure
 
@@ -42,6 +89,7 @@ tools/sprites.py  cuts the sheets in assets/raw into sprites and the kitchen pic
 tools/drawn.py    draws Grimble and Professor Patchwork in code
 tools/build.py    puts everything into dist/index.html
 tools/bot.js      a bot that plays many games, to check the balance
+tools/screenshots.py  retakes the README screenshots with headless Chrome
 tests/            room checks (Node) and browser tests (Playwright)
 docs/             game design document, screenshots
 dist/index.html   the finished game
@@ -58,6 +106,8 @@ node tests/check_rooms.js        # every route and floor is valid, 400 seeds
 python tests/test_items_diary.py # browser test (pip install playwright, uses your Chrome)
 ```
 
+Open `dist/index.html#dev` to get a `DEV` object in the browser console (`DEV.G` is the running game).
+
 | To change | Look in |
 |---|---|
 | Health, damage and coins of monsters | `FOES` in `src/engine.js` |
@@ -68,10 +118,10 @@ python tests/test_items_diary.py # browser test (pip install playwright, uses yo
 | Colours of the page | `:root` in `src/index.html` |
 | The tune | `TUNE` and `BASS` in `src/ui.js` |
 
-## Balance
-
-The rules do not draw anything, so a bot can play whole games in a moment. With the current numbers, half of 150 simulated players win after 3 defeats or fewer, and most defeats happen at the bosses on floors 3, 5 and 7. A person plays differently, so real play testing still matters.
-
 ## Credits
 
-Idea and game design direction: Tomasz Grześkowiak. Code and texts were written with Claude. Most sprites and the kitchen picture were made with an AI image generator and reduced to 32 x 32 (or 48 x 48) pixels; the broom, Grimble and Professor Patchwork were drawn in code. Fonts: Pixelify Sans and Atkinson Hyperlegible, loaded from Google Fonts.
+Idea, story and game design direction: Tomasz Grześkowiak. Code and texts were written with Claude. Most sprites and the kitchen picture were made with an AI image generator and reduced to 32 x 32 (or 48 x 48) pixels; the broom, Grimble and Professor Patchwork were drawn in code. Fonts: Pixelify Sans and Atkinson Hyperlegible, loaded from Google Fonts. The music box tune is generated in code with the Web Audio API.
+
+## License
+
+The code is under the [MIT License](LICENSE).

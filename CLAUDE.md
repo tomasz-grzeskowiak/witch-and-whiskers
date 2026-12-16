@@ -15,9 +15,10 @@
 ## Open points and ideas
 
 - The music has not been judged by ear yet: is it pleasant or tiring?
-- Are the bosses too long to fight? Grimble has 115 health; bosses on floor 7 have about twice the health of floor 3.
+- Boss fights: the bot needs about 32 to 38 turns per boss floor (`node tools/bot.js` prints it). Floor 7 bosses have 1.8 times the health of floor 3.
 - The kitchen hotspots (`SPOTS` in ui.js) are placed by eye in percent of the picture; check them after changing the picture.
-- Bot: floor 7 is the hardest place to fall. `BOSSUP[7]` in engine.js is the knob.
-- Do hexes tempt players enough? In bot games charms do slightly better.
+- Bot: defeats are spread over the bosses on floors 3, 5 and 7. `BOSSUP` in engine.js is the knob.
+- Hexes and charms now give the same median (3 defeats before the first win), but hex-only players still fall more often against Grimble: no healing in a long fight.
+- Story rule: each secret has one place (Grimoire = how Grimble was made and the cellar, memories = how Grimble feels, fireside = family and cat). Do not repeat a reveal in two places.
 - README screenshots: `python tools/screenshots.py` (headless Chrome) after visible changes.
 - Ideas: a chart of the bot results for the portfolio, more fireside stories, animated walk frames, sounds per room.

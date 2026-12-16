@@ -31,7 +31,7 @@ const FOES = {
   patchwork: { hp: 42, dmg: 2, c: 12, boss: 1, big: 1 },
   grimble: { hp: 115, dmg: 3, c: 30, boss: 1, big: 1 },
 };
-const BOSSUP = { 3: 1, 5: 1.3, 7: 2.05, 9: 1 };
+const BOSSUP = { 3: 1, 5: 1.3, 7: 1.8, 9: 1 };
 const LAST = 9;
 // The cellar rearranges itself: each expedition picks 5 of the 15 rooms to explore and 3 of the 4 boss rooms.
 // t: x = explore, b = boss, f = final. lava, water, jam = patches; boxes = jars and baskets to break (pop = chance a monster jumps out);
@@ -61,7 +61,7 @@ const ROOMS = {
 };
 // What Grimble borrows from each boss you met on the way down
 const BORROW = { slime_king: 'kevin', spider_queen: 'web', skeleton_king: 'charge', patchwork: 'toys' };
-// What you can pick during one run. Each of the four basics has a kind side (charm) and a cruel side (hex).
+// What you can pick during one run. Each of the four basics has a gentle side (charm) and a mighty side (hex).
 // Picking one side of a basic closes the other side for the rest of the run.
 // Things to wear (one slot, always on) and things to use (one slot, recharges in turns)
 const WEAR = ['socks', 'boots', 'slippers', 'bell', 'cosy', 'cheese', 'glasses'];
@@ -289,7 +289,7 @@ function hurt(G, n, e, who) {
   if (G.shield) { G.shield = 0; say(G, 'shield'); G.ev.push({ t: 'num', x: G.p.x, y: G.p.y, n: 0, c: 'heal' }); return false; }
   G.hits++;
   if (b(G, 'ward') && G.hits % 4 === 0) { say(G, 'ward'); G.ev.push({ t: 'num', x: G.p.x, y: G.p.y, n: 0, c: 'heal' }); return false; }
-  if (G.rage && b(G, 'blood')) G.rage = b(G, 'blood') > 1 ? G.rage - 1 : 0;
+  if (G.rage && b(G, 'blood') === 1) G.rage--;
   G.hp -= n; G.ev.push({ t: 'num', x: G.p.x, y: G.p.y, n: -n, c: 'me', id: 1 }); say(G, e ? 'ouch' : 'spell', e ? [e.k, n] : [who, n]);
   if (e && b(G, 'thorns')) hit(G, e, b(G, 'thorns'), 'thorns');
   if (G.hp <= 0 && G.state === 'play') { G.hp = 0; G.state = 'dead'; G.meta.deaths++; G.meta.lives--; if (G.meta.lives <= 0) { G.meta.lives = 9; G.meta.nights++; } }
@@ -334,7 +334,7 @@ function explode(G, o) {
 
 const flameRange = G => has(G, 'glasses') ? 6 : 4;
 const targets = (G, from, r) => G.foes.filter(e => !e.down && !e.ally && !e.asleep && cheb(e, from) <= r && sight(G, from, e)).sort((a, c) => man(a, from) - man(c, from));
-// Cruel trade: the nearest monster you can see, up to 4 tiles away
+// Trick swap: the nearest monster you can see, up to 4 tiles away
 const tradeTarget = G => b(G, 'trade') ? targets(G, G.p, 4)[0] : null;
 // The love letter and the turnip wand work on the nearest ordinary monster
 const victim = G => targets(G, G.p, 5).find(e => !FOES[e.k].boss);
@@ -437,7 +437,7 @@ function doAct(G, a) {
       hit(G, e, n, 'cat'); near.forEach(o => hit(G, o, n, 'cat'));
       if (G.foes.includes(e)) push(G, e, dx, dy);
       if (b(G, 'loyal')) { c.fed = Math.max(c.fed, b(G, 'loyal') > 1 ? 8 : 5); say(G, 'loyal', c.fed); }
-      if (b(G, 'feral') && G.state === 'play') { c.away = 4 - b(G, 'feral'); say(G, 'feral'); }
+      if (b(G, 'feral') && G.state === 'play') { c.away = 3 - b(G, 'feral'); say(G, 'feral'); }
     }
   }
   if (G.state === 'play') world(G);

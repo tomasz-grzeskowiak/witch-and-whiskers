@@ -22,5 +22,5 @@
 - Hexes and charms now give the same median (3 defeats before the first win), but hex-only players still fall more often against Grimble: no healing in a long fight.
 - Story rule: each secret has one place (Grimoire = how Grimble was made and the cellar, memories = how Grimble feels, fireside = family and cat). Do not repeat a reveal in two places.
 - README screenshots: `python tools/screenshots.py` (headless Chrome) after visible changes.
-- Art: the ten classic monsters are older and simpler than the household ones. `docs/ART.md` has the prompt for `sheet-06-classic-monsters.png`; `tools/sprites.py` uses it as soon as it exists.
+- Art: Grimble, Patchwork, the snapdragon (with an open-jaw frame when Elisabeth is two steps away) and the ten classic monsters are drawn in code (`tools/drawn.py`, `tools/drawn_classic.py`); they run after `tools/sprites.py` and replace cut sprites of the same name. See `docs/ART.md`.
 - Ideas: a chart of the bot results for the portfolio, more fireside stories, sounds per room, a tutorial on the first descent.

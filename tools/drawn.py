@@ -4,6 +4,8 @@
 
 grimble.png (48 x 48, the final boss), grimble_small.png (32 x 32, for scenes)
 patchwork.png (48 x 48, Professor Patchwork)
+snapdragon.png, snapdragon_act.png (32 x 32, a biting flower in a pot; jaws open when you come close)
+and, from drawn_classic.py, the ten classic monsters and the bones (they replace the cut ones of the same name)
 Shapes are filled, shaded from the top left and get a dark outline, like the other sprites.
 """
 from pathlib import Path
@@ -30,6 +32,12 @@ class Canvas:
         for (x0, y0), (x1, y1) in zip(pts, pts[1:] + pts[:1]):
             m &= (x1 - x0) * (self.y - y0) - (y1 - y0) * (self.x - x0) >= 0
         return m
+
+    def line(self, x0, y0, x1, y1, w=1.0):
+        """A thick line from (x0, y0) to (x1, y1)."""
+        dx, dy = x1 - x0, y1 - y0
+        t = np.clip(((self.x - x0) * dx + (self.y - y0) * dy) / max(dx * dx + dy * dy, 1e-9), 0, 1)
+        return np.hypot(self.x - x0 - t * dx, self.y - y0 - t * dy) <= w / 2
 
     def fill(self, mask, col):
         self.px[mask] = hexc(col)
@@ -116,8 +124,51 @@ def patchwork():
     return c
 
 
+def snapdragon(open_):
+    """Nana's snapdragon: a pink flower with a mouth, on a stem with two leaves, in a clay pot."""
+    c = Canvas(32)
+    # pot with a rim
+    pot = c.poly([(10, 24), (22, 24), (20.5, 31), (11.5, 31)])
+    rim = c.poly([(8.5, 22), (23.5, 22), (23.5, 25), (8.5, 25)])
+    c.shade(pot | rim, ["#f0a06a", "#d27848", "#b45a34", "#8e4224"], 11, 22, 11)
+    c.fill(rim & (c.y < 23), "#f7b98a")
+    # stem and leaves
+    stem = c.poly([(15, 13), (17, 13), (17, 22), (15, 22)])
+    leaves = c.ellipse(11.5, 19, 4, 1.7) | c.ellipse(20.5, 17.5, 4, 1.7)
+    c.shade(stem | leaves, ["#8fd65a", "#5fae3e", "#3f8a2e"], 11, 15, 10)
+    c.fill(c.ellipse(11, 18.6, 2.4, .6) | c.ellipse(20, 17.1, 2.4, .6), "#b6ec84")
+    # the flower: an upper and a lower lip around a dark mouth
+    up, low = (7.5, 16.5) if open_ else (9, 15)
+    upper = c.ellipse(16, up, 8.5, 5.5)
+    lower = c.ellipse(16, low, 7, 3.2)
+    mouth = c.ellipse(16, (up + low) / 2 + .8, 6.2 if open_ else 5.6, 3.6 if open_ else 1.7)
+    petals = ["#ffb0da", "#f070b0", "#d24a92", "#a8346f"]
+    c.shade(upper | lower, petals, 11, up - 4, 14)
+    c.fill(mouth, "#3a0f24")
+    c.fill(c.ellipse(16, low + .2, 2.6, 1.2) & lower, "#ffd75e")   # the yellow throat of a real snapdragon
+    # teeth along the edge of the upper lip (and the lower one when it is open)
+    top = (up + low) / 2 + .8 - (3.6 if open_ else 1.7)
+    for x in (12, 14.5, 17.5, 20):
+        c.fill(c.poly([(x - 1, top), (x + 1, top), (x, top + 2)]) & mouth, "#ffffff")
+    if open_:
+        bot = (up + low) / 2 + .8 + 3.6
+        for x in (13.5, 18.5):
+            c.fill(c.poly([(x, bot - 2), (x + 1, bot), (x - 1, bot)]) & mouth, "#ffffff")
+    # two grumpy little eyes on the upper petal
+    for ex in (12.5, 19.5):
+        c.fill(c.ellipse(ex, up - 1.5, 1.8, 2), "#ffffff")
+        c.fill(c.ellipse(ex + (.4 if ex < 16 else -.4), up - 1, .9, 1.2), "#1a0f1a")
+    c.fill(c.poly([(10.5, up - 4.5), (14.5, up - 3), (14.5, up - 2.2), (10.5, up - 3.6)]), "#7a2450")
+    c.fill(c.poly([(17.5, up - 3), (21.5, up - 4.5), (21.5, up - 3.6), (17.5, up - 2.2)]), "#7a2450")
+    c.outline("#2a1420")
+    return c
+
+
 if __name__ == "__main__":
     grimble(48).save("grimble.png")
     grimble(32).save("grimble_small.png")
     patchwork().save("patchwork.png")
-    print("drawn: grimble, grimble_small, patchwork")
+    snapdragon(False).save("snapdragon.png")
+    snapdragon(True).save("snapdragon_act.png")
+    from drawn_classic import save_all
+    print("drawn: grimble, grimble_small, patchwork, snapdragon, snapdragon_act,", ", ".join(save_all()))

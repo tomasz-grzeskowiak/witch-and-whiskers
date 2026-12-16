@@ -319,7 +319,7 @@ Coins, upgrades, the Grimoire, trophies, the bestiary and the bond are permanent
 
 ## Look and sound
 
-- 32 x 32 sprites (bosses and family portraits 48 x 48), drawn at double size without smoothing. Most come from five AI-generated sheets cut by `tools/sprites.py`; Grimble and Professor Patchwork are drawn in code by `tools/drawn.py`
+- 32 x 32 sprites (bosses and family portraits 48 x 48), drawn at double size without smoothing. Most come from five AI-generated sheets cut by `tools/sprites.py`; Grimble, Professor Patchwork, the snapdragon (two frames: its jaws open when Elisabeth is two steps away or closer, a warning before it can bite) and the ten classic monsters (each with a face and one cosy detail, such as the skeleton's knitted scarf) are drawn in code by `tools/drawn.py` and `tools/drawn_classic.py`
 - Each room tints the tiles and props in its own colours; the candle cave is dark, the moon's bedroom bluish
 - The kitchen is a painted picture, embedded as a small WebP
 - Every creature on the board stands on a soft shadow, breathes (a slow squash and stretch) and hops from tile to tile; Reduce motion turns this off

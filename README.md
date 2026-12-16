@@ -74,7 +74,7 @@ Progress is saved in your browser after every move.
 - **Rules and drawing are separate.** `src/engine.js` holds only the rules and runs in Node as well as in the browser. Every event goes through one function, `say()`, and the texts live in `src/ui.js`.
 - **Seeded generation.** The route through the cellar and every floor come from the attempt's seed, so the same seed always gives the same game. `tests/check_rooms.js` builds 400 routes and checks that no room repeats, that bosses and Grimble are on the right floors, and that the stairs, every monster and every breakable jar can be reached.
 - **Balance by bot.** `tools/bot.js` plays 150 players' worth of attempts in a few seconds. With the current numbers, half of them win after 3 defeats or fewer, which is the target: hard enough to need the cat's nine lives, never stuck.
-- **Pixel art pipeline.** `tools/sprites.py` cuts AI-generated sprite sheets into clean 32 x 32 and 48 x 48 sprites (background removal, loose speck cleanup, downscale, 20-colour palette); `tools/drawn.py` draws Grimble and Professor Patchwork in code; `tools/build.py` packs everything into one atlas and one HTML file.
+- **Pixel art pipeline.** `tools/sprites.py` cuts AI-generated sprite sheets into clean 32 x 32 and 48 x 48 sprites (background removal, loose speck cleanup, downscale, 20-colour palette); `tools/drawn.py` and `tools/drawn_classic.py` draw Grimble, Professor Patchwork, the snapdragon and the classic monsters in code; `tools/build.py` packs everything into one atlas and one HTML file.
 - **A daily challenge without a server.** The Daily Cellar seeds the route and every floor from the date, so everybody in the world plays the same cellar without any backend.
 - **Saves that never break.** Old saves are upgraded step by step when the game changes (the save format is on version 5), and progress is never deleted.
 - **Published by GitHub Actions.** Every push to `main` runs the room checks and publishes `dist/` on GitHub Pages.
@@ -91,7 +91,7 @@ assets/           atlas.png + atlas.json (the sprites the game uses), kitchen.we
 assets/sprites/   the same sprites as separate files, for editing
 assets/raw/       the original sprite sheets and kitchen picture
 tools/sprites.py  cuts the sheets in assets/raw into sprites and the kitchen picture
-tools/drawn.py    draws Grimble and Professor Patchwork in code
+tools/drawn.py    draws Grimble, Professor Patchwork, the snapdragon and (with drawn_classic.py) the classic monsters in code
 tools/build.py    puts everything into dist/index.html
 tools/bot.js      a bot that plays many games, to check the balance
 tools/screenshots.py  retakes the README screenshots with headless Chrome
@@ -127,7 +127,7 @@ Open `dist/index.html#dev` to get a `DEV` object in the browser console (`DEV.G`
 
 ## Credits
 
-Idea, story and game design direction: Tomasz Grześkowiak. Code and texts were written with Claude. Most sprites and the kitchen picture were made with an AI image generator and reduced to 32 x 32 (or 48 x 48) pixels; the broom, Grimble and Professor Patchwork were drawn in code. Fonts: Pixelify Sans and Atkinson Hyperlegible, loaded from Google Fonts. The music box tune is generated in code with the Web Audio API.
+Idea, story and game design direction: Tomasz Grześkowiak. Code and texts were written with Claude. Most sprites and the kitchen picture were made with an AI image generator and reduced to 32 x 32 (or 48 x 48) pixels; the broom, Grimble, Professor Patchwork, the snapdragon and the ten classic monsters were drawn in code. Fonts: Pixelify Sans and Atkinson Hyperlegible, loaded from Google Fonts. The music box tune is generated in code with the Web Audio API.
 
 ## License
 

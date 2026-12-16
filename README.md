@@ -32,6 +32,7 @@ Why was Grimble in a jar? Who made him? And why is the cellar so much bigger tha
 | **Gentle or mighty magic** | The broom and each of the three spells have a charm side (heal, shield, protect) and a hex side (burn, stun, blast). What you pick changes your colours, and the ending |
 | **The kitchen** | A painted home base you can click: Mama and Nana teach permanent upgrades, Whiskers' basket, the Grimoire, a bestiary, a trophy shelf that fills the picture with things brought home, family stories by the fire |
 | **Nine strangers on the stairs** | A wizard, a merchant, a ghost, a raven, a lost knight, a bard, a fortune teller, a blacksmith who knits, and a very slow tortoise |
+| **The Daily Cellar** | One cellar a day, the same for everybody: no upgrades, one try. Share how deep you got as a row of room emoji |
 | **Four endings** | The Little Witch, The Mighty Witch, The Wise Witch, and a secret one for those who find the whole Grimoire |
 
 <table>
@@ -42,6 +43,9 @@ Why was Grimble in a jar? Who made him? And why is the cellar so much bigger tha
 <tr>
 <td><img src="docs/screenshots/boss.png" alt="Professor Patchwork introduces himself before the fight"></td>
 <td><img src="docs/screenshots/stranger.png" alt="Madame Opaline, the fortune teller, offers a fortune or a look at the next rooms"></td>
+</tr>
+<tr>
+<td colspan="2"><img src="docs/screenshots/daily.png" alt="The result of a Daily Cellar: the route as room emoji and a text to share"></td>
 </tr>
 </table>
 
@@ -71,7 +75,8 @@ Progress is saved in your browser after every move.
 - **Seeded generation.** The route through the cellar and every floor come from the attempt's seed, so the same seed always gives the same game. `tests/check_rooms.js` builds 400 routes and checks that no room repeats, that bosses and Grimble are on the right floors, and that the stairs, every monster and every breakable jar can be reached.
 - **Balance by bot.** `tools/bot.js` plays 150 players' worth of attempts in a few seconds. With the current numbers, half of them win after 3 defeats or fewer, which is the target: hard enough to need the cat's nine lives, never stuck.
 - **Pixel art pipeline.** `tools/sprites.py` cuts AI-generated sprite sheets into clean 32 x 32 and 48 x 48 sprites (background removal, loose speck cleanup, downscale, 20-colour palette); `tools/drawn.py` draws Grimble and Professor Patchwork in code; `tools/build.py` packs everything into one atlas and one HTML file.
-- **Saves that never break.** Old saves are upgraded step by step when the game changes (the save format is on version 4), and progress is never deleted.
+- **A daily challenge without a server.** The Daily Cellar seeds the route and every floor from the date, so everybody in the world plays the same cellar without any backend.
+- **Saves that never break.** Old saves are upgraded step by step when the game changes (the save format is on version 5), and progress is never deleted.
 - **Published by GitHub Actions.** Every push to `main` runs the room checks and publishes `dist/` on GitHub Pages.
 
 The full game design document, with every room, monster, item and number: [docs/GAME_DESIGN.md](docs/GAME_DESIGN.md).
@@ -90,6 +95,7 @@ tools/drawn.py    draws Grimble and Professor Patchwork in code
 tools/build.py    puts everything into dist/index.html
 tools/bot.js      a bot that plays many games, to check the balance
 tools/screenshots.py  retakes the README screenshots with headless Chrome
+docs/ART.md       how to make more sprites in the same style
 tests/            room checks (Node) and browser tests (Playwright)
 docs/             game design document, screenshots
 dist/index.html   the finished game
@@ -102,6 +108,7 @@ python tools/build.py            # after changing code or texts (Python 3, no pa
 python tools/build.py --atlas    # after changing a sprite (pip install pillow)
 python tools/sprites.py          # after changing a sheet in assets/raw (pip install pillow numpy)
 node tools/bot.js                # balance check
+DAILY=1 node tools/bot.js        # how deep players get in the Daily Cellar
 node tests/check_rooms.js        # every route and floor is valid, 400 seeds
 python tests/test_items_diary.py # browser test (pip install playwright, uses your Chrome)
 ```

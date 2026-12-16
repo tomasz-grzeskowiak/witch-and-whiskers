@@ -8,7 +8,9 @@ A cosy, funny, turn-based mini-roguelike in pixel art. Elisabeth, a little witch
 
 ## Play
 
-Open `dist/index.html` in a browser. It is one file and needs no server. Progress is saved in that browser only.
+**Play online: https://tomasz-grzeskowiak.github.io/witch-and-whiskers/**
+
+Or open `dist/index.html` in a browser. It is one file and needs no server. Progress is saved in that browser only.
 
 Arrows or WASD move and attack, 1 to 3 cast spells, 4 drinks a potion, 5 uses an item, Space waits. On a phone, tap the board in the direction you want to go.
 

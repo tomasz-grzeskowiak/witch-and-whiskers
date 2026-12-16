@@ -66,11 +66,13 @@ The three bosses on floors 3, 5 and 7 are picked from four. Each one has its own
 | Queen Silka | The Silken Palace | Throws webs at the red tiles every 4 turns | A slightly sticky curtain at the window |
 | King Rattlebones | The Royal Lost and Found | Charges along the red line; calls two skeletons once when hurt. Wears Nana's slippers | Nana's slippers |
 | Professor Patchwork | The Room of Very Bad Ideas | Three phases: bursts of red tiles, then calls toys, then charges | A small, singed teddy on a chair |
-| Grimble | The Heart Beneath the House (always floor 9) | Blinks around, burns red tiles, calls wisps below half health, and borrows a trick from every boss met in this attempt | Grimble at the table, after a win |
+| Grimble | The Heart Beneath the House (always floor 9) | Blinks around, burns red tiles, calls wisps below half health, and borrows a trick from every boss met in this attempt | After The Wise Witch or the family ending: Grimble at the table. After the others: Grimble in a purple jar on the jam shelf |
 
-Boss health grows with depth: the same boss is about 1.3 times stronger on floor 5 and 2 times stronger on floor 7. On floor 7 bosses also hit 1 harder.
+Boss health grows with depth: the same boss has 1.3 times the health on floor 5 and 1.8 times on floor 7. On floor 7 bosses also hit 1 harder. A big health bar with the boss's name sits on the top wall during the fight. With the bot, a boss floor takes about 32 to 38 turns.
 
-After each of the three bosses, a memory: a note from Grimble ("GRIMBLE IS BORED. GRIMBLE WANTS TO PLAY."), Mama's school notebook about making the cellar bigger, and the label of the broken jar in Nana's young handwriting: "Sorry, little one. Jar for now."
+After each of the three bosses, a memory, always in this order: a note from Grimble on a jam label ("GRIMBLE IS BORED. GRIMBLE WANTS TO PLAY."), Grimble's crayon drawing of three witches and a cat at the table with a small purple blob at the end ("ME TOO?"), and the label of the broken jar in Nana's young handwriting: "Sorry, little one. Jar for now." Together they say what the secret ending answers: Grimble is not wicked, he is lonely.
+
+Each secret has one place: the Grimoire pages tell how Grimble was made and why the cellar is so big, the memories tell how Grimble feels, the fireside stories are about the family and the cat.
 
 ### Endings
 
@@ -149,7 +151,7 @@ The bond grows by 3 for every floor and 1 for every monster he defeats, by 5 in 
 
 ## The four basics, charms and hexes
 
-Charms protect, hexes destroy. Each basic has one of both, with two levels. Picking one side closes the other until the attempt ends. Colours change with the side: flame, sparks, broom, cat eyes and Elisabeth's clothes (light for charms, dark red for hexes, dark hat with a light dress for both).
+Charms are gentle magic: they protect. Hexes are mighty magic: they destroy. Each basic has one of both, with two levels. Picking one side closes the other until the attempt ends. Colours change with the side: flame, sparks, broom, cat eyes and Elisabeth's clothes (light for charms, dark red for hexes, dark hat with a light dress for both).
 
 | Basic | Without magic | Recharge |
 |---|---|---|
@@ -161,13 +163,13 @@ Charms protect, hexes destroy. Each basic has one of both, with two levels. Pick
 | Basic | Side | Name | Level 1 | Level 2 |
 |---|---|---|---|---|
 | Flame | Charm | Hearthfire | Flame also heals you 1 | Flame hits 2 enemies and heals you 1 for each |
-| Flame | Hex | Hellfire | Flame sets the enemy on fire: 1 damage a turn for 4 turns | The fire burns for 2 a turn, and spreads when a burning enemy dies |
+| Flame | Hex | Wildfire | Flame sets the enemy on fire: 1 damage a turn for 4 turns | The fire burns for 2 a turn, and spreads when a burning enemy dies |
 | Swap | Charm | Safe step | Swap gives you a shield that stops the next hit | Swap also heals you 1 |
-| Swap | Hex | Cruel trade | Swap places with the nearest enemy instead of Whiskers: 4 damage and stunned for 2 turns | 7 damage, and everything next to it is stunned too |
+| Swap | Hex | Trick swap | Swap places with the nearest enemy instead of Whiskers: 4 damage and stunned for 2 turns | 7 damage, and everything next to it is stunned too |
 | Catnip | Charm | Loyal cat | After Catnip, Whiskers is brave for 5 turns and attacks anything | Brave for 8 turns, and his kills heal you 1 while he is brave |
-| Catnip | Hex | Feral cat | Catnip does double damage, then Whiskers runs off for 3 turns | Catnip also hits everything around the target, and Whiskers is back after 2 turns |
+| Catnip | Hex | Feral cat | Catnip does double damage, then Whiskers runs off for 2 turns | Catnip also hits everything around the target, and Whiskers is back after 1 turn |
 | Broom | Charm | Clean sweep | Every fourth broom hit stuns the enemy for 2 turns. Bosses take 2 more damage instead | Every third broom hit |
-| Broom | Hex | Blood broom | Each monster the broom defeats makes it hit 1 harder, up to +3, until you get hurt | Up to +5, and getting hurt only takes away 1 |
+| Broom | Hex | Battle broom | Each monster the broom defeats makes it hit 1 harder, up to +3. Getting hurt takes away 1 | Up to +5, and getting hurt takes none of it away |
 
 ### Plain skills
 

@@ -19,4 +19,5 @@
 - The kitchen hotspots (`SPOTS` in ui.js) are placed by eye in percent of the picture; check them after changing the picture.
 - Bot: floor 7 is the hardest place to fall. `BOSSUP[7]` in engine.js is the knob.
 - Do hexes tempt players enough? In bot games charms do slightly better.
+- README screenshots: `python tools/screenshots.py` (headless Chrome) after visible changes.
 - Ideas: a chart of the bot results for the portfolio, more fireside stories, animated walk frames, sounds per room.

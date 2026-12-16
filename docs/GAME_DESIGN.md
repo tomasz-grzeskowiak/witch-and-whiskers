@@ -1,0 +1,327 @@
+# Witch & Whiskers: Nine Lives Below
+
+Game design document. Describes the version in this folder. Tables are generated from the code.
+
+## The game in short
+
+A cosy, funny, turn-based mini-roguelike in pixel art. Elisabeth (Ellie), a young witch in training, and her mischievous black cat Whiskers go down into the magical cellar under the family kitchen to catch Grimble, a small chaos creature who stole the Family Grimoire. The cellar rearranges itself every time: nine floors picked from twenty rooms. When Elisabeth is defeated, Whiskers spends one of his nine lives to bring her home, and she starts again a little stronger.
+
+*One little witch. One mischievous cat. Nine lives. Endless trouble.*
+
+- **Platform:** browser, desktop and phone, one HTML file, no server
+- **Language:** English
+- **One attempt:** about 200 turns to a win or a defeat
+- **Tone:** cosy, silly and warm: a family story about three generations of witches, a cat, and a small creature that was left alone for too long
+
+## Story
+
+Elisabeth lives with Mama, Nana and Whiskers. The house has three rules: never mix potions without permission, never feed magical creatures after midnight, and never go into the cellar without permission.
+
+One evening Nana is making plum jam. Whiskers climbs the top shelf and knocks over an old jar. Out pops Grimble, small and purple with glowing eyes. He grabs the Family Grimoire, giggles and dives into the cellar. Whiskers goes after him, and so does Elisabeth.
+
+The secret, learned in pieces from the Grimoire pages, the memories after each boss, the fireside stories in the kitchen and the ending: Nana made Grimble by accident when she was ten, with a forbidden spell. He was not bad, only bored, so her mother put him in a jar "until Annabelle is old enough to look after him". Nana never went back for him. He has been in that jar for fifty years.
+
+The magical cellar is so large because Mama, at nine, made it bigger. Twice.
+
+### Characters
+
+| Who | Look | Role |
+|---|---|---|
+| Elisabeth (Ellie) | Young, dark blonde hair, brown eyes, purple witch outfit and big hat | The player. Curious, brave, a bit impulsive |
+| Whiskers | Black cat, bright eyes | Moves by himself, has nine lives, has opinions |
+| Mama Witch (Beatrice) | Short dark brown hair, brown eyes, emerald, cream and brown clothes | Strict but loving. Teaches protective magic in the kitchen |
+| Nana Witch (Annabelle) | Red hair, blue eyes, copper and burgundy clothes | Playful, a little chaotic. Teaches ancient magic, tells stories. Secretly made Grimble |
+| Grimble | Small, purple, glowing eyes, mischievous grin | The thief and the last boss. Lonely rather than evil |
+| Bartholomew the Mostly Wise | Wizard | Gives away magic things |
+| Pim | Travelling merchant | Sells potions, fish and skills |
+| Gerald | A polite ghost | Health or skills |
+| Ms. Quill | A raven who takes notes | Weakens the next boss |
+| A lost knight | Tiny knight, huge armour | A spare helmet, or directions to the next rooms (slightly wrong) |
+| Rosie the Bard | Green feathered hat, lute | A healing song, or a ballad that leaves the next boss sniffling |
+| Madame Opaline | Fortune teller with a crystal ball | A paid fortune with a random prize, or a look at the next rooms |
+| Bjorn the Blacksmith | Hammer in one hand, knitting needles in the other | Sharpens the broom, or knits something to wear |
+| Professor Shellby | Tortoise with glasses and books | Teaches a skill (slowly: Whiskers naps at the start of the next floor), or a nap that heals and grows the bond |
+
+### The Family Grimoire
+
+Nine pages replace the old diary. Grimble dropped them in the cellar; they turn up in explore rooms, in order, and are kept forever.
+
+1. **Elisabeth's first spell.** In crayon: "LIGHT A CANDEL." Mama's note: candle lit, curtains also lit.
+2. **Mama's healing potion.** Dew, mint, honey and "a kind word, said out loud, while stirring". The kind word is not optional.
+3. **The first magical cat.** A black kitten that sat on the first witch's spellbook and would not move.
+4. **Nana's secret plum jam.** You must sing while you stir. Eleven verses, nine of them about cats.
+5. **A forbidden spell.** The spell of making something from nothing. Scorch marks and a small purple paw print.
+6. **Mama's childhood.** Beatrice's drawings: "Mum when I made the cellar bigger." "...bigger AGAIN."
+7. **Nana's experiment.** Annabelle, age ten: something small and purple came out. She named it Grimble.
+8. **Where Grimble came from.** He was not bad, only bored. A jar "for now". "I never went back for him."
+9. **The secret of the nine lives.** A witch's cat has nine lives so that he can give them away, to someone he has chosen.
+
+### Bosses and memories
+
+The three bosses on floors 3, 5 and 7 are picked from four. Each one has its own room, says something before the fight, leaves a trophy in the kitchen and, on the way, a piece of the story.
+
+| Boss | Room | Fight | Trophy in the kitchen |
+|---|---|---|---|
+| King Jellybelly | The Sticky Kingdom | Makes a new Kevin (small slime with a bow tie) every 5 turns; the floor is full of jam | Kevin in a jam jar |
+| Queen Silka | The Silken Palace | Throws webs at the red tiles every 4 turns | A slightly sticky curtain at the window |
+| King Rattlebones | The Royal Lost and Found | Charges along the red line; calls two skeletons once when hurt. Wears Nana's slippers | Nana's slippers |
+| Professor Patchwork | The Room of Very Bad Ideas | Three phases: bursts of red tiles, then calls toys, then charges | A small, singed teddy on a chair |
+| Grimble | The Heart Beneath the House (always floor 9) | Blinks around, burns red tiles, calls wisps below half health, and borrows a trick from every boss met in this attempt | Grimble at the table, after a win |
+
+Boss health grows with depth: the same boss is about 1.3 times stronger on floor 5 and 2 times stronger on floor 7. On floor 7 bosses also hit 1 harder.
+
+After each of the three bosses, a memory: a note from Grimble ("GRIMBLE IS BORED. GRIMBLE WANTS TO PLAY."), Mama's school notebook about making the cellar bigger, and the label of the broken jar in Nana's young handwriting: "Sorry, little one. Jar for now."
+
+### Endings
+
+The ending depends on the charms (gentle magic) and hexes (mighty magic) picked in that attempt, counting levels.
+
+| Ending | When | In short |
+|---|---|---|
+| The Little Witch | Mostly charms, or neither | Elisabeth sits with Grimble until he calms down and helps him into a nicer jar, with air holes and a window |
+| The Mighty Witch | Mostly hexes | She seals Grimble in a jar of solid light. Mama and Nana exchange a look |
+| The Wise Witch | Both sides: the smaller one is at least 30% of all levels | A leash made of starlight instead of a jar. Grimble becomes a friend, and a lot of work |
+| A Family of Witches (secret) | The Wise Witch with all nine Grimoire pages | Elisabeth calls for help. Three witches, one spell: not a jar, not a leash, a place at the table. Nana sings all eleven verses |
+
+## How a turn works
+
+1. Elisabeth acts: moves, hits by walking into a monster, casts a spell, uses an item, drinks a potion or waits.
+2. Red tiles from the previous turn strike.
+3. Whiskers acts.
+4. Monsters act and may mark new red tiles.
+
+The board is 9 x 9 tiles inside a wall. Stairs down are on the top row. On floors 3, 5, 7 and 9 they are locked until the boss falls. Going down heals 2.
+
+### The cellar: 9 floors from 20 rooms
+
+Every attempt builds a new route from a seed: floor 0 is the kitchen, floors 1, 2, 4, 6 and 8 are five different explore rooms out of fifteen, floors 3, 5 and 7 are three different boss rooms out of four, and floor 9 is always the Heart Beneath the House. No room repeats in one attempt. The same seed always gives the same route. Every floor is checked: the stairs, every monster and every breakable thing can be reached.
+
+Each room has its own tiles, colours, props, monsters and hazards. Monster health grows with the floor, not the room, so a room is never too hard just because it came early.
+
+| Room | Monsters | Special |
+|---|---|---|
+| Nana's Jam Pantry | mouse, grumpy jam, slime, bat, rat | Jam on the floor; breakable jam jars |
+| The Lost Socks Department | sock goblin, dust bunny, mouse, spider, rat | Water; laundry baskets |
+| The Forgotten Playroom | dust bunny, bat, hungry book, skeleton, sock goblin | Toy boxes, often with a monster inside |
+| Nana's Mushroom Nursery | mushroom, slime, spider, snapdragon, armoured spider | Glowing mushrooms heal |
+| The Hungry Garden | snapdragon, mushroom, spider, bat, rat | Water and compost |
+| The Frog Bathhouse | towel ghost, pot crab, slime, bat, armoured spider | Lots of water |
+| The Overdue Library | hungry book, bat, wisp, skeleton, towel ghost | Book piles that break open |
+| The Clockwork Closet | mouse, wisp, skeleton, pot crab, dust bunny | Every 6th turn the clocks strike: all monsters stop for a turn and your spells recharge 1 faster |
+| The Hall of Silly Reflections | mirror witch, bat, wisp, armoured spider | The mirror witch copies your steps, mirrored |
+| Mama's Old Potion Laboratory | slime, pot crab, wisp, grumpy jam, rat | Bombs and potion crates |
+| The Unfinished Bakery | angry teapot, dust bunny, mouse, rat, grumpy jam | Hot trays (lava); cupcakes heal |
+| The Weather Cupboard | wisp, bat, towel ghost, armoured spider, spider | Every 4th turn lightning strikes 3 red tiles near you, monsters included |
+| The Cave of a Thousand Candles | wisp, skeleton, hungry book, towel ghost, mouse | Dark: you see only near you, Whiskers and lit candles. Walk into a candle to light it and find something |
+| The Moon's Bedroom | bat, wisp, armoured spider, towel ghost, mouse | Moonbeams heal |
+| The Secret Kingdom of Cats | mice and a bat | Easy. Fish, +5 bond |
+| The Sticky Kingdom | King Jellybelly | Boss room, jam everywhere |
+| The Silken Palace | Queen Silka | Boss room |
+| The Royal Lost and Found | King Rattlebones | Boss room with lava |
+| The Room of Very Bad Ideas | Professor Patchwork | Boss room with bombs |
+| The Heart Beneath the House | Grimble | Final room, always floor 9 |
+
+Old saves from before the rooms existed are upgraded: they get a route, and an old Shadow fight becomes a Grimble fight.
+
+## Whiskers
+
+An icon over him shows his plan for the next turn.
+
+| Plan | When | What he does |
+|---|---|---|
+| Following | No prey within 5 steps | Stays close to Elisabeth |
+| Hunting (sword) | Mice, bats, spiders, slimes, wisps or bones nearby | Goes after them, 1 damage |
+| Scared (shield) | A big monster or boss within 2 tiles | Keeps away |
+| Napping (zzz) | 12% chance a turn | Sleeps for 3 turns |
+| Brave | After eating a fish, 15 turns | Attacks anything, +1 damage, no naps |
+
+A monster that hits him makes him leave for 6 turns. He cannot die.
+
+### Bond
+
+The bond grows by 3 for every floor and 1 for every monster he defeats, by 5 in the Secret Kingdom of Cats, by 2 for a nap with the tortoise and by 1 for petting him in the kitchen (once a day). Levels at 12, 60, 160. From level 1 the player picks his character in the kitchen.
+
+| Character | Level 1 | Level 2 | Level 3 |
+|---|---|---|---|
+| Hunter | Never scared: attacks big monsters and bosses too. | Never scared, attacks even bosses and sees prey from further away. | Never scared, attacks even bosses, sees further and scratches 1 harder. |
+| Thief | Steals 1 extra coin from each monster he defeats, and 2 on every new floor. | Steals 2 extra coins from each monster he defeats, and 4 on every new floor. | Steals 2 extra coins from each monster he defeats, 6 on every new floor, and sometimes a potion. |
+| Lazybones | Naps more often, but heals you 1 health per turn while he sleeps, wherever he is. Up to 4 per floor. | Naps more often, but heals you 1 health per turn while he sleeps, wherever he is. Up to 6 per floor. | Naps more often, but heals you 1 health per turn while he sleeps, wherever he is. Up to 8 per floor. |
+
+## The four basics, charms and hexes
+
+Charms protect, hexes destroy. Each basic has one of both, with two levels. Picking one side closes the other until the attempt ends. Colours change with the side: flame, sparks, broom, cat eyes and Elisabeth's clothes (light for charms, dark red for hexes, dark hat with a light dress for both).
+
+| Basic | Without magic | Recharge |
+|---|---|---|
+| Broom | Walk into a monster: 2 damage | none |
+| Flame (1) | 2 damage to the nearest monster within 4 tiles in sight. Lights bombs next to the target | 5 turns |
+| Swap (2) | Trade places with Whiskers at any distance and wake him | 4 turns |
+| Catnip (3) | Whiskers leaps at the monster nearest to Elisabeth: 3 damage and a 2-tile knockback. He picks the side that sends it into lava, water, jam or a bomb | 8 turns |
+
+| Basic | Side | Name | Level 1 | Level 2 |
+|---|---|---|---|---|
+| Flame | Charm | Hearthfire | Flame also heals you 1 | Flame hits 2 enemies and heals you 1 for each |
+| Flame | Hex | Hellfire | Flame sets the enemy on fire: 1 damage a turn for 4 turns | The fire burns for 2 a turn, and spreads when a burning enemy dies |
+| Swap | Charm | Safe step | Swap gives you a shield that stops the next hit | Swap also heals you 1 |
+| Swap | Hex | Cruel trade | Swap places with the nearest enemy instead of Whiskers: 4 damage and stunned for 2 turns | 7 damage, and everything next to it is stunned too |
+| Catnip | Charm | Loyal cat | After Catnip, Whiskers is brave for 5 turns and attacks anything | Brave for 8 turns, and his kills heal you 1 while he is brave |
+| Catnip | Hex | Feral cat | Catnip does double damage, then Whiskers runs off for 3 turns | Catnip also hits everything around the target, and Whiskers is back after 2 turns |
+| Broom | Charm | Clean sweep | Every fourth broom hit stuns the enemy for 2 turns. Bosses take 2 more damage instead | Every third broom hit |
+| Broom | Hex | Blood broom | Each monster the broom defeats makes it hit 1 harder, up to +3, until you get hurt | Up to +5, and getting hurt only takes away 1 |
+
+### Plain skills
+
+After every floor the player picks one of three cards: usually one charm, one hex and one plain skill.
+
+| Skill | Effect | Max |
+|---|---|---|
+| Warm heart | +3 health | 3 |
+| Sharp claws | +1 damage for Whiskers | 2 |
+| Quick spells | Spells recharge one turn faster | 2 |
+| Thorned dress | Whoever hits you loses 1 health | 2 |
+| Harvest | Every third kill heals 1 health | 1 |
+| Amulet | Every fourth blow does no harm | 1 |
+
+## Two item slots
+
+One thing to wear (always on) and one thing to use (key 5). Found on the floor or given by the wizard. When a slot is full, the game asks whether to swap.
+
+| Wear | Effect | Remark |
+|---|---|---|
+| Nana's wool socks | Spider webs no longer make you lose a turn | Itchy. Unstoppable. |
+| Duck boots | You can walk on water, where nobody can follow and magic fire cannot hurt you | They quack a little. |
+| Toasty slippers | You can walk across lava | Tested by a dragon. The dragon kept a pair. |
+| Little bell | Whiskers no longer runs off when a monster hits him | He hates it. He will not take it off. |
+| Tea cosy hat | You start every floor with a shield that stops one hit | Keeps your head warm and mostly attached. |
+| Very old cheese | Mice and rats leave you alone unless you hit them first | Nana insists it is \"vintage\". |
+| Reading glasses | Flame reaches 6 tiles instead of 4, and you can spot hungry books | Also good for small print. |
+
+| Use | Effect | Recharge | Remark |
+|---|---|---|---|
+| Love letter | The nearest ordinary monster within 5 tiles fights for you for 12 turns | 16 turns | “Do you like me? Tick yes or yes.” |
+| Pocket watch | Goes back 3 turns: health, monsters, everything | 20 turns | It is always ten to tea. |
+| Snow globe | All monsters in sight freeze for 3 turns, bosses for 1 | 14 turns | Contains one very small, very confused village. |
+| Endless cocoa | Heals you 4 | 18 turns | With marshmallows. This is not negotiable. |
+| Turnip wand | Turns the nearest ordinary monster within 5 tiles into a turnip. Eat it to heal 2 | 18 turns | It was supposed to make princes. |
+
+## On the floor
+
+| Thing | What it does |
+|---|---|
+| Coins, chest | 3 coins; 5 coins plus the floor number |
+| Potion | One more potion (heals 6) |
+| Fish | Whiskers is brave for 15 turns |
+| Gold page, red page | A random charm, a random hex (from floor 2) |
+| Magic item | Something to wear or use |
+| Grimoire page | The next page of the Family Grimoire |
+| Room snack | Glowing mushroom, cupcake or moonbeam: heals 2 |
+| Turnip | Used to be a monster. Heals 2 |
+| Jars, baskets, book piles | Walk into them to break them: coins, a potion, a fish, dust, or sometimes a monster pops out. They block the way until broken |
+| Candles | In the dark room: walk into one to light it. It lights the room around it and drops something useful nearby |
+| Lava (or hot trays) | Nobody walks in without toasty slippers. Ordinary monsters knocked in are gone |
+| Water | Nobody crosses without duck boots. Stuns monsters knocked in for 2 turns. Puts out magic fire |
+| Jam | Elisabeth walks through. Monsters that walk onto it lose a turn, monsters knocked into it are stuck |
+| Bomb (or potion crate) | Walk into it to knock it up to 3 tiles and light it. Explodes after the next move: 5 damage to monsters, 3 to Elisabeth. Breaks jars and flips crabs |
+
+## Monsters
+
+Health of ordinary monsters grows by 38% of the base for every floor beyond their tier, up to 5 floors. From floor 6, the weakest monsters hit 1 harder.
+
+| Monster | Health | Damage | Coins | Tier | Notes |
+|---|---|---|---|---|---|
+| Mouse | 1 | 1 | 1 | 1 | Weak and jumpy. Mostly here for the jam. |
+| Slime | 3 | 1 | 1 | 1 | Moves every other turn, but keeps growing. |
+| Bat | 2 | 1 | 1 | 1 | Flies unpredictably. |
+| Grumpy Jam | 4 | 1 | 2 | 1 | Slow. Splashes jam on the red tiles around it. Has been angry since someone labelled him strawberry. |
+| Sock Goblin | 3 | 0 | 2 | 1 | Hits nobody. Steals coins and runs; catch him within 6 turns to get them back. |
+| Dust Bunny | 3 | 1 | 1 | 1 | Splits into two little dust bunnies (1 health) when it falls. |
+| Spider | 3 | 1 | 2 | 2 | Its bite webs you, and you lose a turn. |
+| Mushroom | 4 | 1 | 2 | 2 | Cannot move. Sneezes spores on the red tiles. |
+| Towel Ghost | 4 | 1 | 2 | 2 | Shy: after a hit it hides its face for 2 turns and backs away. |
+| Angry Teapot | 5 | 2 | 3 | 2 | Cannot walk. Blows steam along a straight line. |
+| Mirror Witch | 4 | 2 | 3 | 2 | Copies every step you take, mirrored left to right. |
+| Giant rat | 6 | 2 | 3 | 4 | Strong. Whiskers is afraid of it. |
+| Skeleton | 4 | 2 | 3 | 4 | Gets up once after it falls. Step on the bones to scatter them. |
+| Pot Crab | 4 | 2 | 3 | 3 | Its pot blocks 2 of the first two hits. Knock it back to flip it: stuck for 3 turns and takes 2 more. |
+| Snapdragon | 5 | 2 | 3 | 3 | Cannot walk, bites anything next to it, cats included. |
+| Hungry book | 5 | 3 | 4 | 5 | Looks like a normal book until you come close. |
+| Will-o'-wisp | 3 | 2 | 3 | 6 | Shoots in a straight line. |
+| Armoured spider | 7 | 2 | 4 | 6 | Its armour takes 1 off every hit. |
+
+A room only sends monsters whose tier is at most one more than the floor.
+
+| Boss | Health on floor 3 / 5 / 7 | Damage | Coins |
+|---|---|---|---|
+| King Jellybelly | 39 / 51 / 80 | 2 | 10 |
+| Queen Silka | 38 / 49 / 78 | 2 | 12 |
+| King Rattlebones | 44 / 57 / 90 | 2 | 12 |
+| Professor Patchwork | 42 / 55 / 86 | 2 | 12 |
+| Grimble (floor 9) | 115 | 3 | 30 |
+
+(The table of monster numbers is taken from `FOES` in `src/engine.js`; check there when they change.)
+
+## Strangers between floors
+
+After floors 2, 4, 6 and 8. The wizard always comes first; the rest are picked at random from nine, each once per attempt.
+
+| Stranger | Offers |
+|---|---|
+| Bartholomew the Mostly Wise | One of: something to wear, something to use, or swapping one skill for another |
+| Pim, travelling merchant | Potion (8 coins), fish (5), a skill (20). Buy as many as you like |
+| Gerald, a ghost | Two skills for 3 max health, or a full heal |
+| Ms. Quill, a raven | Next boss has 25% less health (10 coins), or +1 broom damage for a potion |
+| A lost knight | A spare helmet: a shield at the start of each of the next 3 floors. Or directions: the names of the next 3 rooms (with one wrong detail) |
+| Rosie the Bard | A healing song (+5 health), or a sad ballad: the next boss starts stunned for 3 turns |
+| Madame Opaline | A fortune for 6 coins: a potion, a fish, 15 coins or a skill. And a free look at the next 3 rooms. Both can be taken |
+| Bjorn the Blacksmith | Sharpen the broom (+1 damage, 12 coins), or a knitted thing to wear |
+| Professor Shellby | Study a skill (Whiskers sleeps the first 6 turns of the next floor), or a nap: full health and +2 bond |
+
+## Home base: the kitchen
+
+The kitchen is floor 0, a permanent home. It is the painted kitchen picture with the family and the trophies drawn on top. Everything in it can be clicked (or reached with the buttons under it, for keyboard and phone).
+
+| Station | What it does |
+|---|---|
+| Mama | Upgrades: hat, moonlight, wider choice. A new remark each visit |
+| Nana | Upgrades: broom, jam-jar potions, stories. Remarks about the bosses you met |
+| Whiskers' basket | Lives left, pet Whiskers (+1 bond once a day), choose his character, cat upgrades |
+| The Family Grimoire | Read the pages found so far |
+| The bookshelf | Bestiary of every monster met |
+| The trophy shelf | Things brought home from bosses; they also appear in the picture |
+| The fireplace | Family stories, unlocked by Grimoire pages |
+| The kitchen table | Notice board: deepest floor, rescues, wins, rooms seen, pages, endings found |
+| The cellar door | Start an attempt |
+
+Coins, upgrades, the Grimoire, trophies, the bestiary and the bond are permanent. Every defeat adds 1 max health, up to +9. Elisabeth starts with 9 health. When Whiskers runs out of lives, a new moon rises and he has nine again, so nobody gets stuck.
+
+| Upgrade | Effect per level | Cost of each level |
+|---|---|---|
+| Mama's sturdy hat | +2 health | 8, 14, 22, 32, 45 |
+| Nana's iron-bound broom | +1 broom damage | 30, 70 |
+| Cat gym | +1 damage for Whiskers | 25, 60 |
+| Jam-jar potions | +1 starting potion | 12, 35 |
+| Treats | Whiskers naps less often | 10, 20, 35 |
+| Moonlight | Flame recharges one turn faster | 25, 55 |
+| Nana's stories | Start with a random skill | 30, 80 |
+| Wider choice | Choose from 4 skills instead of 3 | 40 |
+
+## Look and sound
+
+- 32 x 32 sprites (bosses and family portraits 48 x 48), drawn at double size without smoothing. Most come from five AI-generated sheets cut by `tools/sprites.py`; Grimble and Professor Patchwork are drawn in code by `tools/drawn.py`
+- Each room tints the tiles and props in its own colours; the candle cave is dark, the moon's bedroom bluish
+- The kitchen is a painted picture, embedded as a small WebP
+- Warm plum, orange and candlelight; Pixelify Sans for titles, Atkinson Hyperlegible for text
+- A small music box tune made in code, with a button for music, sounds only or silence
+
+## Controls
+
+| Key | Action |
+|---|---|
+| Arrows or WASD | Move, attack |
+| 1, 2, 3 | Flame, Swap, Catnip |
+| 4 | Potion |
+| 5 | Item |
+| Space | Wait |
+| Phone | Tap the board in the direction to go, tap the buttons for the rest |
+
+There is a "Reduce motion" button on the How to play screen.

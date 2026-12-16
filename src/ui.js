@@ -1,0 +1,511 @@
+{
+const ATLAS='/*ATLAS*/', F=/*FRAMES*/null;
+const $=q=>document.querySelector(q), cv=$('#c'), g=cv.getContext('2d'), ov=$('#ov'), S=64;
+document.documentElement.style.setProperty('--atlas',`url(${ATLAS})`);
+let calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const img=new Image(), KIMG=new Image();
+// Recoloured sprites: fn gets hue, saturation, lightness and the row, and returns new ones (or nothing to keep the pixel)
+const TC={}, HSL=(r,g,b)=>{r/=255;g/=255;b/=255;const M=Math.max(r,g,b),m=Math.min(r,g,b),d=M-m,l=(M+m)/2;return [d?(M===r?((g-b)/d+6)%6:M===g?(b-r)/d+2:(r-g)/d+4)*60:0,d?d/(1-Math.abs(2*l-1)):0,l]}, RGB=(h,s,l)=>[0,8,4].map(n=>{const k=(n+h/30)%12;return Math.round(255*(l-s*Math.min(l,1-l)*Math.max(-1,Math.min(k-3,9-k,1))))});
+function tint(key,n,fn,rim){
+  if(TC[key])return TC[key];
+  const f=F[n],c=document.createElement('canvas');c.width=f.w;c.height=f.h;const q=c.getContext('2d');q.drawImage(img,f.x,f.y,f.w,f.h,0,0,f.w,f.h);
+  const D=q.getImageData(0,0,f.w,f.h),d=D.data;
+  for(let i=0;i<d.length;i+=4)if(d[i+3]){const t=fn(...HSL(d[i],d[i+1],d[i+2]),Math.floor(i/4/f.w));if(t)[d[i],d[i+1],d[i+2]]=RGB(...t)}
+  q.putImageData(D,0,0);
+  if(rim){const o=document.createElement('canvas');o.width=f.w;o.height=f.h;const z=o.getContext('2d');for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1]])z.drawImage(c,a,b);z.globalCompositeOperation='source-in';z.fillStyle=rim;z.fillRect(0,0,f.w,f.h);z.globalCompositeOperation='source-over';z.drawImage(c,0,0);TC[key]=o;o.url=o.toDataURL();return o}
+  c.url=c.toDataURL();return TC[key]=c}
+const GOLD='#ffd76a', BLOOD='#ff5470';
+const hue=(to,sat=1,up=0)=>(h,s,l)=>s>.12?[to,Math.min(1,s*sat),Math.max(0,Math.min(1,l+up))]:null;
+// The look of each basic follows the side you picked for it
+const side=(a,b)=>G&&G.boons[a]?'charm':G&&G.boons[b]?'hex':'';
+const look={
+  fire:()=>({charm:()=>tint('f+','purple_flame',hue(42,1.2,.04)),hex:()=>tint('f-','purple_flame',hue(108,1.2,-.02))}[side('hearth','hell')]||(()=>null))(),
+  swap:()=>({charm:()=>tint('s+','sparkle',hue(190,1,0)),hex:()=>tint('s-','sparkle',hue(350,1.3,-.08))}[side('safe','trade')]||(()=>null))(),
+  nip:()=>({charm:()=>tint('n+','catnip',(h,s,l)=>h>230&&h<320&&s>.1?[45,1,Math.min(.8,l+.1)]:null,GOLD),hex:()=>tint('n-','catnip',(h,s,l)=>h>60&&h<170&&s>.15?[350,.75,l*.9]:null)}[side('loyal','feral')]||(()=>null))(),
+  broom:()=>({charm:()=>tint('b+','broom',(h,s,l)=>s>.15?[h>38?48:28,h>38?1:s*.5,Math.min(.92,l+.22)]:null),hex:()=>tint('b-','broom',(h,s,l)=>s>.15?[350,.8,l*.8]:null)}[side('clean','blood')]||(()=>null))(),
+  paw:()=>({charm:()=>null,hex:()=>tint('p-','paw',hue(350,1,-.05))}[side('loyal','feral')]||(()=>null))(),
+  slash:()=>({charm:()=>tint('c+','crescent_slash',hue(50,1.2,.05)),hex:()=>tint('c-','crescent_slash',hue(350,1.4,-.15))}[side('clean','blood')]||(()=>null))()};
+const FXL={purple_flame:'fire',sparkle:'swap',paw:'paw',crescent_slash:'slash'};
+const catLook=n=>{const z=side('loyal','feral');return tint(n+z,n,(h,s,l)=>h>70&&h<160&&s>.3?z==='hex'?[352,1,.55]:z==='charm'?[46,1,.6]:null:null,z==='hex'?'#c22445':z==='charm'?'#e9b949':'#b79acb')};
+// Her clothes: light for charms, dark red for hexes. With both, the dress is light and the hat is dark.
+const witchLook=n=>{const c=tally(G,CHARMS),h=tally(G,HEXES);if(!c&&!h)return null;const light=(a,s,l)=>[196,.55,Math.min(.88,l+.26)],dark=(a,s,l)=>[350,.8,l*.72];
+  return tint(n+(c&&h?'both':c?'c':'h'),n,(a,s,l,y)=>a>250&&a<335&&s>.15&&l<.62?(c&&h?y<16:!c)?dark(a,s,l):light(a,s,l):null)};
+const icL=(c,n,s)=>{if(!c)return ic(n,s);const f=F[n],[x,y,w,h]=f.b,k=Math.min(s/Math.max(w,h),s/16);return `<i aria-hidden="true" style="width:${w*k}px;height:${h*k}px;margin:${(s-h*k)/2}px ${(s-w*k)/2}px;background-image:url(${c.url});background-size:${f.w*k}px auto;background-position:${-x*k}px ${-y*k}px"></i>`};
+const ic=(n,s=32)=>{const f=F[n],[x,y,w,h]=f.b,k=Math.min(s/Math.max(w,h),s/16),W2=w*k,H2=h*k;return `<i aria-hidden="true" style="width:${W2}px;height:${H2}px;margin:${(s-H2)/2}px ${(s-W2)/2}px;background-size:${320*k}px auto;background-position:${-(f.x+x)*k}px ${-(f.y+y)*k}px"></i>`};
+const cast=a=>`<div class="cast">${a.map(([n,k])=>{const f=F[n],[x,y,w,h]=f.b;return `<i aria-hidden="true" style="width:${w*k}px;height:${h*k}px;background-size:${320*k}px auto;background-position:${-(f.x+x)*k}px ${-(f.y+y)*k}px"></i>`}).join('')}</div>`;
+let pending=null, pendingR=null, meta, G, R, sound=2, busy=0;
+try{const s=JSON.parse(localStorage.getItem('nine-lives')||'null');if(s){pending=s.run||null;pendingR=s.offer||null;meta={...newMeta(),...s.meta};if(meta.wins&&!meta.ends)meta.ends={wise:1};
+  // endings of the old story become the new ones; nothing found is ever lost
+  const old={whole:'wise',jar:'little',shadow:'mighty'};if(meta.ends)for(const k in old)if(meta.ends[k]){meta.ends[old[k]]=1;delete meta.ends[k]}
+  sound=s.sound===false?0:s.sound===true||s.sound===undefined?2:s.sound;if(s.calm)calm=true}}catch(e){}
+meta=meta||newMeta();
+const LIVE=['play','boon','event','memory','find','diary'];
+const save=()=>{try{const on=G&&LIVE.includes(G.state);localStorage.setItem('nine-lives',JSON.stringify({meta,sound,calm,run:on?pack(G):pending,offer:on?R:pendingR}))}catch(e){}};
+
+// ---- words
+const NAMES={mouse:['Mouse','Weak and jumpy. Mostly here for the jam.'],
+  green_slime:['Slime','Moves every other turn, but keeps growing. No hard feelings. No feelings at all.'],
+  small_bat:['Bat','Flies unpredictably. Even the bat is surprised.'],
+  red_spider:['Spider','Its bite webs you, and you lose a turn. It thinks this is hugging.'],
+  green_mushroom:['Mushroom','Cannot move. Every few turns it sneezes spores on the red tiles.'],
+  giant_rat:['Giant rat','Strong. Whiskers is afraid of it and would like you not to mention that.'],
+  skeleton:['Skeleton','Gets up once after it falls. Step on the bones to scatter them.'],
+  mimic_book:['Hungry book','Looks like a normal book until you come close. Has read many people.'],
+  will_o_wisp:["Will-o'-wisp",'Shoots in a straight line. Leave the red tiles.'],
+  armored_spider:['Armoured spider','Its armour takes 1 off every hit. Knitted it itself.'],
+  grumpy_jam:['Grumpy Jam','Splashes sticky jam on the red tiles around it. Has been angry since someone labelled him strawberry.'],
+  sock_goblin:['Sock Goblin','Hits nobody. Steals your coins instead and runs. Catch him within 6 turns to get them back.'],
+  dust_bunny:['Dust Bunny','Splits into two little, surprised dust bunnies when it falls.'],
+  dust_puff:['Little dust bunny','Half a dust bunny. Twice as surprised.'],
+  towel_ghost:['Towel Ghost','Shy. After a hit it hides its face for 2 turns and backs away.'],
+  angry_teapot:['Angry Teapot','Cannot walk. Blows steam along a straight line: the red tiles. Permanently annoyed.'],
+  pot_crab:['Pot Crab','Its pot blocks 2 of the first two hits. Knock it back with Catnip or a bomb to flip it: stuck for 3 turns and takes 2 more.'],
+  snapdragon:['Snapdragon','One of Nana\'s plants. Cannot walk, but bites anything that stands next to it, cats included.'],
+  mirror_witch:['Mirror Witch','A silly reflection. Copies every step you take, mirrored left to right.'],
+  kevin:['Kevin','A small slime with a bow tie. All of them are called Kevin.'],
+  slime_king:['King Jellybelly','A very proud slime with a very small crown. Makes a new Kevin every few turns.'],
+  spider_queen:['Queen Silka','Runs a tailoring business. Throws webs at the red tiles. Mind the curtains.'],
+  skeleton_king:['King Rattlebones','Owns everything lost in the house, he says. Charges along the red line, calls two skeletons when hurt. Wears Nana\'s slippers.'],
+  patchwork:['Professor Patchwork','A giant teddy bear sewn together from failed experiments. Changes his tricks twice during the fight.'],
+  grimble:['Grimble','The Lord of Mischief. Blinks around, burns the red tiles and borrows a trick from every boss you met on the way.'],
+  storm:['Lightning','Bottled weather, unbottled.']};
+const SPR={snapdragon:'red_mushroom',dust_puff:'dust_bunny',mirror_witch:'elis_walk'};
+const sk=k=>SPR[k]||k;
+const PROPER=['slime_king','spider_queen','skeleton_king','patchwork','grimble','kevin'];
+const nm=k=>NAMES[k][0];
+const the=k=>k==='bomb'?'the bomb':PROPER.includes(k)?nm(k):'the '+nm(k).toLowerCase();
+const The=k=>the(k).replace(/^the/,'The'),pl=(n,w)=>n+' '+w+(n===1?'':'s');
+const SRC={broom:'Your broom',fire:'Flame',cat:'Whiskers',trade:'Cruel trade',burn:'Fire',thorns:'Your thorned dress',bomb:'The blast',ally:'Your new friend',storm:'Lightning'};
+const SAY={stun:k=>`${The(k)} sees little stars and is stunned for 2 turns.`,rage:n=>`Blood broom: your broom now hits ${n} harder, until you get hurt.`,spread:k=>`The fire jumps to ${the(k)}.`,shield:()=>'Your magic shield takes the hit. No damage.',guard:()=>'A magic shield surrounds you. It stops the next hit.',ignite:k=>`${The(k)} is on fire and not happy about it.`,trade:k=>`Cruel trade: you and ${the(k)} swap places.`,loyal:n=>`Whiskers feels appreciated. He stays brave for ${n} turns.`,feral:()=>'Whiskers runs off into the dark to be wild for a few turns.',melt:([k,c])=>`${The(k)} falls into the lava. Bloop. You get ${pl(c,'coin')}.`,soak:k=>`${The(k)} lands in the water and is stunned for 2 turns.`,douse:()=>'The water puts the magic fire out. You are unharmed, and very clean.',fuse:()=>'A bomb is lit! It explodes after your next move. Get off the red tiles!',boom:()=>'The bomb explodes!',kickbomb:()=>'You knock the bomb away with your broom. Witches do not do this in the brochure.',fizzle:()=>'The bomb lands in the water and goes out, embarrassed.',purr:()=>'Whiskers purrs in his sleep and heals you for 1.',loot:n=>`Whiskers brought you ${pl(n,'coin')}. Do not ask.`,lootpot:()=>'Whiskers also stole a potion for you.',
+hit:o=>`${SRC[o.src]} hits ${the(o.k)} for <b>${o.n}</b>`+(o.armour?' (armour blocked 1)':'')+(o.left?`, ${o.left} health left.`:'.'),kill:([k,c])=>`${The(k)} is defeated. You get ${pl(c,'coin')}.`,
+bones:()=>'The skeleton falls apart, but it will get up again in 4 turns. Step on the bones to stop it.',ward:()=>'Your amulet blocks the blow completely.',ouch:([k,n])=>`${The(k)} hits you for <b>${n}</b>.`,spell:([k,n])=>`You stood on a red tile: ${the(k)} hits you for <b>${n}</b>.`,aim:([k,n])=>`${The(k)} takes aim. Red tiles will be hit next turn for ${n}. Step off them!`,
+bonecat:()=>'Whiskers steals a bone. That skeleton stays down for good.',bonekick:()=>'You scatter the bones. That skeleton stays down for good.',locked:()=>'The stairs are locked. Defeat the boss to open them.',pot:()=>'You drink a potion and recover up to 6 health. Strawberry.',
+fire:()=>'You cast Flame.',swap:()=>'You cast Swap: you and Whiskers trade places. He was comfortable there.',nip:k=>`You throw Catnip: Whiskers leaps at ${the(k)} and knocks it back.`,gold:n=>`You pick up ${pl(n,'coin')}.`,chest:n=>`You open a chest: ${pl(n,'coin')} and a smell of old socks.`,potion:()=>'You find a potion. Press 4 to drink it.',fish:()=>'Whiskers eats the fish. For 15 turns he fears nothing, never naps and hits 1 harder.',
+web:()=>'You are caught in a web and lose your next turn.',catback:()=>'Whiskers is back, as if nothing happened.',nap:()=>'Whiskers curls up for a nap, right here, right now. Swap or Catnip wakes him.',rise:()=>'The bones pull together and the skeleton stands up again.',mimic:()=>'That book has teeth! It was a monster all along.',split:()=>'The Slime King splits off a small slime. “Go, Kevin!”',call:()=>'The Shadow calls will-o\'-wisps to help.',sulk:k=>`${The(k)} swats Whiskers. Offended, he leaves for 6 turns. Catnip brings him back at once.`,
+rewind:()=>'Tick, tock, tick. You are back where you were 3 turns ago. Whiskers noticed.',cocoa:()=>'You drink a cup of cocoa in the middle of a fight. Heals up to 4.',globe:n=>`You shake the snow globe. ${pl(n,'monster')} ${n===1?'freezes':'freeze'} in place.`,love:k=>`${The(k)} reads your letter twice and blushes. It fights for you for 12 turns.`,unlove:k=>`${The(k)} needs some space. It is an enemy again.`,turnip:k=>`Poof! ${The(k)} is now a turnip.`,eat:()=>'You eat the turnip and heal 2. Best not to think about it.',page:k=>`The page glows. You learn <b>${BN[k][1]}</b>${on(k)>1?', level 2':''}: ${on(k)>1?BN[k][3]:BN[k][2]}.`,oldpage:n=>`You already know this page by heart. You sell it to yourself for ${pl(n,'coin')}.`,found:t=>`You found <b>${T[t][1]}</b>. ${T[t][2]}.`,sockweb:()=>'The web slides off your wool socks. Thank you, Grandma.',bell:k=>`${The(k)} swats Whiskers. His little bell jingles. He stays, out of spite.`};
+const roomName=k=>RM[k]?RM[k].n:'the cellar';
+Object.assign(SAY,{split:()=>'King Jellybelly wobbles and a new slime pops out. “Go, Kevin!”',call:()=>'Grimble whistles. Will-o\'-wisps come to help him.',sockweb:()=>'The web slides off your wool socks. Thank you, Nana.',
+potoff:()=>'Clang! The Pot Crab\'s pot falls off. Now it is just a crab.',shy:()=>'The Towel Ghost hides its face in its towel and backs away, embarrassed.',puffs:()=>'The Dust Bunny falls apart into two little, very surprised dust bunnies.',
+sockback:n=>`You get your ${pl(n,'coin')} back from the goblin's sack, plus a sock.`,steal:n=>`The Sock Goblin snatches <b>${pl(n,'coin')}</b> and runs! Catch him within 6 turns.`,stealsock:()=>'The Sock Goblin finds no coins, so he steals one of your socks. You have others.',goblinaway:n=>`The Sock Goblin escapes into a laundry basket with your ${pl(n,'coin')}. Gone.`,
+boxpop:()=>'Something jumps out of it!',boxgold:()=>'You break it open. Coins fall out.',boxpot:()=>'You break it open. There is a potion inside, still cold.',boxfish:()=>'You break it open. A fish! Whiskers is suddenly very interested.',boxdust:()=>'You break it open. Only dust. Whiskers is disappointed in you.',
+candle:()=>'You light the candle. In its light you spot something on the floor.',flip:()=>'The Pot Crab flips onto its back! Stuck for 3 turns, and every hit does 2 more.',unflip:()=>'The Pot Crab rolls back onto its feet, very offended.',stuck:k=>`${The(k)} lands in the jam and is stuck for 2 turns.`,
+snack:r=>({mushrooms:'You eat a glowing mushroom. Heals 2. Your ears tingle.',bakery:'You eat a cupcake that did not run away fast enough. Heals 2.',moon:'You step into a moonbeam. It feels like a warm blanket. Heals 2.'}[r]||'You eat a snack. Heals 2.'),
+cats:()=>'Cats everywhere, all very busy. Whiskers refuses to comment for legal reasons. Your bond grows by 5.',lull:()=>'The bard\'s ballad has reached the boss first. It is still sniffling: stunned for 3 turns.',
+storm:()=>'Thunder rumbles in a bottle. Lightning will strike the red tiles next turn, monsters too.',tick:()=>'All the clocks strike at once. Every monster freezes for a turn, and your spells recharge a little.',
+raise:()=>'King Rattlebones claps twice. Two skeletons get up to help him.',patch2:()=>'Professor Patchwork unscrews his arm and screws on a toy-making arm. “Experiment two!”',patch3:()=>'Professor Patchwork fits a spring to his feet. He will charge along red lines now.',toys:k=>k==='grimble'?'Grimble giggles and sews a dust bunny together.':'Professor Patchwork sews a dust bunny together. It has opinions already.'});
+// short words that pop up on the board: text, p = over the witch, c = over the cat
+const POP={guard:['Shield!','p'],shield:['Blocked!','p'],trade:['Cruel trade!','p'],rage:['+1 broom','p'],purr:['Purr','c'],douse:['Safe!','p'],fire:['Flame!','p'],swap:['Swap!','p'],nip:['Catnip!','c'],nap:['Nap time','c'],sulk:['Hmph!','c'],fish:['Brave!','c'],web:['Webbed!','p'],ward:['Blocked!','p'],catback:['Meow','c'],potion:['+1 potion','p'],locked:['Locked','p'],rewind:['Tick tock','p'],cocoa:['Slurp','p'],globe:['Brrr!','p'],love:['Aww','p'],turnip:['Poof!','p'],eat:['Crunch','p'],page:['New magic!','p'],found:['Ooh!','p'],sockweb:['Nope','p'],bell:['Jingle','c']};
+Object.assign(POP,{steal:['Thief!','p'],sockback:['+coins','p'],potoff:['Clang!','p'],flip:['Flip!','p'],shy:['Eep!','p'],candle:['Light!','p'],boxpop:['Boo!','p'],boxfish:['Fish!','c'],storm:['Rumble','p'],tick:['Tick!','p'],snack:['Yum','p'],cats:['Meow?','c']});
+const ITEM={gold_coins:'Coins. You keep them after death.',wooden_chest:'A chest full of coins.',health_potion:'A potion. Adds one to your bag.',fish:'A fish. Walk over it to feed Whiskers: he becomes brave for 15 turns.',turnip:'A turnip. It used to be someone. Heals 2.',charm_page:'A glowing page. Teaches you a random charm.',hex_page:'A page that whispers. Teaches you a random hex.',diary:'A page of the Family Grimoire. Grimble dropped it.',snack:'A snack. Walk over it to heal 2.'};
+// [icon, name, what it does, a remark]. One thing to wear and one thing to use at a time.
+const T={socks:['socks','Nana\'s wool socks','Spider webs no longer make you lose a turn','Itchy. Unstoppable.'],
+boots:['boots','Duck boots','You can walk on water, where nobody can follow and magic fire cannot hurt you','They quack a little. This is considered a feature.'],
+slippers:['slippers','Toasty slippers','You can walk across lava','Tested by a dragon. The dragon kept a pair.'],
+bell:['bell','Little bell','Whiskers no longer runs off when a monster hits him','He hates it. He will not take it off.'],
+cosy:['cosy','Tea cosy hat','You start every floor with a shield that stops one hit','Keeps your head warm and mostly attached.'],
+cheese:['cheese','Very old cheese','Mice and rats leave you alone unless you hit them first','Possibly older than Nana. Nobody is brave enough to ask.'],
+glasses:['glasses','Reading glasses','Flame reaches 6 tiles instead of 4, and you can spot hungry books','Also good for small print.'],
+letter:['letter','Love letter','The nearest ordinary monster within 5 tiles fights for you for 12 turns','“Do you like me? Tick yes or yes.”'],
+watch:['watch','Pocket watch','Goes back 3 turns: health, monsters, everything','It is always ten to tea.'],
+globe:['globe','Snow globe','All monsters in sight freeze for 3 turns, bosses for 1','Contains one very small, very confused village.'],
+cocoa:['cocoa','Endless cocoa','Heals you 4','With marshmallows. This is not negotiable.'],
+turnip:['twand','Turnip wand','Turns the nearest ordinary monster within 5 tiles into a turnip. Eat it to heal 2','It was supposed to make princes.']};
+// The look and words of each room: name, what you see coming in, floor, other floor, wall, colour (hue, saturation, light),
+// furniture for the solid blocks, the thing you break (box), and what bombs look like
+const RM={
+pantry:{n:'Nana\'s Jam Pantry',i:'Shelves of jam jars as far as you can see. Some of the jars are looking at you. Jars break when you walk into them.',f:'stone_floor',a:'cracked_stone_floor',w:'wall_orange_brick',h:[330,.6,0],props:['barrel','crate','barrel','crate','sack'],box:'jam_jar'},
+socks:{n:'The Lost Socks Department',i:'Every sock that ever vanished in the wash ends up here. Some of them have found new owners. The owners are goblins.',f:'tile_stone',a:'stone_floor',w:'brick_wall',h:[215,.5,0],props:['sack','crate','barrel','sack','crate'],box:'sack'},
+playroom:{n:'The Forgotten Playroom',i:'Old toys with Mama\'s and Nana\'s names on them. One of the toy boxes is humming.',f:'tile_stone',a:'cracked_stone_floor',w:'wall_orange_brick',h:[45,.35,.05],props:['crate','bookshelf','barrel','crate','banner'],box:'golden_chest'},
+mushrooms:{n:'Nana\'s Mushroom Nursery',i:'The mushrooms here are taller than you. Some glow, some sneeze. The glowing ones heal.',f:'tile_mossy_floor',a:'tile_stone',w:'wall_mossy_brick',h:[150,.9,0],props:['cauldron','barrel','alchemy_table','crate','barrel']},
+garden:{n:'The Hungry Garden',i:'Nana\'s plants have developed an appetite. Something in the corner just burped.',f:'tile_mossy_floor',a:'stone_floor',w:'wall_mossy_brick',h:[100,1.1,0],props:['barrel','crate','cauldron','barrel','sack']},
+bath:{n:'The Frog Bathhouse',i:'An old bathroom full of steam. The frogs left a note: “Back in five minutes. Do not touch the towels.”',f:'tile_stone',a:'tile_grate',w:'brick_wall',h:[180,.7,.05],props:['barrel','crate','barrel','cauldron','crate']},
+library:{n:'The Overdue Library',i:'Every book Nana forgot to return is down here, and they have been counting the days. Book piles break open.',f:'stone_floor',a:'cracked_stone_floor',w:'wall_red_brick',h:[20,.5,0],props:['bookshelf','bookshelf','candelabra','bookshelf','alchemy_table'],box:'spellbook'},
+clocks:{n:'The Clockwork Closet',i:'Hundreds of broken clocks, all ticking at different speeds. Every sixth turn they agree, and everything stops.',f:'tile_cracked',a:'tile_stone',w:'wall_orange_brick',h:[35,.4,0],props:['crate','candelabra','barrel','crate','bookshelf']},
+mirrors:{n:'The Hall of Silly Reflections',i:'Mirrors everywhere. One of your reflections waves a little too late. It copies your steps, left to right.',f:'tile_stone',a:'stone_floor',w:'brick_wall',h:[260,.4,.08],props:['candelabra','crate','banner','candelabra','barrel']},
+lab:{n:'Mama\'s Old Potion Laboratory',i:'A sign on the door: MAMA\'S LAB. KEEP OUT. THIS MEANS YOU, NANA. The handwriting is about nine years old.',f:'tile_cracked',a:'tile_stone',w:'wall_mossy_brick',h:[290,.6,0],props:['alchemy_table','cauldron','alchemy_table','barrel','bookshelf'],box:'magic_potion',bomb:'poison_potion'},
+bakery:{n:'The Unfinished Bakery',i:'It smells wonderful. The cupcakes have formed a union. Mind the hot trays.',f:'stone_floor',a:'cracked_stone_floor',w:'wall_orange_brick',h:[28,.8,.04],props:['barrel','cauldron','crate','barrel','sack'],lava:'Hot tray'},
+weather:{n:'The Weather Cupboard',i:'Nana keeps weather in bottles for later. Someone has taken the corks out. Every fourth turn, lightning.',f:'tile_stone',a:'tile_grate',w:'brick_wall',h:[205,.3,-.05],props:['barrel','crate','barrel','crate','alchemy_table']},
+candles:{n:'The Cave of a Thousand Candles',i:'It is very dark. Each candle holds a family memory. Walk into one to light it.',f:'cracked_stone_floor',a:'stone_floor',w:'brick_wall',h:[30,.5,-.1],props:['candelabra','crate','barrel','candelabra','crate'],box:'candle'},
+moon:{n:'The Moon\'s Bedroom',i:'Shh. The moon sleeps here while the sun is out. Moonbeams on the floor heal you.',f:'tile_stone',a:'stone_floor',w:'wall_red_brick',h:[235,.6,-.05],props:['bed','candelabra','bookshelf','bed','crate']},
+cats:{n:'The Secret Kingdom of Cats',i:'A whole kingdom, known only to cats. A sign says: NO DOGS. NO BATHS. FISH ON FRIDAYS.',f:'tile_stone',a:'stone_floor',w:'wall_orange_brick',h:[45,.9,.05],props:['barrel','sack','banner','crate','barrel']},
+sticky:{n:'The Sticky Kingdom',i:'A whole kingdom made of jam. The throne is wobbling.',f:'stone_floor',a:'cracked_stone_floor',w:'wall_mossy_brick',h:[300,.8,0],props:['barrel','crate','barrel','crate','barrel']},
+silken:{n:'The Silken Palace',i:'Curtains, curtains, curtains. All handmade. Please wipe your feet.',f:'tile_stone',a:'stone_floor',w:'wall_red_brick',h:[320,.5,.06],props:['banner','candelabra','bookshelf','banner','crate']},
+lostfound:{n:'The Royal Lost and Found',i:'Umbrellas, keys, one roller skate, and a throne made of things people swear they put somewhere safe.',f:'tile_cracked',a:'stone_floor',w:'brick_wall',h:[40,.3,0],props:['crate','sack','barrel','bookshelf','sack']},
+badideas:{n:'The Room of Very Bad Ideas',i:'Every experiment that went wrong ends up here. One of them is a very large teddy bear.',f:'tile_grate',a:'tile_cracked',w:'wall_red_brick',h:[15,.6,0],props:['alchemy_table','cauldron','crate','alchemy_table','barrel']},
+heart:{n:'The Heart Beneath the House',i:'The oldest room of all. The walls hum. Somewhere in the dark, Grimble giggles.',f:'tile_stone',a:'tile_cracked',w:'wall_red_brick',h:[265,.9,-.04],props:['candelabra','bookshelf','candelabra','bookshelf','banner']},
+kitchen:{n:'The kitchen',i:''}};
+// Whiskers has opinions
+const CHAT=['Whiskers inspects a brick. The brick passes.','Whiskers walks ahead as if this was all his idea.','Whiskers sneezes. Somewhere in the dark, a spider says “bless you”.','Whiskers stops to wash one paw. Just the one.','Whiskers looks at you. He knows you talk to the broom.','From far below you hear giggling. It is Grimble. It is definitely Grimble.','Whiskers pushes a pebble off a ledge. Justice.','It smells of plum jam down here. It always has.','Whiskers accepts no responsibility for recent events.','Your broom leaves a clean stripe on the floor. Mama would be proud. Mama must never know.','Whiskers has decided that this is your problem.','A sign on the wall says: “No running. No cursing. Tea at four.” It is Nana\'s handwriting.','Whiskers refuses to comment without his lawyer.','You find a hair clip in Mama\'s colours. Mama was definitely down here once.','A torn page flutters past. It says “Grimble likes:” and then nothing. Rude.','Whiskers has redistributed the available resources.'];
+const LOWCHAT=['Whiskers counts his lives, then looks at yours. He frowns.','Whiskers sits on your foot. It is either love or a hint about potions.','Whiskers would like to point out that there is a potion for this sort of thing.','Whiskers walks a little closer to you. If you mention it, he will deny it.'];
+// shown once, the first time something happens
+const TIP={lava:'Nobody walks into lava, but Catnip knocks monsters back two tiles. If lava is behind them, bloop.',water:'You need duck boots to cross water. Monsters knocked into it are stunned.',bomb:'Walk into a bomb to knock it away and light it. It explodes after your next move and hurts everyone near it, you too. Flame lights bombs next to its target.',nap:'Whiskers sometimes naps where he stands. While asleep he will not fight or move. He has no regrets.',aim:'Red tiles are a warning. Whatever stands there after your next move gets hit. Move off them, or attack and take the damage.',bones:'A skeleton gets up once. Walk over its bones, or let Whiskers steal one.',fish:'A fed cat attacks even big monsters and bosses.',web:'Spiders make you lose a turn. Burn them with Flame before they reach you, or find some wool socks.',sulk:'Whiskers cannot die, but a hit makes him leave for a while.',hide:'Whiskers is scared of big monsters and will not fight them by himself. Catnip makes him attack anyway.',hunt:'A sword over Whiskers means he has picked a target and will go after it.',found:'You have one slot for something to wear and one for something to use. If the slot is full, you can swap. Press 5 to use an item.',page:'Pages on the floor teach you magic for free. Gold pages hold charms, red pages hold hexes.'};
+Object.assign(TIP,{box:'Jars, baskets and book piles break when you walk into them: coins, potions, fish, or now and then a monster.',jam:'Jam is sticky. A monster that walks or is knocked into it is stuck for a while. Your boots are jam-proof.',steal:'Sock Goblins steal coins and run. Whiskers loves hunting them, and Flame reaches far.',storm:'Lightning hits the red tiles next turn. It hits monsters too, so lure them there.',tick:'In the Clockwork Closet everything freezes every sixth turn. Plan your big hit for that moment.',candle:'Lit candles show things on the floor. Each candle can be lit once.',shy:'A shy monster does not fight back while it hides its face. Chase it!',flip:'A flipped Pot Crab is helpless for 3 turns, and every hit does 2 more.'});
+const on=k=>G.boons[k]||0;
+const SP={fire:['purple_flame',()=>on('hearth')?'Hearthfire':on('hell')?'Hellfire':'Flame',()=>`Burns the ${on('hearth')>1?'2 nearest enemies':'nearest enemy'} within ${flameRange(G)} tiles for <b>${flameDmg(G)}</b>${on('hearth')?on('hearth')>1?' and heals you 1 for each':' and heals you 1':''}${on('hell')?`, then it burns for <b>${burnDmg(G)}</b> a turn, 4 turns`+(on('hell')>1?'. If it dies burning, the fire spreads':''):''}. Walls block it.`],
+swap:['sparkle',()=>on('safe')?'Safe step':on('trade')?'Cruel trade':'Swap',()=>on('trade')?`Trade places with the nearest enemy within 4 tiles: <b>${tradeDmg(G)}</b> damage and stunned for 2 turns${on('trade')>1?', like everything next to it':''}. With no enemy near, trades with Whiskers.`:`You and Whiskers trade places, however far apart you are. Wakes him up.${on('safe')?` A shield then stops the next hit${on('safe')>1?', and you heal 1':''}.`:''}`],
+item:['',()=>G.active?T[G.active][1]:'Empty slot',()=>G.active?T[G.active][2]+'.':'Something to use goes here. Look around the cellar, or ask the wizard.'],
+nip:['catnip',()=>on('loyal')?'Loyal cat':on('feral')?'Feral cat':'Catnip',()=>`Whiskers leaps at the enemy nearest to you for <b>${nipDmg(G)}</b>${on('feral')>1?', hitting everything around it too,':''} and knocks it back 2 tiles. Works even if he is asleep, scared or away.${on('loyal')?` Then he stays brave for ${on('loyal')>1?'8 turns, and his kills heal you 1':'5 turns'}.`:''}${on('feral')?` Then he runs off for ${4-on('feral')} turns.`:''}`],
+pot:['health_potion',()=>'Potion',()=>'Restores 6 health. Uses up one potion.'],wait:['hourglass',()=>'Wait',()=>'Skip a turn. Let an enemy step next to you, then hit it first.']};
+const broomName=()=>on('clean')?'Clean sweep':on('blood')?'Blood broom':'Broom', broomText=()=>`Walk into an enemy to hit it for <b>${broomDmg(G)}</b>.${on('clean')?` Every ${on('clean')>1?'third':'fourth'} hit stuns for 2 turns (bosses take 2 more instead).`:''}${on('blood')?` Each monster it defeats adds 1 damage, up to +${on('blood')>1?5:3}. Getting hurt ${on('blood')>1?'takes away 1':'resets it'}.`:''}`;
+const ORDER=['fire','swap','nip','pot','item','wait'];
+const sic=(k,s)=>k==='item'?G.active?ic(T[G.active][0],s):`<i aria-hidden="true" class="hole" style="width:${s-8}px;height:${s-8}px;margin:4px"></i>`:look[k]?icL(look[k](),SP[k][0],s):ic(SP[k][0],s);
+const why=k=>k==='wait'?'Always ready':k==='item'&&!G.active?'Empty':k==='item'&&!G.cd.item&&!canCast(G,k)?G.active==='cocoa'?'Health is full':G.active==='watch'?'Nothing to undo yet':'No monster in range':k==='pot'?(G.pot?G.hp<G.max?`You have ${G.pot}`:`You have ${G.pot}, health is full`:'None left'):G.cd[k]?`Ready in ${pl(G.cd[k],'turn')}`:canCast(G,k)?'Ready':k==='fire'?'No enemy in range':k==='swap'?'Whiskers is away':'No enemy to attack';
+// [icon, name, text at level 1, text at level 2]
+const BN={heart:['heart','Warm heart','+3 health'],claws:['paw','Sharp claws','+1 damage for Whiskers'],haste:['hourglass','Quick spells','Spells recharge one turn faster'],thorns:['spider_web','Thorned dress','Whoever hits you loses 1 health'],harvest:['healing','Harvest','Every third kill heals 1 health'],ward:['shield','Amulet','Every fourth blow does no harm'],
+hearth:['purple_flame','Hearthfire','Flame also heals you 1','Flame hits 2 enemies and heals you 1 for each'],hell:['purple_flame','Hellfire','Flame sets the enemy on fire: 1 damage a turn for 4 turns','The fire burns for 2 a turn, and spreads when a burning enemy dies'],
+safe:['sparkle','Safe step','Swap gives you a shield that stops the next hit','Swap also heals you 1'],trade:['sparkle','Cruel trade','Swap places with the nearest enemy instead of Whiskers: 4 damage and stunned for 2 turns','7 damage, and everything next to it is stunned too'],
+loyal:['catnip','Loyal cat','After Catnip, Whiskers is brave for 5 turns and attacks anything','Brave for 8 turns, and his kills heal you 1 while he is brave'],feral:['catnip','Feral cat','Catnip does double damage, then Whiskers runs off for 3 turns','Catnip also hits everything around the target, and Whiskers is back after 2 turns'],
+clean:['broom','Clean sweep','Every fourth broom hit stuns the enemy for 2 turns. Bosses take 2 more damage instead','Every third broom hit'],blood:['broom','Blood broom','Each monster the broom defeats makes it hit 1 harder, up to +3, until you get hurt','Up to +5, and getting hurt only takes away 1']};
+const BASE={hearth:'Flame',hell:'Flame',safe:'Swap',trade:'Swap',loyal:'Catnip',feral:'Catnip',clean:'Broom',blood:'Broom'};
+const kind=k=>CHARMS.includes(k)?'charm':HEXES.includes(k)?'hex':'';
+// icon in the colours of its side, whether or not you own it yet
+const bic=(k,s)=>{const t=kind(k),old=G.boons;if(!t)return ic(BN[k][0],s);G.boons={[k]:1};const key={Flame:'fire',Swap:'swap',Catnip:'nip',Broom:'broom'}[BASE[k]],c=look[key]();G.boons=old;return icL(c,BN[k][0],s)};
+const btext=k=>{const l=on(k);return RIVAL[k]&&l===1?BN[k][3]:BN[k][2]};
+const tag=k=>kind(k)?`<em class="${kind(k)}">${kind(k)==='charm'?'Charm':'Hex'} for ${BASE[k]}${on(k)===1?', level 2':''}</em>`:'';
+const PK={hat:['heart','Mama\'s sturdy hat','+2 health'],
+  broom:['broom','Nana\'s iron-bound broom','+1 broom damage'],
+  claws:['paw','Cat gym','+1 damage for Whiskers'],
+  flask:['health_potion','Jam-jar potions','+1 starting potion'],
+  treats:['fish','Treats','Whiskers naps less often'],
+  moon:['purple_flame','Moonlight','Flame recharges one turn faster'],
+  memory:['grimoire','Nana\'s stories','Start with a random skill'],
+  choice:['scroll','Wider choice','Choose from 4 skills instead of 3']};
+// What you learn after each boss, in order: the first, second and third boss of the expedition
+const MEM=[
+ ['A note from Grimble','Stuck to the boss is a page torn from the Grimoire. In big, wobbly letters: “GRIMBLE WAS HERE. GRIMBLE IS BORED. GRIMBLE WANTS TO PLAY.” Under it, a tiny drawing of a jar with a sad face.'],
+ ['Mama\'s handwriting','Among the mess you find a school notebook. “Beatrice, age nine. Experiment: make the cellar BIGGER.” Underneath, in red: “It worked. Do NOT tell Mum.” So that is why the cellar never ends.'],
+ ['The label on the jar','You find the bottom half of the broken jar. The label, in Nana\'s round handwriting, much younger: “GRIMBLE. My mistake. Made him on my tenth birthday, could not unmake him. Sorry, little one. Jar for now.” The “for now” has been underlined twice.']];
+const TROPHY={slime_king:'King Jellybelly drops his tiny crown and a friendly little slime. It comes home in a jam jar.',spider_queen:'Queen Silka gives you a curtain, “to replace the ones you stood on”. It is beautiful. It is very slightly sticky.',skeleton_king:'King Rattlebones hands over Nana\'s slippers. “She can have them back. They pinch.”',patchwork:'Professor Patchwork shrinks back into a small, slightly singed teddy bear. You take him home. He seems relieved.'};
+// What the bosses say before the fight
+const BOSSTALK={slime_king:['“HALT!” says King Jellybelly. “Bow before the ruler of the Sticky Kingdom!”','“It is a jam jar,” you say.','“It is a KINGDOM jar.” Behind him, a small slime called Kevin nods very seriously.'],
+spider_queen:['“Do you know how long it took me to make those curtains?” asks Queen Silka.','“They are very pretty,” you say.','“Thank you. I shall attack you slightly less enthusiastically.”'],
+skeleton_king:['“Everything lost in this house belongs to me!” says King Rattlebones. “Umbrellas! Keys! Left socks!”','You look at his feet. “Are those Nana\'s slippers?”','“...Finders keepers.”'],
+patchwork:['“Ah, a visitor!” says Professor Patchwork, adjusting his button eye. “I am Experiment Forty-Two. Also Seven. Also Nineteen.”','“Who made you?”','“Several people, all of them young and all of them in trouble.” He cracks his stitches. “Shall we?”'],
+grimble:['A small purple shape sits on the Family Grimoire like a hen on an egg. “You found me!” says Grimble. “Nobody ever finds me. Nobody ever even LOOKS.”','“You stole our book,” you say.','“I BORROWED it. I have been in a jar for fifty years. Do you know how boring a jar is?” His eyes go very big. “Play with me!”']};
+// The Family Grimoire: pages are found in order and kept forever
+const PAGES=[['Elisabeth\'s first spell','In crayon: “LIGHT A CANDEL.” Under it, in Mama\'s neat hand: “Candle lit. Curtains also lit. A promising start. Fire blanket now kept in the kitchen.”'],
+['Mama\'s healing potion','Three drops of dew, one sprig of mint, a spoonful of honey and “a kind word, said out loud, while stirring”. In the margin: “The kind word is not optional, Elisabeth.”'],
+['The first magical cat','Long ago, the family\'s first witch found a black kitten in a thunderstorm. It sat on her spellbook and would not move. She decided this meant it was helping. Every cat since has agreed.'],
+['Nana\'s secret plum jam','Plums, sugar, a pinch of cinnamon, and you must sing while you stir. “Jam sets better when it knows the tune.” The song is written below. It has eleven verses. Nine of them are about cats.'],
+['A forbidden spell','THE SPELL OF MAKING SOMETHING FROM NOTHING. Do not try this. The page is mostly scorch marks and one small, purple paw print.'],
+['Mama\'s childhood','A drawing by Beatrice, age eight: Nana, very tall, with steam coming out of her ears. Caption: “Mum when I made the cellar bigger.” Then, age nine: “Mum when I made it bigger AGAIN.”'],
+['Nana\'s experiment','Annabelle, age ten: “Today I tried the forbidden spell. Something came out. It is small and purple and it giggles. It ate my birthday cake and then my homework. I have named it Grimble.”'],
+['Where Grimble came from','Annabelle, a week later: “Grimble is not bad, only bored, and so much magic in such a small thing gets up to mischief. Mum says he must go in a jar until I am old enough to look after him.” A long gap. Then, in grown-up writing: “I never went back for him.”'],
+['The secret of the nine lives','In very old ink: “A witch\'s cat has nine lives so that he can give them away. He gives them only to someone he has chosen.” A muddy paw print has been stamped beside it. It looks a lot like Whiskers\'s.']];
+// After a defeat, Whiskers spends one of his lives and brings you home
+const DEATH=['A ring of green sparks, a puff of cat hair, and you are back in the kitchen. Whiskers pretends he did not save you.','Whiskers counts his remaining lives on his claws. He sighs and heads for his bowl.','Mama, without looking up from the cauldron: “Elisabeth. Why is there a frog in your hat?” A pause. “Actually, no. I don\'t want to know.”','You land on the kitchen floor with a soft thump. Nana hands you a cup of tea without a word. She is trying very hard not to look at the cellar door.','“Meow,” says Whiskers. It sounds a lot like “be careful”.','Mama: “Elisabeth! What did I tell you about the cellar?” Then, much quieter: “...And why is your hat smoking?”','Whiskers has put a blanket over you. It is his blanket. There is a lot of hair on it.','Nana: “The cellar? Oh, I haven\'t been down there in years.” She says this very quickly and leaves the room.'];
+
+// ---- sound
+let ac; const SND={step:[150,.03,.03,'square'],hit:[220,.07,.07,'square'],me:[90,.16,.12,'sawtooth'],fire:[520,.18,.06,'triangle'],gold:[880,.1,.06,'triangle'],win:[660,.4,.08,'triangle'],cat:[640,.12,.05,'triangle']};
+// A small music box. Each number is a note of the scale, 0 is a rest.
+const SCALE=[0,261.6,293.7,329.6,349.2,392,440,493.9,523.3,587.3,659.3,698.5,784],TUNE=[5,0,8,10,0,8,9,0,6,8,0,0, 5,0,8,10,0,12,11,0,9,10,0,0, 10,0,9,8,0,6,5,0,6,8,0,5, 4,0,6,8,0,6,5,0,3,1,0,0],BASS=[1,4,1,5,6,5,4,1];
+let beat=0,box=null;
+function note(f,v,d,w='sine'){const o=ac.createOscillator(),a=ac.createGain(),t=ac.currentTime;o.type=w;o.frequency.value=f;a.gain.setValueAtTime(.0001,t);a.gain.exponentialRampToValueAtTime(v,t+.02);a.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(a).connect(ac.destination);o.start();o.stop(t+d)}
+function music(){clearInterval(box);box=null;if(sound<2||document.hidden)return;try{ac=ac||new AudioContext();ac.resume();box=setInterval(()=>{try{const i=beat++%(TUNE.length*2),n=TUNE[i%TUNE.length],quiet=i>=TUNE.length;if(n&&!(quiet&&i%3))note(SCALE[n]*(quiet?1:2),.022,1.5);if(i%6===0)note(SCALE[BASS[(i/6)%8]]/2,.03,2.2,'triangle')}catch(e){}},290)}catch(e){}}
+document.addEventListener('visibilitychange',music);
+addEventListener('pointerdown',()=>{if(!box)music()});addEventListener('keydown',()=>{if(!box)music()});
+function beep(k){if(!sound)return;try{ac=ac||new AudioContext();const [f,d,v,w]=SND[k],o=ac.createOscillator(),a=ac.createGain(),t=ac.currentTime;o.type=w;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(k==='gold'||k==='win'||k==='cat'?f*1.6:f*.6,t+d);a.gain.setValueAtTime(v,t);a.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(a).connect(ac.destination);o.start();o.stop(t+d)}catch(e){}}
+
+// ---- drawing
+const pos={}; let aim=null; let fx=[], bumps={}, flash={}, shake=0, last=0;
+const spr=(n,x,y,o={})=>{const f=F[n],w=f.w*2*(o.s||1),h=f.h*2*(o.s||1),X=Math.round(x*S+(S-w)/2),Y=Math.round(y*S+S-h);g.save();if(o.a!==undefined)g.globalAlpha=o.a;if(o.flip){g.translate(X*2+w,0);g.scale(-1,1)}g.drawImage(o.img||img,o.img?0:f.x,o.img?0:f.y,f.w,f.h,X,Y,w,h);g.restore()};
+// Each room has its own colours: its tiles are recoloured once and kept
+const rlook=()=>RM[G.room]||RM.pantry;
+const rtile=n=>{const r=rlook();if(!r.h)return null;const [hh,ss,ll]=r.h;return tint('r'+G.room+n,n,(h,s,l)=>[hh,Math.min(1,s*ss+.1*ss),Math.max(0,Math.min(1,l+ll))])};
+const tile=(n,x,y)=>spr(n,x,y,{img:rtile(n)});
+const DARK=()=>roomOf(G).rule==='dark';
+function draw(now=performance.now()){
+  if(!G)return; const dt=Math.min(50,now-last); last=now;
+  g.setTransform(1,0,0,1,0,0); g.imageSmoothingEnabled=false; g.fillStyle='#1a1024'; g.fillRect(0,0,704,704);
+  if(shake>0&&!calm){g.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);shake*=.85;if(shake<.5)shake=0}
+  const r=rlook(),a=r.f,b=r.a,w=r.w,hz=k=>k==='lava'&&G.room==='bakery'?tint('tray','tile_lava',(h,s,l)=>[28,s*.8,l*.9]):null;
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const edge=x<1||y<1||x>9||y>9,v=edge?1:G.block[y][x],z=!edge&&G.haz[y][x];
+    if(v===1)tile(w,x,y);else if(z&&z!=='jam')spr('tile_'+z,x,y,{img:hz(z)});else tile((x*7+y*5+G.floor)%9===0?b:a,x,y);
+    if(z==='jam'){g.fillStyle='#7a1f5cc8';g.beginPath();g.roundRect(x*S+5,y*S+7,S-10,S-12,14);g.fill();g.fillStyle='#b23c86';g.fillRect(x*S+14,y*S+16,10,6);g.fillRect(x*S+40,y*S+34,6,6);g.fillStyle='#f2a0d0';g.fillRect(x*S+16,y*S+16,4,3)}
+    if(v>1)spr(r.props[v-2],x,y)}
+  for(const o of G.boxes||[]){if(r.box==='candle'){if(o.lit){const q=g.createRadialGradient(o.x*S+32,o.y*S+20,4,o.x*S+32,o.y*S+20,110);q.addColorStop(0,'#ffc46a55');q.addColorStop(1,'#ffc46a00');g.fillStyle=q;g.fillRect(o.x*S-90,o.y*S-90,244,244)}spr('candle',o.x,o.y,{img:o.lit?null:tint('unlit','candle',(h,s,l)=>[h,s*.15,l*.6])})}else spr(r.box||'barrel',o.x,o.y)}
+  // a torch-lit room: darker towards the edges
+  const P=pos[1]||G.p,l=g.createRadialGradient(P.x*S+32,P.y*S+32,120,P.x*S+32,P.y*S+32,620);l.addColorStop(0,'#ffb75e2e');l.addColorStop(.45,'#ff9a4a14');l.addColorStop(1,'#1e0b1e8c');
+  for(const [x,y,n] of [[2,0,'banner'],[8,0,'banner'],[0,5,'candle'],[10,5,'candle']])spr(n,x,y);
+  spr('stairs_down',G.stairs.x,G.stairs.y,{a:G.boss&&G.foes.length?.45:1});
+  if(G.boss&&G.foes.length)spr('iron_gate',G.stairs.x,G.stairs.y);
+  g.fillStyle=l;g.fillRect(0,0,704,704);
+  for(const [x,y] of [[0,5],[10,5]]){const q=150+(calm?0:8*Math.sin(now/170+x)),w=g.createRadialGradient(x*S+32,y*S+24,4,x*S+32,y*S+24,q);w.addColorStop(0,'#ffc46a66');w.addColorStop(1,'#ffc46a00');g.fillStyle=w;g.fillRect(0,0,704,704)}
+  const pulse=calm?.45:.36+.14*Math.sin(now/130);
+  for(const m of G.marks){g.fillStyle=`rgba(255,60,60,${pulse})`;g.fillRect(m.x*S+3,m.y*S+3,S-6,S-6);g.strokeStyle='#ff8d7a';g.lineWidth=3;g.strokeRect(m.x*S+5,m.y*S+5,S-10,S-10)}
+  if(aim&&!screen&&aim!=='pot'&&aim!=='wait'&&!(aim==='item'&&!G.active)){const ring=(q,c)=>{g.strokeStyle=c;g.lineWidth=4;g.strokeRect(q.x*S+4,q.y*S+4,S-8,S-8)},ln=(a,b)=>{g.setLineDash([10,8]);g.strokeStyle='#ffd27a';g.lineWidth=4;g.beginPath();g.moveTo(a.x*S+32,a.y*S+32);g.lineTo(b.x*S+32,b.y*S+32);g.stroke();g.setLineDash([])};
+    if(aim==='fire'){g.fillStyle='#c86bff2e';for(let y=1;y<10;y++)for(let x=1;x<10;x++)if(!solid(G,x,y)&&cheb({x,y},G.p)<=flameRange(G)&&sight(G,G.p,{x,y}))g.fillRect(x*S,y*S,S,S);targets(G,G.p,flameRange(G)).slice(0,on('hearth')>1?2:1).forEach(e=>{ln(G.p,e);ring(e,'#ffd27a')})}
+    const vt=aim==='swap'&&tradeTarget(G);if(vt){ln(G.p,vt);ring(G.p,'#ff5470');ring(vt,'#ff5470')}
+    else if(aim==='swap'&&!G.cat.away){ln(G.p,G.cat);ring(G.p,'#ffd27a');ring(G.cat,'#ffd27a')}
+    if(aim==='item'&&(G.active==='letter'||G.active==='turnip')){const v=victim(G);if(v){ln(G.p,v);ring(v,'#ffd27a')}}
+    if(aim==='item'&&G.active==='globe')targets(G,G.p,9).forEach(v=>ring(v,'#9fe3ff'));
+    if(aim==='nip'){const q=nipSpot(G);if(q){if(!G.cat.away)ln(G.cat,q.e);ring(q.e,'#ffd27a');if(!FOES[q.e.k].boss){const n={x:q.e.x+q.dx*(q.into?1.4:1),y:q.e.y+q.dy*(q.into?1.4:1)};g.save();g.translate(n.x*S+32,n.y*S+32);g.rotate(Math.atan2(q.dy,q.dx));g.fillStyle=q.into?'#ff7a3c':'#ffd27a';g.strokeStyle='#1a1024';g.lineWidth=4;g.beginPath();g.moveTo(20,0);g.lineTo(-8,-18);g.lineTo(-8,18);g.closePath();g.stroke();g.fill();g.restore()}}}}
+  for(const o of G.items){const y=o.y+(calm?0:Math.sin(now/300+o.x)*.03),big=o.k==='trinket'||/page|diary/.test(o.k);
+    if(big){g.fillStyle=o.k==='hex_page'?'rgba(255,84,112,.3)':'rgba(255,221,130,.32)';g.beginPath();g.arc(o.x*S+32,o.y*S+38,26+(calm?0:3*Math.sin(now/350)),0,7);g.fill()}
+    if(o.k==='trinket')spr(T[o.t][0],o.x,y);else if(o.k==='charm_page')spr('spellbook',o.x,y,{img:tint('pg+','spellbook',(h,s,l)=>h>250&&h<330?[42,.85,Math.min(.85,l+.22)]:null)});else if(o.k==='hex_page')spr('cursed_book',o.x,y,{img:tint('pg-','cursed_book',(h,s,l)=>h>250&&h<330?[350,.8,l]:null)});else spr(o.k==='diary'?'grimoire':o.k==='snack'?SNACK[G.room]||'healing':o.k,o.x,y)}
+  for(let y=1;y<10;y++)for(let x=1;x<10;x++)if(G.haz[y][x]==='lava'){g.fillStyle=`rgba(255,170,40,${calm?.18:.14+.1*Math.sin(now/400+x*2+y)})`;g.fillRect(x*S,y*S,S,S)}
+  for(const o of G.bombs)spr(rlook().bomb||'bomb',x0(o,now),o.y,{s:o.lit&&!calm?1.05+.1*Math.sin(now/60):1});
+  const all=[...G.foes,{...G.p,me:1},...(G.cat.away?[]:[{...G.cat,cat:1}])];
+  for(const e of all){const p=pos[e.id]=pos[e.id]||{x:e.x,y:e.y};const k=calm||e.jump?1:Math.min(1,dt/55);p.x+=(e.x-p.x)*k;p.y+=(e.y-p.y)*k}
+  G.foes.forEach(e=>e.jump=0);
+  all.sort((a,b)=>pos[a.id].y-pos[b.id].y);
+  for(const e of all){
+    let {x,y}=pos[e.id];const u=bumps[e.id];if(u){const t=(now-u.t)/150;if(t<1){const s=Math.sin(t*Math.PI)*.35;x+=u.dx*s;y+=u.dy*s}else delete bumps[e.id]}
+    const bob=calm?0:Math.sin(now/260+e.id)*.02;
+    const hurtNow=flash[e.id]&&now-flash[e.id]<170; if(hurtNow)g.filter='brightness(2.2)';
+    if(e.me){const n=flash[1]&&now-flash[1]<320?'elis_hurt':busy==='cast'?'elis_cast_s':busy==='broom'?'elis_broom':'elis_walk';if(G.shield){g.strokeStyle='#8fe0ff';g.lineWidth=3;g.beginPath();g.arc(x*S+32,y*S+36,36,0,7);g.stroke()}spr(n,x,y+bob,{flip:e.face<0,img:witchLook(n)})}
+    else if(e.cat){const n=leap>now?'cat_leap':e.plan==='sleep'?'cat_sleeping':e.plan==='hide'?'cat_angry':'cat_walk';spr(n,x,y,{img:catLook(n),flip:e.face<0});
+      if(e.plan==='sleep'){g.fillStyle='#fff';g.font='600 20px "Pixelify Sans",monospace';g.fillText('zzz',x*S+34,y*S+20)}
+      else if(e.plan!=='follow')spr(e.plan==='hunt'?'sword':'shield',x+.28,y-.42,{s:.8});
+      if(e.fed)spr('fish',x-.3,y-.45,{s:.7})}
+    else if(e.down)spr('skeleton_bones',x,y);
+    else if(e.asleep){spr('mimic_book',x,y,{s:.8});if(G.passive==='glasses')spr('skull',x+.3,y-.45,{s:.8})}
+    else{const n=frame(e);spr(n,x,y+bob,{flip:e.k==='mirror_witch'?G.p.x>e.x:G.p.x<e.x,s:e.k==='dust_puff'?.7:1,img:e.k==='mirror_witch'?tint('mirror','elis_walk',(h,s,l)=>[205,.45,Math.min(.92,l*.6+.4)]):null});
+      if(e.shy&&e.k==='towel_ghost'){g.fillStyle='#ffd1e0';g.font='600 18px "Pixelify Sans",monospace';g.fillText('eep',x*S+38,y*S+10)}
+      if(e.loot){spr('gold_coins',x+.3,y-.5,{s:.6});g.fillStyle='#ffd76a';g.font='600 18px "Pixelify Sans",monospace';g.fillText(6-(e.run||0)+'',x*S+4,y*S+10)}
+      if(e.ally)spr('heart',x,y-.75+(calm?0:.05*Math.sin(now/200)),{s:1});
+      if(e.burn)spr('purple_flame',x+(calm?0:Math.sin(now/90)*.04),y-.3,{s:1.1,a:.9,img:look.fire()});
+      if(e.stun){g.fillStyle='#8fd3ff';g.font='600 20px "Pixelify Sans",monospace';g.fillText('stunned',x*S-6,y*S+8)}
+      const bw=FOES[e.k].boss?84:46,X=x*S+32-bw/2,Y=y*S+S-3;g.fillStyle='#1a1024';g.fillRect(X-2,Y-2,bw+4,8);g.fillStyle=e.ally?'#ff9ec0':'#ff5a5a';g.fillRect(X,Y,bw*Math.max(0,e.hp/e.max),4)}
+    g.filter='none';
+  }
+  // the candle cave is dark, except near you, near Whiskers and near lit candles; danger stays visible
+  if(DARK()){const d=document.createElement('canvas');d.width=d.height=704;const q=d.getContext('2d');q.fillStyle='rgba(10,4,16,.8)';q.fillRect(0,0,704,704);q.globalCompositeOperation='destination-out';
+    const hole=(x,y,r)=>{const z=q.createRadialGradient(x*S+32,y*S+32,r*.35,x*S+32,y*S+32,r);z.addColorStop(0,'#000');z.addColorStop(1,'#0000');q.fillStyle=z;q.fillRect(0,0,704,704)};
+    hole(P.x,P.y,190);if(!G.cat.away)hole((pos[2]||G.cat).x,(pos[2]||G.cat).y,90);for(const o of G.boxes||[])hole(o.x,o.y,o.lit?170:46);if(G.stairs)hole(G.stairs.x,G.stairs.y,50);g.drawImage(d,0,0);
+    for(const m of G.marks){g.strokeStyle='#ff8d7a';g.lineWidth=3;g.strokeRect(m.x*S+5,m.y*S+5,S-10,S-10)}}
+  if(G.room==='moon'){g.fillStyle='rgba(60,80,160,.16)';g.fillRect(0,0,704,704)}
+  fx=fx.filter(f=>now-f.s<f.d);
+  for(const f of fx){const t=Math.max(0,(now-f.s)/f.d);if(now<f.s)continue;
+    if(f.n!==undefined){const nt=f.c==='name';g.font=`600 ${nt?Math.min(50,1150/f.n.length):30}px "Pixelify Sans",monospace`;g.textAlign='center';if(nt)g.globalAlpha=Math.min(1,3*(1-t));const X=f.x*S+32,Y=f.y*S+16-(nt?0:t*30);g.lineWidth=6;g.strokeStyle='#1a1024';g.strokeText(f.n,X,Y);g.fillStyle=f.c==='me'?'#ff7d7d':f.c==='heal'?'#a9ec67':'#fff0c9';g.fillText(f.n,X,Y);g.textAlign='left';g.globalAlpha=1}
+    else{let x=f.x,y=f.y;if(f.from){x=f.from[0]+(f.x-f.from[0])*Math.min(1,t*1.6);y=f.from[1]+(f.y-f.from[1])*Math.min(1,t*1.6)}spr(f.k,x,y-.2,{a:1-t*t,s:1+t*.5,img:f.img})}}
+}
+const SNACK={mushrooms:'healing',bakery:'teapot',moon:'sparkle',cats:'fish'};
+const frame=e=>{const k=sk(e.k);if(e.k==='pot_crab')return e.flip?'pot_crab_act':k;return (e.act||e.shy||e.loot)&&F[k+'_act']?k+'_act':k};
+let leap=0;
+const x0=(o,now)=>o.lit&&!calm?o.x+.03*Math.sin(now/25):o.x;
+const loop=n=>{draw(n);requestAnimationFrame(loop)};
+
+function play(){const now=performance.now();let s='';
+  for(const e of G.ev){
+    if(e.t==='bump'){bumps[e.id]={...e,t:now};if(e.id===1){busy='broom';setTimeout(()=>{if(busy==='broom')busy=0},220)}}
+    if(e.t==='num'){fx.push({x:e.x,y:e.y,n:e.n,c:e.c,s:now,d:750});if(e.id)flash[e.id]=now;if(e.c==='me'){shake=12;s='me'}else if(!s)s='hit'}
+    if(e.t==='fx'){fx.push({...e,img:e.cold?tint('s+','sparkle',hue(190,1,0)):FXL[e.k]&&look[FXL[e.k]](),s:now,d:e.from?520:450});if(e.k==='purple_flame'){s='fire';busy='cast';setTimeout(()=>busy=0,260)}if(e.k==='paw'){if(!s)s='cat';leap=now+380}}
+    if(e.t==='quake'){shake=22;s='me'}
+    if(e.t==='puff')fx.push({k:'sparkle',x:e.x,y:e.y,s:now,d:420});
+    if(e.t==='boom')fx.push({k:e.k,x:e.x,y:e.y,s:now,d:380});
+  }
+  G.ev=[];return s}
+
+// ---- panel
+function hud(){
+  
+  $('#snd').textContent=['Muted','Sounds','Music'][sound];$('#snd').setAttribute('aria-label',['Sound is off','Sounds only, no music','Music and sounds'][sound]);
+  cv.setAttribute('aria-label','Game board. Arrows: move, 1 to 3: spells, 4: potion, space: wait.');
+  if(!G)return;
+  $('#hpb b').style.width=100*G.hp/G.max+'%';$('#hpb em').textContent='Health '+G.hp+' / '+G.max;
+  $('#fl').innerHTML=ic('stairs_down',26)+'Floor '+G.floor+' / '+LAST;$('#co').innerHTML=ic('cat_token',26)+meta.coins;$('#lv').innerHTML=ic('paw',24)+meta.lives;$('#lv').title='Whiskers has '+meta.lives+(meta.lives===1?' life':' lives')+' left';$('#rm').innerHTML=`<b>${RM[G.room]?RM[G.room].n:''}</b>${roomOf(G).rule==='storm'?` · lightning in ${4-G.turn%4} turns`:roomOf(G).rule==='clock'?` · the clocks strike in ${6-G.turn%6} turns`:''}`;
+  ORDER.forEach((k,i)=>{const el=$('#s-'+k),off=k!=='wait'&&!canCast(G,k);el.className=off?'off':'';el.innerHTML=sic(k,34)+`<span class="n">${{fire:'Flame',swap:'Swap',nip:'Catnip',pot:'Potion',wait:'Wait',item:G.active?T[G.active][1].split(' ').pop().replace(/^./,q=>q.toUpperCase()):'Empty'}[k]}</span><span class="d"><b>${SP[k][1]()}</b> <kbd>${['1','2','3','4','5','Space'][i]}</kbd> <em>${why(k)}</em><br>${SP[k][2]()}</span><small>${k==='pot'?'×'+G.pot:G.cd[k]||''}</small>`;el.setAttribute('aria-label',SP[k][1]()+'. '+why(k))});
+  $('#log').innerHTML=hist.length?hist.slice(0,3).map((l,i)=>l.map(t=>`<p class="${i||quiet?'old':''}">${t}</p>`).join('')).join(''):`<p>Reach the stairs. Walk into an enemy to hit it with your broom for <b>${broomDmg(G)}</b>.</p>`;
+  $('#spd').innerHTML='<h3>Your spells</h3>'+ORDER.map(k=>`<div>${sic(k,30)}<span><b>${SP[k][1]()}.</b> ${SP[k][2]()}</span></div>`).join('');
+  $('#brm').innerHTML=icL(look.broom(),'broom',34)+`<span><b>${broomName()}</b><br>${broomText()}</span>`;
+  $('#worn').innerHTML=G.passive?ic(T[G.passive][0],34)+`<span><b>${T[G.passive][1]}</b><br>${T[G.passive][2]}.</span>`:`<i aria-hidden="true" class="hole" style="width:26px;height:26px;margin:4px"></i><span><b>Nothing to wear</b><br>Look around the cellar for something with a special power.</span>`;
+  const tp=$('#tip');tp.hidden=!tip;tp.innerHTML=tip?'<b>New:</b> '+TIP[tip.k]:'';
+  const ks=[...new Set(G.foes.filter(e=>!e.asleep).map(e=>e.k))];
+  const c=G.cat,big=G.foes.filter(e=>!e.down&&!e.asleep&&FOES[e.k].big).sort((a,b)=>cheb(a,c)-cheb(b,c))[0],pr=prey(G)[0];
+  const plan=c.away?`is sulking and comes back in ${pl(c.away,'turn')}. Catnip brings him back now.`:c.plan==='sleep'?`is asleep for ${pl(c.nap,'more turn')}. ${role(G,'lazy')?G.purr<2+2*role(G,'lazy')?`He heals you while he sleeps (${2+2*role(G,'lazy')-G.purr} left on this floor). `:'He has no healing left on this floor. ':''}Swap or Catnip wakes him.`:c.plan==='hide'?`is scared of ${big?the(big.k):'something'} and keeps away. Catnip makes him attack anyway.`:c.plan==='hunt'&&pr?pr.down?'is sneaking up on the bones to steal one.':`is hunting ${the(pr.k)} and will scratch it for <b>${pawDmg(G)}</b>.`:'is following you. No small prey nearby.';
+  $('#who').innerHTML=`<h3>On this floor</h3><div>${ic('cat_walk',36)}<span><b>Whiskers${bondLevel(meta)&&meta.cat?' the '+RL[meta.cat][1].toLowerCase():''}</b> ${plan}${c.fed?` <b>Brave</b> for ${pl(c.fed,'turn')}.`:''}</span></div>`+ks.map(k=>`<div>${ic(sk(k),36)}<span><b>${nm(k)}.</b> ${FOES[k].dmg?`Hits for <b>${FOES[k].dmg+(G.foes.find(e=>e.k===k).plus||0)}</b>. `:''}${NAMES[k][1]}</span></div>`).join('');
+  const bs=Object.keys(G.boons),ch=tally(G,CHARMS),hx=tally(G,HEXES);
+  $('#got').innerHTML=bs.length?`<h3>Your skills</h3>${ch+hx?`<p class="bal"><b style="flex:${ch||.001}">${ch?`Charms ${ch}`:''}</b><u style="flex:${hx||.001}">${hx?`Hexes ${hx}`:''}</u></p>`:''}`+bs.map(k=>`<div>${bic(k,30)}<span><b>${BN[k][1]}${G.boons[k]>1?RIVAL[k]?' 2':' ×'+G.boons[k]:''}.</b> ${RIVAL[k]?`${kind(k)==='charm'?'Charm':'Hex'} for ${BASE[k]}`:BN[k][2]}.</span></div>`).join(''):'';
+}
+
+// ---- the kitchen: the picture, with the family and the things brought home from the cellar drawn on top
+let kit={};
+// [sprite, feet x, feet y, scale] in the 836 x 470 picture
+const KPOS={nana:['nana',205,346,2],mama:['mama',652,330,2],elis:['elis',330,462,2],cat:['cat_sleeping',100,378,2]};
+const TROPHIES={slime_king:['kevin',468,292,2,'A friendly little slime, King Jellybelly\'s gift. It lives in the jam jar and is called Kevin.'],spider_queen:['spider_web',98,62,2,'Queen Silka\'s curtain, hung at the window. Still very slightly sticky.'],skeleton_king:['slippers',258,350,1.5,'Nana\'s slippers, back from King Rattlebones. She says they pinch now.'],patchwork:['patchwork',560,304,1,'Professor Patchwork, teddy-sized again, sits on a chair and supervises.'],grimble:['grimble_small',300,300,2,'Grimble, on the chair nobody else uses. Under appropriate supervision.']};
+function kpic(withFamily){
+  const key=[withFamily,G&&G.state==='dead',...Object.keys(meta.trophies||{}),meta.wins].join('|');if(kit[key])return kit[key];
+  const c=document.createElement('canvas');c.width=836;c.height=470;const q=c.getContext('2d');q.imageSmoothingEnabled=false;q.drawImage(KIMG,0,0);
+  const d=([n,x,y,s])=>{const f=F[n];q.drawImage(img,f.x,f.y,f.w,f.h,Math.round(x-f.w*s/2),Math.round(y-f.h*s),f.w*s,f.h*s)};
+  for(const k in TROPHIES)if((meta.trophies||{})[k]&&(k!=='grimble'||meta.wins))d(TROPHIES[k]);
+  if(withFamily){d(KPOS.nana);d(KPOS.mama);d(G&&G.state==='dead'?['elis_hurt',330,462,2.6]:KPOS.elis)}
+  d(meta.lives<4?['cat_sulk',100,378,2]:KPOS.cat);
+  return kit[key]=c.toDataURL()}
+// clickable spots on the picture, in percent: left, top, width, height
+const SPOTS={door:['The cellar door',83,27,14,30],mama:['Mama',71,49,12,22],nana:['Nana',18,52,12,22],basket:['Whiskers\' basket',4,71,18,22],grimoire:['The Family Grimoire',74,80,14,16],shelf:['The bookshelf',0,21,8,32],trophies:['The trophy shelf',67,3,16,19],fire:['The fireplace',32,21,16,24],table:['The kitchen table',38,52,24,24]};
+const kitchen=(spots=true)=>`<div class="kitchen"><img alt="The witches' kitchen: a fireplace, shelves of jam, a cauldron, a table set for tea and the door to the cellar." src="${kpic(spots)}">${spots?Object.entries(SPOTS).map(([k,[t,x,y,w,h]])=>`<button class="hs" data-a="st" data-k="${k}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%" aria-label="${t}"><span>${t}</span></button>`).join(''):''}</div>`;
+// ---- screens
+let screen=null, hist=[], tip=null;
+function show(fn){screen=fn;ov.innerHTML=fn();ov.classList.add('on');ov.scrollTop=0;const b=ov.querySelector('.go')||ov.querySelector('button:not(.hs)')||ov.querySelector('button');b&&b.focus({preventScroll:true})}
+function hide(){screen=null;ov.classList.remove('on');ov.innerHTML='';cv.focus({preventScroll:true})}
+const redraw=()=>{const y=ov.scrollTop;ov.innerHTML=screen();ov.scrollTop=y};
+const btn=(a,t,c='go',k='')=>`<button class="${c}" data-a="${a}"${k?` data-k="${k}"`:''}>${t}</button>`;
+const title=()=>`${kitchen(false)}<h2>Witch &amp; Whiskers</h2><h3>Nine Lives Below</h3><p>One little witch. One mischievous cat. Nine lives. Endless trouble.</p><div class="row">${pending?btn('resume',`Continue on floor ${pending.floor}`)+btn('abandon','Leave the cellar',''):meta.deaths||meta.wins?btn('hub','Continue')+btn('wipe','Start over',''):btn('intro','Begin')}</div><p class="soft">Arrows or WASD: move. 1, 2, 3: spells. 4: potion. 5: item. Space: wait. On a phone, tap the board in the direction you want to go.</p>`;
+const intro=()=>`${cast([['grimble_small',3],['grimoire',3],['cat_leap',3]])}<h2>The Forbidden Cellar</h2><p>You are Elisabeth, a witch in training with a very large hat. You live with Mama, Nana and Whiskers, and the house has three rules. Never mix potions without permission. Never feed magical creatures after midnight. <b>Never go into the cellar without permission.</b> You find the third rule particularly unfair.</p><p>Tonight Nana was making plum jam. Whiskers climbed the top shelf and, quite possibly by accident, knocked over an old jar. Out popped something small and purple with glowing eyes. It grabbed the <b>Family Grimoire</b>, giggled, and dived through the cellar door. Whiskers went after it.</p><p>You grab your broom. If you are quick, you can get the book back before Mama and Nana notice.</p><p class="say">“Nana said there was nothing interesting down here.”<br>“Nana has some explaining to do.”</p><p class="soft">Whiskers has nine lives. If it comes to that, he will spend one to bring you home.</p>${btn('begin','Open the cellar door')}`;
+const RL={hunter:['sword','Hunter',['Never scared: attacks big monsters and bosses too.','Never scared, attacks even bosses and sees prey from further away.','Never scared, attacks even bosses, sees further and scratches 1 harder.']],thief:['gold_pouch','Thief',['Steals 1 extra coin from each monster he defeats, and 2 on every new floor.','Steals 2 extra coins from each monster he defeats, and 4 on every new floor.','Steals 2 extra coins from each monster he defeats, 6 on every new floor, and sometimes a potion.']],lazy:['cat_sleeping','Lazybones',['Naps more often, but heals you 1 health per turn while he sleeps, wherever he is. Up to 4 per floor.','Naps more often, but heals you 1 health per turn while he sleeps, wherever he is. Up to 6 per floor.','Naps more often, but heals you 1 health per turn while he sleeps, wherever he is. Up to 8 per floor.']]};
+const bondBox=()=>{const l=bondLevel(meta),n=BOND[l];return `<h3>Your bond with Whiskers: level ${l}</h3><p class="soft">${n?`${meta.bond||0} of ${n} to the next level. `:'The highest level. '}It grows with every floor and every monster he defeats.${l?' Choose what he is like. You can change it here any time. He was like this anyway.':' At level 1 you choose what he is like.'}</p>${l?`<div class="cards">${ROLES.map(k=>`<button data-a="role" data-k="${k}" aria-pressed="${meta.cat===k}" class="${meta.cat===k?'on':''}">${ic(RL[k][0],40)}<span><b>${RL[k][1]}</b>${RL[k][2][l-1]}</span><u>${meta.cat===k?'Chosen':''}</u></button>`).join('')}</div>`:''}`};
+// upgrades, grouped by who teaches them
+const perks=l=>`<div class="cards two">${l.map(k=>{const c=perkCost(meta,k),v=meta.perks[k]||0;return `<button data-a="buy" data-k="${k}" class="${c===undefined||c>meta.coins?'no':''}">${ic(PK[k][0],36)}<span><b>${PK[k][1]} ${v}/${PERKS[k].length}</b>${PK[k][2]}</span><u>${c===undefined?'Learned':ic('cat_token',22)+c}</u></button>`}).join('')}</div><p class="soft">Your coins: <b>${meta.coins}</b>. Upgrades are permanent.</p>`;
+const pickLine=(l,salt=0)=>l[(meta.deaths+meta.wins*3+(meta.pages||0)+salt)%l.length];
+const MAMA=['“Shields first, heroics later. That is the rule. I made it up, so it is a good rule.”','“Elisabeth! What did I tell you about going into the cellar?” A sigh. “Fine. At least take a proper hat.”','“Please tell me that is not another frog.”','“I was never as much trouble as you.” Nana, from the fireplace, very loudly: “HA.”','“A spell is like soup. Stir it calmly, and never let the cat help.”'];
+const NANA=['“Oh, the cellar? I haven\'t been down there in years.” She says this very quickly.','“Technically, it wasn\'t an explosion. It was an enthusiastic transformation.”','“If you meet a skeleton wearing my slippers, tell him I want them back.”','“Jam sets better when it knows the tune. So do witches.”','“The best spells are mostly accidents that someone wrote down.”'];
+const NANAT={skeleton_king:'“Rattlebones? Oh, lovely fellow. He still owes me three jars of strawberry jam.”',spider_queen:'“Silka made those curtains? She always did have an eye for lace. And for ankles.”',patchwork:'“Professor Patchwork! I sewed his left ear. Your mother did the button. We do not talk about the bolt.”',slime_king:'“Jellybelly is a king now? He was a spoonful of jam that sneezed. Good for him.”'};
+const PETS=['Whiskers allows exactly one stroke, then bites you gently. That is affection.','Whiskers purrs like a small engine. He would like it noted that he did not ask for this.','Whiskers rolls over to show his belly. It is a trap. You know it is a trap. You do it anyway.','Whiskers looks at the cellar door, then at you. “Meow.” It sounds like “again?”','Whiskers kneads your knee, decides it is too bony, and leaves.'];
+const STORIES=[[0,'The three rules','Nana wrote the house rules the year Mama was born. Rule three used to say “Never go into the cellar”. Mama added “without permission” when she was ten, in crayon, and nobody has dared to rub it out.'],[2,'The first cat','Every witch in the family has had a black cat. Nana says the cats choose the witches, not the other way round. Whiskers chose you on a Tuesday, from inside a teapot.'],[4,'Mama at nine','Mama, it turns out, once made the cellar bigger. Then bigger again. “For storage,” she says. Nana says it was “for a dragon”. Mama says it was a very small dragon.'],[6,'Nana at ten','Nana does not like talking about her tenth birthday. If you ask, she makes tea. A lot of tea.'],[8,'Grimble\'s jar','Late at night, you find Nana sitting by the empty shelf where the old jar stood. “Fifty years,” she says. “I always meant to go back for him.”'],[9,'All three of us','Mama says the Grimoire is not finished. Every witch in the family adds a page. She hands you a pen. “Your turn. Spell it properly this time.”']];
+const ENDN={little:'The Little Witch',mighty:'The Mighty Witch',wise:'The Wise Witch',family:'A Family of Witches'};
+const station=k=>{
+  const head=(n,t,sub)=>`<div class="who">${ic(n,96)}<div><h2>${t}</h2>${sub?`<p class="say">${sub}</p>`:''}</div></div>`,back=btn('hub','Back to the kitchen','');
+  if(k==='mama')return head('mama','Mama Witch',pickLine(MAMA))+`<p class="soft">Beatrice teaches protective magic: hats that hold, spells that come back faster, a wider choice of skills.</p>`+perks(['hat','moon','choice'])+back;
+  if(k==='nana'){const t=Object.keys(meta.trophies||{}).filter(q=>NANAT[q]);return head('nana','Nana Witch',t.length?NANAT[t[(meta.deaths+meta.wins)%t.length]]:pickLine(NANA))+`<p class="soft">Annabelle knows ancient magic, enchanted preserves and the family's stories.</p>`+perks(['broom','flask','memory'])+back}
+  if(k==='basket')return head(meta.lives<4?'cat_sulk':'cat_sleeping','Whiskers',`Lives left: <b>${meta.lives} of 9</b>. ${meta.nights>1?'A new moon has given him nine more before. He will not explain how.':'When they run out, a new moon gives him nine more.'}`)+`<div class="row">${btn('pet','Pet Whiskers','')}</div><p class="soft" id="petline"></p>`+bondBox()+perks(['claws','treats'])+back;
+  if(k==='grimoire')return grimoire();
+  if(k==='shelf'){const s=Object.keys(NAMES).filter(q=>q!=='storm'&&FOES[q]);return `<h2>The bestiary</h2><p class="soft">Everything you have met in the cellar. ${s.filter(q=>(meta.seen||{})[q]).length} of ${s.length}.</p><div class="cards two">${s.map(q=>(meta.seen||{})[q]?`<div class="card">${ic(sk(q),40)}<span><b>${nm(q)}</b>${NAMES[q][1]}</span></div>`:`<div class="card no"><i class="hole" style="width:32px;height:32px;margin:4px"></i><span><b>???</b>Not met yet.</span></div>`).join('')}</div>`+back}
+  if(k==='trophies')return `<h2>The trophy shelf</h2><p class="soft">Things brought home from the cellar. They show up in the kitchen too.</p><div class="cards">${Object.entries(TROPHIES).map(([q,t])=>(meta.trophies||{})[q]&&(q!=='grimble'||meta.wins)?`<div class="card">${ic(t[0],44)}<span><b>${nm(q)}</b>${t[4]}</span></div>`:`<div class="card no"><i class="hole" style="width:36px;height:36px;margin:4px"></i><span><b>An empty spot</b>${q==='grimble'?'Something for the very end of the cellar.':'Waiting for a boss.'}</span></div>`).join('')}</div>`+back;
+  if(k==='fire'){const n=meta.pages||0;return head('nana_think','By the fire','The family tells stories here. New ones turn up as you find more of the Grimoire.')+`<div class="book">${STORIES.filter(s=>s[0]<=n).map(s=>`<article><b>${s[1]}</b><p>${s[2]}</p></article>`).join('')}</div>${STORIES.some(s=>s[0]>n)?`<p class="soft">More stories once you have found more pages.</p>`:''}`+back}
+  if(k==='table'){const e=meta.ends||{},seen=Object.keys(meta.rooms||{}).filter(q=>q!=='kitchen').length;return head('elis_cup','The kitchen table',`Tea, biscuits and a notice board covered in Mama's lists.`)+`<div class="book"><article><b>The notice board</b><p>Deepest floor: <b>${meta.best}</b> of 9. Times Whiskers brought you home: <b>${meta.deaths}</b>. Grimble caught: <b>${meta.wins}</b> ${meta.wins===1?'time':'times'}.<br>Cellar rooms seen: <b>${seen} of 20</b>. Grimoire pages: <b>${meta.pages||0} of ${DIARY}</b>.</p></article><article><b>Endings</b><p>${Object.keys(ENDN).map(q=>e[q]?`✓ ${ENDN[q]}`:'? ???').join('<br>')}</p><p class="soft">Kind magic, cruel magic, or a bit of both: the charms and hexes you pick decide how it ends.</p></article></div>`+back}
+  if(k==='door')return head('elis','The cellar door','The door is not locked. It has never been locked. That is somehow worse.')+`<p>Every time someone opens it, the cellar rearranges itself: nine floors, five rooms to explore, three bosses and Grimble at the bottom.</p>${btn('run','Go down to the cellar')}`+back;
+  return back};
+const hub=()=>`${kitchen(true)}<h2>${G&&G.state==='dead'?'Home again':'The kitchen'}</h2>${G&&G.state==='dead'?`<p>${DEATH[meta.deaths%DEATH.length]}</p><p class="soft">Whiskers spent one of his lives to bring you home. You keep your coins, and you start a little stronger: +${Math.min(9,meta.deaths)} health.</p>`:`<p>Warm, safe and smelling of plum jam. Click on someone or something.</p>`}<div class="row stations">${Object.entries(SPOTS).filter(([k])=>k!=='door').map(([k,[t]])=>btn('st',t,'',k)).join('')}</div>${btn('run','Open the cellar door')}`;
+const grimoire=()=>{const n=meta.pages||0;return `<h2>The Family Grimoire</h2>${n?'':'<p>No pages yet. Grimble dropped them all over the cellar, because of course he did.</p>'}<div class="book">${PAGES.slice(0,n).map(p=>`<article><b>${p[0]}</b><p>${p[1]}</p></article>`).join('')}</div>${n&&n<DIARY?`<p class="soft">${DIARY-n} still missing. They turn up in any room you explore.</p>`:''}${btn('hub','Close the book')}`};
+const diary=grimoire;
+const pageFound=()=>{const p=PAGES[meta.pages-1];return `${ic('grimoire',64)}<h2>A page of the Grimoire</h2><div class="book"><article><b>${p[0]}</b><p>${p[1]}</p></article></div><p class="soft">Page ${meta.pages} of ${DIARY}. You can read them again in the kitchen.</p>${btn('left',meta.pages===DIARY?'Look at Whiskers':'Keep it safe')}`};
+const tcard=(t,h)=>`<div class="tc">${ic(T[t][0],56)}<span><em>${h}</em><b>${T[t][1]}</b>${T[t][2]}.<br><q>${T[t][3]}</q></span></div>`;
+const find=()=>{const t=G.find.t,q=slotOf(t);return `<h2>Swap it?</h2><p class="soft">You can ${q==='active'?'carry one thing to use':'wear one special thing'} at a time.</p><div class="cards">${tcard(t,'On the floor')}${tcard(G[q],'You have')}</div><div class="row">${btn('took','Take the new one')}${btn('left','Keep the old one','')}</div>`};
+const bossTalk=()=>{const k=ROOMS[G.room].boss;return `${cast([[k,k==='grimble'||k==='patchwork'?4:5]])}<h2>${nm(k)}</h2><p class="soft">${RM[G.room].n}. Floor ${G.floor} of ${LAST}.</p>${BOSSTALK[k].map(t=>`<p>${t}</p>`).join('')}<p class="soft">${NAMES[k][1]}</p>${btn('fight',k==='grimble'?'Catch him':'Raise your broom')}`};
+const how=()=>{const li=(n,t)=>`<div>${ic(n,40)}<span>${t}</span></div>`;return `<h2>How to play</h2><div class="how">
+${li('stairs_down','<b>Goal.</b> Find the stairs and go down nine floors. On floors 3, 5 and 7 a boss guards them. Grimble waits on floor 9.')}
+${li('elis_walk','<b>Turns.</b> You act once, then Whiskers, then the monsters. Nothing moves while you think. Walk into a monster to hit it.')}
+${li('grimble','<b>Red tiles.</b> They will be hit right after your next move. Step off them.')}
+<h3>The cellar</h3>
+${li('jam_jar','<b>Rooms.</b> The cellar rearranges itself every time. Each expedition visits 9 of 20 rooms, each with its own tricks.')}
+${li('tile_lava','<b>Lava.</b> Nobody walks in. Monsters knocked into it burn up. Bosses are too heavy to knock back.')}
+${li('tile_water','<b>Water.</b> Nobody crosses it without duck boots. Monsters knocked into it are stunned.')}
+${li('kevin','<b>Jam.</b> Sticky. Monsters that walk or are knocked into it get stuck. You do not.')}
+${li('sack','<b>Jars and baskets.</b> Walk into them to break them: coins, potions, fish, or sometimes a monster.')}
+${li('bomb','<b>Bomb.</b> Walk into it to knock it up to 3 tiles away and light it. It explodes after your next move: 5 damage to monsters, 3 to you.')}
+${li('socks','<b>Something to wear.</b> One slot. It always works: socks against webs, boots for water, slippers for lava and more.')}
+${li('watch','<b>Something to use (5).</b> One slot. Turn back time, send a monster a love letter, drink cocoa. Recharges slowly.')}
+${li('spellbook','<b>Magic pages.</b> Gold pages teach a charm, red pages teach a hex.')}
+${li('grimoire','<b>Grimoire pages.</b> Nine of them, in any room you explore. You keep them forever, and they explain a few things.')}
+<h3>Whiskers does what he wants</h3>
+${li('cat_walk','<b>Following.</b> No prey nearby, so he stays close to you.')}
+${li('sword','<b>Sword: hunting.</b> He goes after mice, bats, spiders, slimes, goblins and bones.')}
+${li('shield','<b>Shield: scared.</b> He avoids big monsters and bosses.')}
+${li('cat_sleeping','<b>Zzz: napping.</b> He does nothing for a few turns, and does it well.')}
+${li('fish','<b>Fish: brave.</b> For 15 turns he attacks anything and hits harder.')}
+<h3>Your spells</h3>
+${li('purple_flame','<b>Flame (1).</b> Burns the nearest enemy within 4 tiles.')}
+${li('sparkle','<b>Swap (2).</b> Trade places with Whiskers. Good for escaping.')}
+${li('catnip','<b>Catnip (3).</b> Whiskers leaps at the enemy nearest to you, whatever mood he is in, and knocks it back. He picks the side that sends the monster into lava, water, jam or a bomb.')}
+${li('hourglass','After casting, a spell needs a few turns to recharge. The number on it shows how many.')}
+<h3>Charms and hexes</h3>
+${li('spellbook','<b>Charms</b> are gentle magic: they heal, shield and help Whiskers. <b>Hexes</b> are mighty magic: they burn, stun and blast. Your broom, Flame, Swap and Catnip each have one of both, with two levels.')}
+${li('elis_walk','You choose a side for each of them on its own, so a gentle Flame and a wild cat go together. Colours and clothes change with your magic, and so does the ending.')}
+<h3>When you are defeated</h3>
+${li('cat_token','Whiskers spends one of his nine lives and brings you home to the kitchen. Skills you picked are gone, but you keep your coins, buy permanent upgrades and start with 1 more health. Your progress is saved after every move.')}
+</div><div class="row">${btn('calm',calm?'Turn animations back on':'Reduce motion','')}</div>${btn('close',G&&G.state==='play'?'Back to the game':'Got it')}`};
+const EV={merchant:['Pim, travelling merchant','“Location, location, location,” says Pim, sitting on the stairs of a magic cellar. “No competition down here. No customers either, but still.” You pay with the same coins as for upgrades in the kitchen.'],wizard:['Bartholomew the Mostly Wise','“Ah! I was just tidying.” He is not tidying. He has fallen asleep on a pile of magic things. “Take one. One! I am a generous man, not a shop.”'],ghost:['Gerald, a ghost','“Boo,” says Gerald. “Sorry. Habit. I used to rent the room upstairs. Your Nana still owes me a jar of plum.” He would like to help. His help is a little chilly.'],raven:['Ms. Quill, a raven','She looks you up and down and writes something in a tiny notebook. You have a feeling it is a mark out of ten.'],
+knight:['A lost knight','A very small knight in very large armour, holding a map upside down. “Fear not, young witch! I know exactly where we are.” He does not.'],
+bard:['Rosie the Bard','A cheerful woman in a green feathered hat tunes her lute. “I write songs about the bosses down here. They hate it. Want one?”'],
+fortune:['Madame Opaline','An old lady in a purple shawl peers into a crystal ball. “I see... a cat. A black cat. He is behind you.” He is.'],
+smith:['Bjorn the Blacksmith','A big bearded man in a leather apron. He has a hammer in one hand and knitting needles in the other. “Broom work or knitting. I am good at both.”'],
+tortoise:['Professor Shellby','A tortoise with round glasses and a stack of books on his shell. “Ah, a reader. Let me tell you about... the... about...” He blinks slowly.']};
+const SPN={merchant:'merchant',wizard:'wizard',ghost:'friendly_ghost',raven:'raven',knight:'knight',bard:'bard',fortune:'fortune',smith:'smith',tortoise:'tortoise'};
+const nextRooms=()=>G.rooms.slice(G.floor+1,G.floor+4).map(r=>RM[r].n);
+const GOT={potion:'A potion pops out of the crystal ball.',coins:'15 coins roll out of the crystal ball.',fish:'A fish! Whiskers will be brave on the next floor.',skill:''};
+const OPT={trinket:o=>[T[o.t][0],o.knit?`Knitted for you: ${T[o.t][1]}`:T[o.t][1],`<em class="slot">${slotOf(o.t)==='active'?'To use':'To wear'}</em>${T[o.t][2]}.${G[slotOf(o.t)]?` Replaces ${T[G[slotOf(o.t)]][1]}.`:''}`],potion:()=>['health_potion','Potion','One more potion for your bag.'],fish:()=>['fish','Fresh fish','Whiskers starts the next floor brave for 20 turns.'],skill:o=>[o.s[0],BN[o.s[0]][1],tag(o.s[0])+btext(o.s[0])+'. Lasts until this attempt ends.'],trade:o=>[o.s[0],`Swap a spell: learn ${BN[o.s[0]][1]}`,`${tag(o.s[0])}${btext(o.s[0])}. You forget ${on(o.give)>1?'one level of ':''}${BN[o.give][1]}.`],gift:o=>['friendly_ghost','Accept the gift',`Lose 3 max health and gain ${o.s.map(k=>`${BN[k][1]} (${btext(k)})`).join(' and ')}.`],rest:()=>['healing','Sit with Gerald for a while','Recover all your health. He tells you about his knees.'],scout:()=>['raven','Send the raven ahead','The next boss starts with 25% less health.'],feather:()=>['quill','Trade a potion for a feather','+1 broom damage until this attempt ends. Costs 1 potion.'],
+helmet:()=>['knight_act','Borrow his spare helmet','You start each of the next 3 floors with a shield that stops one hit. It smells of soup.'],
+map:o=>[G.event.k==='knight'?'knight':'fortune',G.event.k==='knight'?'Ask for directions':'Look into the crystal ball',o.done?`The next rooms: <b>${nextRooms().join(', ')||'only Grimble now'}</b>.${G.event.k==='knight'?' “And the stairs are on the left.” They are not.':''}`:'Find out which rooms come next.'],
+song:()=>['bard_act','A healing song','Recover 5 health. The song is about you. It rhymes “Elisabeth” with “nice to meet the death”. It still works.'],
+ballad:()=>['bard','A sad ballad about the next boss','She goes ahead and sings it to them. The next boss starts the fight sniffling: stunned for 3 turns.'],
+gamble:o=>['fortune_act','Pay for a fortune',o.done?(o.got==='skill'?`The ball shows you a spell: you learn <b>${BN[o.s2][1]}</b>.`:GOT[o.got]):'A potion, a fish, 15 coins or a new skill. Nobody knows which, least of all Madame Opaline.'],
+sharpen:()=>['smith_act','Sharpen your broom','+1 broom damage until this attempt ends. “Bristles of steel. Well, of bristles. But sharp.”'],
+study:o=>['tortoise',`Study together: learn ${BN[o.s[0]][1]}`,`${tag(o.s[0])}${btext(o.s[0])}. It takes so long that Whiskers sleeps through the first 6 turns of the next floor.`],
+nap:()=>['tortoise_act','Have a little nap with him','Recover all your health. Whiskers joins in: your bond grows by 2.']};
+const no=o=>o.done?(o.a==='map'||o.a==='gamble'?'Done':'Bought'):o.c>meta.coins?'Not enough coins':o.a==='feather'?'No potions':o.a==='rest'||o.a==='song'?'Health is full':'Not possible';
+const event=()=>{const k=G.event.k;return `${cast([[SPN[k],4],['cat_walk',3]])}<h2>${EV[k][0]}</h2><p>${EV[k][1]}</p><p class="soft">Health <b>${G.hp} / ${G.max}</b>. Potions <b>${G.pot}</b>. Coins <b>${meta.coins}</b>.</p><div class="cards">${G.event.o.map((o,i)=>{const [a,b,c]=OPT[o.a](o),ok=canTake(G,o);return `<button data-a="event" data-k="${i}" class="${ok?'':'no'}">${BN[a]?bic(a,44):ic(a,44)}<span><b>${i+1}. ${b}</b>${c}</span><u>${!ok?no(o):o.c?ic('cat_token',22)+o.c:''}</u></button>`}).join('')}</div>${btn('leave',k==='merchant'||G.event.o.some(o=>o.done)?'Go down the stairs':'No, thank you')}`};
+const boon=()=>`<h2>Choose a skill</h2><p class="soft">Charms protect, hexes destroy. Picking one side of a spell closes the other side until this attempt ends.</p><div class="cards">${R.map((k,i)=>`<button data-a="boon" data-k="${k}" class="${kind(k)}">${bic(k,48)}<span>${tag(k)}<b>${i+1}. ${BN[k][1]}</b>${btext(k)}.</span></button>`).join('')}</div>`;
+const memory=()=>{const i=Math.max(0,[3,5,7].indexOf(G.floor)),k=ROOMS[G.room].boss;return `${cast([[k,4],['grimoire',3]])}<h2>${MEM[i][0]}</h2><p>${MEM[i][1]}</p><p class="soft">${TROPHY[k]||''} The stairs down are open.</p>${btn('back','Go on')}`};
+const END={little:['The Little Witch',['You do not fight Grimble. You sit down on the floor next to him, the way Mama sits with you when you are upset, and you wait.','After a while he stops flickering. Gently, with clean, kind magic, you help him back into a new jar, a nicer one, with air holes and a window. He lets you.','You carry the Grimoire home. Grimble watches you go with big, sad, glowing eyes. Whiskers looks at the jar. He looks at you. Slowly, he lifts one paw.']],
+mighty:['The Mighty Witch',['Grimble throws every trick he has. You throw bigger ones. The Heart Beneath the House shakes, the candles go out, and when the smoke clears he is very small and very surprised.','You seal his wild magic in a jar of solid light. The Grimoire is safe. You have never felt so powerful.','Upstairs, Mama and Nana look at the glowing jar, then at you, then at each other. “We need to talk about what to do with him,” says Nana. Whiskers says nothing. Whiskers is keeping an eye on everyone.']],
+wise:['The Wise Witch',['Halfway through a spell you stop. Grimble is not attacking. He is showing off. He has been alone in a jar for fifty years and he just wants someone to play with.','You use a little gentle magic and a little mighty magic, and you knot them into a leash made of starlight. Not a jar. Grimble looks at it, then at you, and grins.','“Rules,” you tell him. “There are three.” He listens to all three. He breaks the second one before you reach the stairs. Grimble is a new friend, and a lot of work.']],
+family:['A Family of Witches',['With all nine pages, the Grimoire tells the whole story: Nana\'s spell, Nana\'s mistake, and the little creature she always meant to come back for.','You do not fight. You call for help. Mama comes down the stairs with her shield charms; Nana comes with a jar of plum jam and tears in her eyes. Three witches, one spell: not a jar, not a leash, just a place at the table.','Upstairs, the kettle goes on. Nana sings the whole jam song, all eleven verses, badly. Mama pretends to be strict about Grimble\'s bedtime. Grimble eats his first cake in fifty years. Whiskers steals the spoon.']]};
+const win=()=>{const e=ending(G),n=Object.keys(ENDN).filter(k=>(meta.ends||{})[k]).length,W=witchLook('elis_walk');return `<div class="cast">${bigW(W)}${e==='family'?ic('mama',100)+ic('nana',100):''}${ic('grimble_small',64)}${ic('cat_walk',56)}</div><h2>${END[e][0]}</h2>${END[e][1].map(t=>`<p>${t}</p>`).join('')}<p class="soft">Charms <b>${tally(G,CHARMS)}</b>, hexes <b>${tally(G,HEXES)}</b>. Times Whiskers brought you home <b>${meta.deaths}</b>. Endings found: <b>${n} of 4</b>.${n<4?' The magic you choose decides how it ends.':''}${e==='wise'&&(meta.pages||0)<DIARY?` There is a different ending for balanced magic once you have the whole Grimoire (${meta.pages||0} of ${DIARY} pages).`:''}</p>${btn('hub','Back to the kitchen')}`};
+const bigW=W=>icL(W,'elis_walk',112);
+const wipe=()=>`<h2>Start over?</h2><p>You will lose your coins, upgrades and all rebirths.</p><div class="row">${btn('title','No, go back')}${btn('wiped','Yes, erase progress','')}</div>`;
+let after=null;
+const clear=()=>{for(const q in pos)delete pos[q];fx=[];hist=[];tip=null};
+function turn(yes){G.log=[];goOn(G,yes);hide();const s=play();beep(yes?'gold':s||'step');record();hud();after2()}
+function next(){if(G.floor%2===0){meet(G);save();hud();show(event)}else down()}
+function down(){clear();G.log=[];G.event=null;descend(G);record();const w=performance.now();fx.push({x:5,y:4.6,n:RM[G.room].n,c:'name',s:w+150,d:2300});hist.unshift([`<span class="room"><b>${RM[G.room].n}.</b> ${RM[G.room].i}</span>`]);beep('step');hud();save();if(G.boss)show(bossTalk);else hide()}
+const A={help:()=>{if(screen===how)return;after=screen;show(how)},close:()=>{const f=after;after=null;if(f===intro)A.run();else if(f)show(f);else hide()},begin:()=>{if(meta.tips)A.run();else{after=intro;show(how)}},title:()=>show(title),intro:()=>show(intro),hub:()=>{show(hub);if(G)G.state=G.state==='dead'?'dead':'idle'},wipe:()=>show(wipe),wiped:()=>{pending=pendingR=null;meta=newMeta();G=null;start();save();show(title);hud()},
+  run:()=>{pending=pendingR=null;for(const k in pos)delete pos[k];fx=[];meta.tips=meta.tips||{};hist=[];tip=null;G=newRun(meta);for(let i=0;i<(meta.perks.memory||0);i++)takeBoon(G,offer(G)[0]);hide();hud();save()},
+  buy:k=>{if(buy(meta,k)){beep('gold');save()}redraw();hud();const b=ov.querySelector(`[data-a=buy][data-k=${k}]`);b&&b.focus({preventScroll:true})},
+  st:k=>{beep('step');show(()=>station(k))},pet:()=>{beep('cat');const p=$('#petline');if(p)p.textContent=PETS[Math.floor(Math.random()*PETS.length)];meta.bond=(meta.bond||0)+(meta.petted===new Date().toDateString()?0:1);meta.petted=new Date().toDateString();save()},
+  calm:()=>{calm=!calm;save();redraw()},
+  boon:k=>{takeBoon(G,k);beep('gold');next()},
+  event:k=>{const o=G.event.o[+k];if(!canTake(G,o))return;const end=settle(G,+k);beep(o.a==='rest'?'win':'gold');if(end)down();else{save();hud();ov.innerHTML=event();const f=ov.querySelector('.go');f&&f.focus({preventScroll:true})}},
+  leave:()=>down(),
+  fight:()=>hide(),
+  took:()=>turn(1),left:()=>turn(0),
+  diary:()=>show(grimoire),
+  resume:()=>{G=upgrade(unpack(meta,pending));R=G.state==='boon'&&!(pendingR&&pendingR.length)?offer(G):pendingR;pending=pendingR=null;clear();hud();if(G.state==='boon')show(boon);else if(G.state==='event')show(event);else if(G.state==='memory')show(memory);else if(G.state==='find')show(find);else if(G.state==='diary')show(pageFound);else hide()},
+  abandon:()=>{pending=pendingR=null;save();show(hub)},
+  role:k=>{meta.cat=k;beep('cat');save();redraw();ov.querySelector(`[data-a=role][data-k=${k}]`).focus({preventScroll:true})},
+  back:()=>{G.state='play';hide();hud()}};
+ov.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](b.dataset.k,b)});
+
+// ---- input
+let chatIn=7, quiet=0;
+function record(){
+  const l=G.log.map(([k,o])=>SAY[k](o)),now=performance.now();if(l.length)hist.unshift(l);hist.length=Math.min(hist.length,6);
+  const row={p:0,c:0};G.log.forEach(([k])=>{const q=POP[k];if(q){const o=q[1]==='c'?G.cat:G.p;fx.push({x:o.x,y:o.y-.5-.5*row[q[1]]++,n:q[0],s:now,d:1300})}});
+  quiet=!l.length;if(tip&&--tip.n<=0)tip=null;
+  if(G.state==='play'&&--chatIn<=0&&!l.length){const a=G.hp<=G.max*.35&&Math.random()<.7?LOWCHAT:CHAT;hist.unshift([`<span class="chat">${a[Math.floor(Math.random()*a.length)]}</span>`]);quiet=0;chatIn=9+Math.floor(Math.random()*9)}
+  const on=k=>G.haz.some(l=>l.includes(k))?k:'';
+  const k=[...G.log.map(e=>e[0]),...(tip?[]:[G.bombs.length?'bomb':'',(G.boxes||[]).length&&roomOf(G).rule!=='dark'?'box':'',on('lava'),on('water'),on('jam')]),G.cat.away?'':G.cat.plan].find(k=>TIP[k]&&!meta.tips[k]);if(k){meta.tips[k]=1;tip={k,n:6}}
+}
+function go(a){
+  if(screen||!G||G.state!=='play')return;
+  const x=G.p.x,y=G.p.y;G.log=[];
+  if(!act(G,a)){const q=Array.isArray(a)&&[x+a[0],y+a[1]],wet=q&&!wall(G,...q)&&(water(G,...q)?'Too wet!':lava(G,...q)?'Too hot!':'');if(wet){fx=fx.filter(f=>!f.no);fx.push({x,y:y-.3,n:wet,no:1,s:performance.now(),d:800})}
+    if(typeof a==='string'){const now=performance.now();fx.push({x,y:y-.3,n:why(a),s:now,d:1100})}hud();return}
+  record();
+  const s=play();if(s)beep(s);else if(G.p.x!==x||G.p.y!==y)beep('step');
+  hud();
+  after2();
+}
+// What happens when the turn has led to something other than the next turn
+function after2(){
+  if(G.state==='win'){meta.ends=meta.ends||{};meta.ends[ending(G)]=1}
+  if(G.state==='boon')R=offer(G);
+  save(); if(G.state==='play')return;
+  const st=G.state;
+  if(st==='find'){show(find);return}if(st==='diary'){show(pageFound);return}
+  if(st==='boon'){if(!R.length){next();return}setTimeout(()=>show(boon),150)}
+  else setTimeout(()=>{if(st!=='dead')beep('win');show(st==='dead'?hub:st==='memory'?memory:win)},700);
+}
+const KEY={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0],1:'fire',2:'swap',3:'nip',4:'pot',5:'item',' ':'wait'};
+addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(screen===boon&&R[+e.key-1]){A.boon(R[+e.key-1]);return}
+  if(screen===event&&G.event.o[+e.key-1]){A.event(+e.key-1);return}
+  if(screen)return; const k=KEY[e.key]||KEY[e.key.toLowerCase()];if(!k)return;
+  if(e.key===' '&&e.target.tagName==='BUTTON')return;
+  e.preventDefault();go(k)});
+cv.addEventListener('pointerdown',e=>{if(!G)return;const r=cv.getBoundingClientRect(),dx=(e.clientX-r.left)/r.width*W-G.p.x-.5,dy=(e.clientY-r.top)/r.height*H-G.p.y-.5;if(Math.max(Math.abs(dx),Math.abs(dy))<.5)go('wait');else go(Math.abs(dx)>Math.abs(dy)?[Math.sign(dx),0]:[0,Math.sign(dy)])});
+$('#spells').innerHTML=ORDER.map(k=>`<button id="s-${k}"></button>`).join('');
+ORDER.forEach(k=>{const el=$('#s-'+k);el.onclick=()=>go(k);el.onpointerenter=()=>aim=k;el.onpointerleave=()=>aim=null});
+$('#help').onclick=()=>A.help();
+const LOOK='Point at anything on the board to see what it is.';$('#look').textContent=LOOK;
+cv.addEventListener('pointerleave',()=>$('#look').textContent=LOOK);
+cv.addEventListener('pointermove',e=>{if(!G||e.pointerType==='touch')return;const r=cv.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*W),y=Math.floor((e.clientY-r.top)/r.height*H),f=foeAt(G,x,y),b=G.foes.find(o=>o.down&&o.x===x&&o.y===y),it=G.items.find(o=>o.x===x&&o.y===y),m=G.marks.find(o=>o.x===x&&o.y===y);
+  $('#look').innerHTML=f?f.ally?`<b>${nm(f.k)}, a new friend.</b> Fights for you for ${pl(f.ally,'more turn')}.`:f.asleep?'<b>A book.</b> Just an old book, lying on the floor...':`<b>${nm(f.k)}, ${f.hp} of ${f.max} health.</b> ${NAMES[f.k][1]}`:b?`<b>Bones.</b> The skeleton rises in ${pl(b.down,'turn')}. Step here to stop it.`:catAt(G,x,y)?'<b>Whiskers.</b> Walk into him to trade places and wake him.':bombAt(G,x,y)?bombAt(G,x,y).lit?'<b>Lit bomb.</b> It explodes after your next move.':'<b>Bomb.</b> Walk into it to knock it away and light it.':x===G.p.x&&y===G.p.y?`<b>You.</b> ${broomText()}`:m?`<b>Danger.</b> This tile will be hit next turn for ${m.dmg}${m.web?', and you would lose a turn':''}.`:it?it.k==='trinket'?`<b>${T[it.t][1]}.</b> ${T[it.t][2]}.`:`<b>${ITEM[it.k]}</b>`:G.haz[y]&&G.haz[y][x]==='lava'?'<b>Lava.</b> Impassable. Knock monsters into it with Catnip.':G.haz[y]&&G.haz[y][x]==='water'?'<b>Water.</b> You need duck boots to cross it.':x===G.stairs.x&&y===G.stairs.y?G.boss&&G.foes.length?'<b>Locked stairs.</b> Defeat the boss to open them.':'<b>Stairs down.</b> Leads to the next floor. You recover 2 health.':LOOK});
+$('#snd').onclick=()=>{sound=(sound+2)%3;music();save();hud()};
+function start(){const b=meta.best;G=newRun(meta);meta.best=b;G.state='idle'}
+let loaded=0;const ready=()=>{if(++loaded<2)return;start();hud();show(title);requestAnimationFrame(loop)};
+img.onload=ready;KIMG.onload=ready;KIMG.onerror=ready;
+img.src=ATLAS;KIMG.src='/*KITCHEN*/';
+if(location.hash==='#dev')window.DEV={get G(){return G},get meta(){return meta},go,A,KEY,show,station,save,win,event};
+}

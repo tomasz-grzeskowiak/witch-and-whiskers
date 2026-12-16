@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Witch &amp; Whiskers: Nine Lives Below</title>
+<meta name="claude:search" content="Witch & Whiskers: Nine Lives Below, a cosy turn-based pixel art roguelike. Elisabeth, a little witch, and her mischievous black cat Whiskers chase Grimble, a small chaos creature who stole the Family Grimoire, through a magical cellar that rearranges itself: nine floors picked from twenty rooms, household monsters, three bosses and a final one, strangers on the stairs, and a kitchen home base with Mama and Nana. One little witch. One mischievous cat. Nine lives. Endless trouble.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#38222f;--deep:#23141d;--box:#4c3040;--line:#7a5060;--ink:#fdf0da;--soft:#dcc3bf;--hot:#f7a12b;--red:#ff6b6b;--ok:#9bdc5a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Atkinson Hyperlegible',Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Pixelify Sans','Courier New',monospace;font-weight:600;line-height:1.05;margin:0}
+p{margin:0}
+button{font:inherit;color:var(--ink);background:var(--box);border:2px solid var(--line);border-radius:4px;min-height:44px;padding:6px 14px;cursor:pointer;touch-action:manipulation}
+button:hover{border-color:var(--hot)}button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.go{background:var(--hot);border-color:var(--hot);color:#2a1503;font-weight:700}
+i{display:inline-block;flex:none;background:var(--atlas) no-repeat;image-rendering:pixelated}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+main{max-width:1180px;margin:auto;padding:12px 16px 28px;display:grid;gap:10px 22px;grid-template-columns:minmax(0,1fr)}
+header{display:flex;align-items:center;gap:10px;justify-content:space-between}
+header h1{font-size:clamp(21px,5vw,28px);white-space:nowrap}header div{display:flex;gap:8px}header button{padding:4px 12px}
+#stage{position:relative;width:100%;max-width:min(704px,calc(100vh - 130px));min-width:min(100%,320px);margin:auto;border:6px solid var(--deep);border-radius:6px;background:var(--deep)}
+#c:focus{outline:none}#c:focus-visible{outline:3px solid #f7a12b88}#c{display:block;width:100%;aspect-ratio:1;image-rendering:pixelated;touch-action:none}
+#bar{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:17px}
+#bar span{display:flex;align-items:center;gap:6px}
+#hpb{flex:1 1 170px;height:26px;background:var(--deep);border-radius:3px;position:relative;overflow:hidden}
+#hpb b{position:absolute;inset:0 auto 0 0;background:#c8324a;transition:width .15s}#hpb em{position:absolute;inset:0;text-align:center;font:700 15px/26px 'Atkinson Hyperlegible',sans-serif}
+#spells{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+#spells button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;font-size:12.5px;line-height:1.15;position:relative}
+#spells button.off{color:#b79a9c;border-color:transparent}#spells button.off i{opacity:.35}
+#spells small{position:absolute;right:6px;top:3px;font-size:14px;font-weight:700;color:var(--hot)}
+#log{background:var(--deep);border-radius:4px;padding:8px 12px;min-height:88px;font-size:15px;color:var(--soft)}#log p:last-child{color:var(--ink)}
+#who h3,#got h3{font-size:18px;margin-bottom:6px}
+#who div,#got div{display:flex;gap:10px;align-items:center;font-size:15px;line-height:1.3;padding:3px 0;color:var(--soft)}#who b,#got b{color:var(--ink)}
+#side{display:grid;gap:12px;align-content:start}
+#log{max-height:230px;overflow-y:auto}#log p{color:var(--ink);line-height:1.35;padding:2px 0}#log p.old{color:#b79a9c}#log p.old b{font-weight:400}
+#tip{border:2px solid var(--hot);border-radius:4px;padding:8px 12px;font-size:15px;line-height:1.35}#tip b{color:var(--hot)}
+#spd h3{font-size:18px;margin-bottom:6px}#spd div{display:flex;gap:10px;align-items:center;font-size:15px;line-height:1.3;padding:3px 0;color:var(--soft)}#spd b{color:var(--ink)}
+#brm,#worn{display:flex;gap:12px;align-items:center;font-size:14px;line-height:1.3;color:var(--soft);padding:0 10px}#brm b,#worn b{color:var(--ink)}
+.bal{display:flex;font-size:14px;margin-bottom:6px;border-radius:3px;overflow:hidden;line-height:24px}#got .bal b,.bal u{color:#1a1024;font-weight:700;text-decoration:none;text-align:center;white-space:nowrap;overflow:hidden}.bal b{background:#ffd76a}.bal u{background:#ff6b84}
+.cards em{display:block;font-style:normal;font-weight:700;font-size:14px}.cards em.charm{color:#ffd76a}.cards em.hex{color:#ff7d93}.cards button.charm{border-color:#b08a2e}.cards button.hex{border-color:#a03350}
+.hole{border:2px dashed var(--line);border-radius:4px;background:none}.chat{color:#f3c98b;font-style:italic}.room{color:#ffd9a0}.room b{color:var(--hot)}
+#rm{font-size:15px;color:var(--soft);margin-top:-4px}#rm b{color:var(--ink);font-family:'Pixelify Sans',monospace;font-weight:600;font-size:17px}
+.kitchen{position:relative;width:calc(100% + 40px);margin:-20px -20px 0;flex:none}#ov>.kitchen:first-child{margin-top:-20px}.kitchen img{display:block;width:100%;height:auto;image-rendering:pixelated}
+.hs{position:absolute;min-height:0;padding:0;background:none;border:2px solid transparent;border-radius:6px}.hs:hover,.hs:focus-visible{border-color:#ffd76a;background:#ffd76a22;outline:none}.hs span{position:absolute;left:50%;bottom:calc(100% + 2px);transform:translateX(-50%);white-space:nowrap;background:#23141dee;color:var(--ink);font-size:13px;padding:2px 8px;border-radius:3px;opacity:0;pointer-events:none}.hs:hover span,.hs:focus-visible span{opacity:1}
+.who{display:flex;gap:16px;align-items:center;text-align:left;max-width:600px}.who h2{font-size:clamp(26px,5vw,40px)!important}.say{font-style:italic;color:#f3c98b}
+.stations{max-width:620px}.stations button{padding:4px 12px;font-size:15px}.card{display:flex;gap:12px;align-items:center;text-align:left;padding:8px 12px;border:2px solid var(--line);border-radius:4px;line-height:1.3}.card.no{opacity:.55;border-style:dashed}.card span{flex:1;font-size:15px;color:var(--soft)}.card b{display:block;color:var(--ink)}
+.kit{display:block;width:calc(100% + 40px);max-width:none;height:auto;margin:-20px -20px 0;image-rendering:pixelated}#ov>.kit:first-child{margin-top:-20px;flex:none}
+.book{display:grid;gap:12px;max-width:560px;width:100%;text-align:left}.book article{background:#f6e7c8;color:#43291c;border-radius:3px;padding:14px 18px;line-height:1.5}.book b{font-family:'Pixelify Sans',monospace;font-weight:600;font-size:18px;color:#9a3a3f}
+.tc{display:flex;gap:16px;align-items:center;text-align:left;padding:12px 16px;border:2px solid var(--line);border-radius:4px;line-height:1.35}.tc span{color:var(--soft)}.tc b{display:block;color:var(--ink);font-size:18px}.tc em,.cards em.slot{font-style:normal;font-weight:700;font-size:14px;color:var(--hot)}.tc q{font-style:italic;quotes:none;color:#f3c98b}
+#look{display:none}#spells .d{display:none}
+@media(min-width:860px){#spd{display:none}#spells{grid-template-columns:minmax(0,1fr)}#spells button{flex-direction:row;gap:12px;text-align:left;padding:6px 10px}#spells .n,#spells small{display:none}#spells .d{display:block;flex:1;font-size:14px;line-height:1.3;color:var(--soft)}#spells .d b{color:var(--ink)}#spells .d em{font-style:normal;color:var(--ok);float:right}#spells .off .d em{color:var(--hot)}#spells .off .d{color:#b79a9c}
+kbd{font:700 12px 'Atkinson Hyperlegible',sans-serif;background:var(--deep);border-radius:3px;padding:1px 6px}
+#look{display:block;min-height:34px;padding:8px 10px 2px;font-size:15px;line-height:1.3;color:var(--soft)}#look b{color:var(--ink)}}
+@media(min-width:860px){main{grid-template-columns:minmax(0,680px) minmax(330px,1fr)}header{grid-column:1/-1}#stage{grid-column:1;grid-row:2;margin:0 0 0 auto;align-self:start}#side{grid-column:2;grid-row:2}}
+</style>
+<main>
+<header><h1>Witch &amp; Whiskers</h1><div><button id="help"><span>How to play</span></button><button id="snd" aria-pressed="true"></button></div></header>
+<div id="stage"><canvas id="c" width="704" height="704" tabindex="0" role="application"></canvas><div id="look" aria-hidden="true"></div><div id="ov"></div></div>
+<section id="side">
+<div id="bar"><div id="hpb"><b></b><em></em></div><span id="fl"></span><span id="lv"></span><span id="co"></span></div><div id="rm"></div>
+<div id="brm"></div><div id="worn"></div><div id="spells"></div><div id="tip" hidden></div><div id="log" aria-live="polite"></div><div id="who"></div><div id="spd"></div><div id="got"></div>
+</section>
+</main>
+<style>
+#ov{position:absolute;inset:0;background:#2c1a24;overflow-y:auto;padding:20px;display:none;flex-direction:column;align-items:center;text-align:center;gap:14px}
+#ov.on{display:flex}#ov>:first-child{margin-top:auto}#ov>:last-child{margin-bottom:auto}
+#ov h2{font-size:clamp(30px,7vw,52px)}#ov p{max-width:52ch}#ov h3{font-size:clamp(20px,4vw,28px);color:var(--hot)}.how{display:grid;gap:8px;text-align:left;max-width:560px;width:100%}.how div{display:flex;gap:12px;align-items:center;line-height:1.35}.how span{color:var(--soft)}.how b{color:var(--ink)}#ov .how h3{font-size:20px;margin-top:8px}#ov .soft{color:var(--soft);font-size:15px}
+.cast{display:flex;align-items:flex-end;justify-content:center;gap:22px}
+.cards{display:grid;gap:8px;width:100%;max-width:600px}.cards.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.cards button{display:flex;gap:12px;align-items:center;text-align:left;padding:8px 12px;line-height:1.3}.cards span{flex:1;font-size:15px;color:var(--soft)}.cards b{display:block;color:var(--ink);font-size:16px}
+.cards u{text-decoration:none;display:flex;align-items:center;gap:4px;font-weight:700;color:var(--hot)}.cards .on{border-color:var(--hot)}.cards .no{border-color:transparent}.cards .no u{color:#b79a9c}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+@media(max-width:859px){#ov{position:fixed;z-index:2}#side>*{order:3}#bar{order:0}#spells{order:1}#tip,#log{order:2}#side{gap:9px}#log{min-height:70px}}@media(max-width:480px){#help span{font-size:0}#help span::after{content:'Help';font-size:16px}header h1{font-size:20px}.cast{zoom:.72}#spells button{font-size:12.5px}}
+</style>
+<script>
+/*ENGINE*/
+</script>
+<script>/*UI*/</script></body></html>

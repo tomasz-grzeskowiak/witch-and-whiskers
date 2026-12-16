@@ -85,6 +85,16 @@ The ending depends on the charms (gentle magic) and hexes (mighty magic) picked 
 | The Wise Witch | Both sides: the smaller one is at least 30% of all levels | A leash made of starlight instead of a jar. Grimble becomes a friend, and a lot of work |
 | A Family of Witches (secret) | The Wise Witch with all nine Grimoire pages | Elisabeth calls for help. Three witches, one spell: not a jar, not a leash, a place at the table. Nana sings all eleven verses |
 
+## The Daily Cellar
+
+One expedition a day, the same for everybody: the route and every floor (rooms, walls, hazards, monsters, items) come from the date. Each floor is built from the date and the floor number, so it does not matter how you played on the floors before. Fighting and the cat's choices are still random.
+
+- Everybody starts equal: 12 health, broom 2, one potion, no upgrades, no skills from home, and Whiskers without a chosen character.
+- One try a day. A defeat costs Whiskers no life and gives no rebirth bonus. Coins, Grimoire pages, trophies and endings found still count.
+- At the end: the route as a row of room emoji, the floor reached or the ending, the number of turns and a text to copy and share. The kitchen table keeps the best result and the daily streak.
+- Leaving a Daily Cellar halfway records the floor you reached.
+- With the bot, a daily player reaches floor 5 in the middle and about 1 in 14 catches Grimble (`DAILY=1 node tools/bot.js`).
+
 ## How a turn works
 
 1. Elisabeth acts: moves, hits by walking into a monster, casts a spell, uses an item, drinks a potion or waits.
@@ -312,6 +322,9 @@ Coins, upgrades, the Grimoire, trophies, the bestiary and the bond are permanent
 - 32 x 32 sprites (bosses and family portraits 48 x 48), drawn at double size without smoothing. Most come from five AI-generated sheets cut by `tools/sprites.py`; Grimble and Professor Patchwork are drawn in code by `tools/drawn.py`
 - Each room tints the tiles and props in its own colours; the candle cave is dark, the moon's bedroom bluish
 - The kitchen is a painted picture, embedded as a small WebP
+- Every creature on the board stands on a soft shadow, breathes (a slow squash and stretch) and hops from tile to tile; Reduce motion turns this off
+- A boss has a big health bar with its name on the top wall
+- How to make more sprites in the same style: [ART.md](ART.md)
 - Warm plum, orange and candlelight; Pixelify Sans for titles, Atkinson Hyperlegible for text
 - A small music box tune made in code, with a button for music, sounds only or silence
 

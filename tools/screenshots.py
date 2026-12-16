@@ -28,10 +28,16 @@ for name, (pre, js, (w, h)) in shots.items():
     page = html.replace('<head>', '<head>' + pre, 1)
     if js: page = page.replace('</body>', f"<script>setTimeout(()=>{{try{{{js}}}catch(e){{document.title='ERR '+e.message}}}},800)</script></body>")
     f = tmp / f'{name}.html'; f.write_text(page, encoding='utf-8')
+    url = f.as_uri() + '#dev'
+    if w < 500:
+        # Chrome will not make a window narrower than about 500 px, so a phone is an iframe of the right size
+        frame = tmp / f'{name}-frame.html'
+        frame.write_text(f'<body style="margin:0;background:#000"><iframe src="{f.name}#dev" style="width:{w}px;height:{h}px;border:0;display:block"></iframe>', encoding='utf-8')
+        url = frame.as_uri()
     prof = tmp / f'prof-{name}'; shutil.rmtree(prof, ignore_errors=True)
-    subprocess.run([chrome, '--headless=new', '--disable-gpu', '--hide-scrollbars', f'--user-data-dir={prof}', f'--window-size={w},{h}', '--virtual-time-budget=6000', f'--screenshot={out / (name + ".png")}', f.as_uri() + '#dev'], capture_output=True, timeout=90)
+    subprocess.run([chrome, '--headless=new', '--disable-gpu', '--hide-scrollbars', '--allow-file-access-from-files', f'--user-data-dir={prof}', f'--window-size={max(w, 600)},{h}', '--virtual-time-budget=6000', f'--screenshot={out / (name + ".png")}', url], capture_output=True, timeout=90)
     png = out / (name + '.png')
     # pixel art survives 256 colours well, and the files get three times smaller
-    Image.open(png).convert('RGB').quantize(256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(png, optimize=True)
+    Image.open(png).convert('RGB').crop((0, 0, w, h)).quantize(256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(png, optimize=True)
     print('wrote', png.relative_to(root))
 shutil.rmtree(tmp, ignore_errors=True)

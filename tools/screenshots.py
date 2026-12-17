@@ -22,7 +22,7 @@ sheetjs = """<script>
 function sheet(title,html,w){document.head.insertAdjacentHTML('beforeend',`<style>
 body{background:var(--deep)!important;overflow:hidden}#sheet{padding:26px 34px 30px;width:${w}px;box-sizing:border-box}
 #sheet h1{font:600 34px/1.1 'Pixelify Sans';margin:0;color:var(--ink)}#sheet h2{font:600 21px 'Pixelify Sans';color:var(--hot);margin:20px 0 10px}
-#sheet .row{display:flex;flex-wrap:wrap;gap:10px}#sheet figure{margin:0;width:128px;background:var(--box);border:2px solid var(--line);border-radius:10px;padding:10px 6px 8px;text-align:center}
+#sheet .row{display:flex;flex-wrap:wrap;gap:10px}#sheet figure{margin:0;width:136px;background:var(--box);border:2px solid var(--line);border-radius:10px;padding:10px 6px 8px;text-align:center}
 #sheet figure>div{height:84px;display:flex;align-items:flex-end;justify-content:center}#sheet figcaption{font-size:14px;line-height:1.25;margin-top:6px;color:var(--ink)}
 #sheet .items{display:grid;grid-template-columns:1fr 1fr;gap:10px}#sheet .item{display:flex;gap:14px;align-items:center;background:var(--box);border:2px solid var(--line);border-radius:10px;padding:10px 14px}
 #sheet .item b{display:block;font:600 18px 'Pixelify Sans';color:var(--ink)}#sheet .item span{display:block;font-size:14px;line-height:1.35;color:var(--ink)}#sheet .item em{display:block;font-size:13px;color:var(--soft);margin-top:2px}
@@ -36,6 +36,8 @@ function castSheet(){const N=k=>DEV.NAMES[k][0];sheet('Who lives in the cellar',
  row('Household monsters',['grumpy_jam','sock_goblin','dust_bunny','towel_ghost','angry_teapot','pot_crab'].map(k=>[k,N(k)]))+
  row('Classic monsters',['mouse','green_slime','small_bat','red_spider','green_mushroom','snapdragon','hedgehog','giant_rat','skeleton','mimic_book','will_o_wisp','armored_spider'].map(k=>[k,N(k)]))+
  row('Friends and strangers on the stairs',[['owl','Mrs. Hoot'],['ancestor','Great-Grandma Agatha'],['dog_wag','Daffy the dog'],['wizard','Bartholomew the wizard'],['merchant','Pim the merchant'],['friendly_ghost','Gerald the ghost'],['raven','Ms. Quill'],['knight','A lost knight'],['bard','Rosie the Bard'],['fortune','Madame Opaline'],['smith','Bjorn the Blacksmith'],['tortoise','Professor Shellby']]),1280)}
+function daffySheet(){sheet('Daffy, a little lost mutt',`<p style="margin:8px 0 0;max-width:1000px;color:var(--soft)">Somewhere in the cellar a little dog has lost his bone. Bring it back and he moves into the kitchen, and now and then he runs down to help for a moment. He never fights and never takes Whiskers' place.</p>`+
+ row('What he does',[['dog_shy','Lost on a floor, waiting for his bone'],['dog_bone','Bring it back and he runs home'],['dog_sleep','Sleeps in the kitchen next to Whiskers'],['dog_dig','Digs up a chest'],['dog_potion','Brings a potion'],['dog_shield','Stops one hit like a little shield'],['dog_bark','Barks a monster still for 3 turns'],['dog_cat','Cuddles Whiskers, who pretends not to mind']]),1280)}
 function itemsSheet(){const it=k=>`<div class="item">${DEV.ic(DEV.T[k][0],64)}<div><b>${DEV.T[k][1]}</b><span>${DEV.T[k][2]}.</span><em>${DEV.T[k][3]}</em></div></div>`;
  sheet('Things to find in the cellar',`<h2>To wear (always on)</h2><div class="items">${['socks','boots','slippers','bell','cosy','cheese','glasses'].map(it).join('')}</div><h2>To use (key 5)</h2><div class="items">${['letter','watch','globe','cocoa','turnip'].map(it).join('')}</div>`,1280)}
 </script>"""
@@ -57,6 +59,7 @@ shots = {
  'polish': (seed.replace("'ww-lang','en'", "'ww-lang','pl'"), "DEV.A.run();const G=DEV.G;G.rooms[3]='badideas';G.floor=2;DEV.A.leave()", (1280, 860)),
  'cast': (seed + sheetjs, "castSheet()", (1280, 1350)),
  'items': (seed + sheetjs, "itemsSheet()", (1280, 880)),
+ 'daffy': (seed + sheetjs, "daffySheet()", (1280, 380)),
 }
 for k, _ in ROOMSHOT:
     shots['room-' + k] = (seed, f"DEV.A.run();const G=DEV.G;G.rooms[2]='{k}';G.floor=1;descend(G);document.querySelector('#ov').classList.remove('on')", (1280, 860))

@@ -23,7 +23,7 @@
 - Bot: defeats are spread over the bosses on floors 3, 5 and 7. `BOSSUP` in engine.js is the knob.
 - Hexes and charms now give the same median (3 defeats before the first win), but hex-only players still fall more often against Grimble: no healing in a long fight.
 - Story rule: each secret has one place (Grimoire = how Grimble was made and the cellar, memories = how Grimble feels, fireside = family and cat). Do not repeat a reveal in two places.
-- README screenshots: `python tools/screenshots.py` (headless Chrome) after visible changes.
+- README screenshots: `python tools/screenshots.py` (headless Chrome) after visible changes. It also makes the rooms picture (eight boards from `ROOMSHOT`), the cast and items sheets (drawn in the game page through `DEV.ic`, `DEV.NAMES`, `DEV.T`), the skill choice and a Polish shot.
 - Art: Grimble, Patchwork, the snapdragon (with an open-jaw frame when Elisabeth is two steps away) and the ten classic monsters, the hedgehog, Mrs. Hoot and the toy block are drawn in code (`tools/drawn.py`, `tools/drawn_classic.py`, `tools/drawn_rooms.py`); they run after `tools/sprites.py` and replace cut sprites of the same name. See `docs/ART.md`.
 - Room mechanics: soap, laundry chutes, conveyor belts (`haz` values `soap`, `chute`, `belt0`..`belt3`), toy blocks (`G.toys`) and friends (`G.npc`, `talk()`). A floor is accepted only if `linked()` holds, which walks like the witch does (`reach()`, with slides and chutes). Belts never carry anyone who walked that turn, so they cannot trap the witch. `tools/bot.js` keeps off slippery tiles and uses a chute only when nothing else leads on.
 - The first descent teaches with four tips on floor 1 (`TUT` and `tut()` in ui.js), not with the How to play screen.

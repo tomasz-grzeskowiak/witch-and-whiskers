@@ -340,3 +340,11 @@ Coins, upgrades, the Grimoire, trophies, the bestiary and the bond are permanent
 | Phone | Tap the board in the direction to go, tap the buttons for the rest |
 
 There is a "Reduce motion" button on the How to play screen.
+
+## Learning the game
+
+The first descent does not open with a page of rules. After the story, the game starts and the tip box teaches four basics on floor 1, one about every seven turns: moving and hitting, what Whiskers does, the three spells, the stairs. Tips about new things (red tiles, bombs, lava, jam and so on) appear the first time they matter. The How to play screen shows the same five basics and folds the rest into sections that open on a click.
+
+## Languages
+
+The game is in English and Polish. The button in the top corner switches it and reloads the page; the choice is stored in `ww-lang`, and without a choice the browser's language decides. Polish names: Nana is Babcia, Beatrice is Beatrycze, the Family Grimoire is the Rodzinna Księga Zaklęć, Flame, Swap and Catnip are Płomień, Zamiana and Kocimiętka, charms and hexes are uroki and klątwy.

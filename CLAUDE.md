@@ -1,8 +1,9 @@
 # Notes for continuing this project
 
-- Talk with Tomek in Polish. Everything in the project (code, texts in the game, docs) is in English.
+- Talk with Tomek in Polish. The project (code, docs, README) is in English; the game itself is in English and Polish.
 - The game must stay cosy and funny, easy to understand, and small. Explain clearly on screen what is happening.
 - Edit `src/`, then run `python tools/build.py`. Never edit `dist/index.html` by hand.
+- Two languages: English in `src/ui.js` (data tables and the `L` table of screen words), Polish in `src/pl.js`, which `tools/build.py` puts inside ui.js at `/*PL*/` and which replaces the English words when `PLL` is true. Every new text needs both. Polish numbers go through `pl(n,'coin')`; monster names in Polish have the accusative as `NAMES[k][2]`. Never translate `BASE` (its values are keys). `tools/screenshots.py` forces English.
 - `src/engine.js` holds rules only and must keep running in Node. Every event the player should read goes through `say(G, key, data)`; the text for that key is in `SAY` in `src/ui.js`. A new key without a text breaks the log.
 - After changing rules: `node tools/bot.js` (about 3 deaths before the first win is the target), `node tests/check_rooms.js`, then the browser tests in `tests/` (they need Playwright, which is not installed on this machine yet, and still describe the old Hazel version in places).
 - Rooms: `ROOMS` (rules) in engine.js and `RM` (look, texts) in ui.js must have the same keys. The route is `G.rooms`, made by `planRooms(G)` from the run's seed.
@@ -23,4 +24,5 @@
 - Story rule: each secret has one place (Grimoire = how Grimble was made and the cellar, memories = how Grimble feels, fireside = family and cat). Do not repeat a reveal in two places.
 - README screenshots: `python tools/screenshots.py` (headless Chrome) after visible changes.
 - Art: Grimble, Patchwork, the snapdragon (with an open-jaw frame when Elisabeth is two steps away) and the ten classic monsters are drawn in code (`tools/drawn.py`, `tools/drawn_classic.py`); they run after `tools/sprites.py` and replace cut sprites of the same name. See `docs/ART.md`.
-- Ideas: a chart of the bot results for the portfolio, more fireside stories, sounds per room, a tutorial on the first descent.
+- The first descent teaches with four tips on floor 1 (`TUT` and `tut()` in ui.js), not with the How to play screen.
+- Ideas: a chart of the bot results for the portfolio, more fireside stories, sounds per room.

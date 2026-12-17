@@ -56,7 +56,7 @@ kbd{font:700 12px 'Atkinson Hyperlegible',sans-serif;background:var(--deep);bord
 @media(min-width:860px){main{grid-template-columns:minmax(0,680px) minmax(330px,1fr)}header{grid-column:1/-1}#stage{grid-column:1;grid-row:2;margin:0 0 0 auto;align-self:start}#side{grid-column:2;grid-row:2}}
 </style>
 <main>
-<header><h1>Witch &amp; Whiskers</h1><div><button id="help"><span>How to play</span></button><button id="snd" aria-pressed="true"></button></div></header>
+<header><h1>Witch &amp; Whiskers</h1><div><button id="help"><span>How to play</span></button><button id="snd" aria-pressed="true"></button><button id="lang" lang="pl"></button></div></header>
 <div id="stage"><canvas id="c" width="704" height="704" tabindex="0" role="application"></canvas><div id="look" aria-hidden="true"></div><div id="ov"></div></div>
 <section id="side">
 <div id="bar"><div id="hpb"><b></b><em></em></div><span id="fl"></span><span id="lv"></span><span id="co"></span></div><div id="rm"></div>
@@ -66,13 +66,13 @@ kbd{font:700 12px 'Atkinson Hyperlegible',sans-serif;background:var(--deep);bord
 <style>
 #ov{position:absolute;inset:0;background:#2c1a24;overflow-y:auto;padding:20px;display:none;flex-direction:column;align-items:center;text-align:center;gap:14px}
 #ov.on{display:flex}#ov>:first-child{margin-top:auto}#ov>:last-child{margin-bottom:auto}
-#ov h2{font-size:clamp(30px,7vw,52px)}#ov p{max-width:52ch}#ov h3{font-size:clamp(20px,4vw,28px);color:var(--hot)}.how{display:grid;gap:8px;text-align:left;max-width:560px;width:100%}.how div{display:flex;gap:12px;align-items:center;line-height:1.35}.how span{color:var(--soft)}.how b{color:var(--ink)}#ov .how h3{font-size:20px;margin-top:8px}#ov .soft{color:var(--soft);font-size:15px}
+#ov h2{font-size:clamp(30px,7vw,52px)}#ov p{max-width:52ch}#ov h3{font-size:clamp(20px,4vw,28px);color:var(--hot)}.how{display:grid;gap:8px;text-align:left;max-width:560px;width:100%}.how div{display:flex;gap:12px;align-items:center;line-height:1.35}.how span{color:var(--soft)}.how b{color:var(--ink)}#ov .how h3{font-size:20px;margin-top:8px}.how details{border-top:2px solid var(--line);padding-top:6px}.how details[open]{display:grid;gap:8px}.how summary{cursor:pointer;font:600 19px 'Pixelify Sans',monospace;color:var(--hot);padding:4px 0}#ov .soft{color:var(--soft);font-size:15px}
 .cast{display:flex;align-items:flex-end;justify-content:center;gap:22px}
 .cards{display:grid;gap:8px;width:100%;max-width:600px}.cards.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
 .cards button{display:flex;gap:12px;align-items:center;text-align:left;padding:8px 12px;line-height:1.3}.cards span{flex:1;font-size:15px;color:var(--soft)}.cards b{display:block;color:var(--ink);font-size:16px}
 .cards u{text-decoration:none;display:flex;align-items:center;gap:4px;font-weight:700;color:var(--hot)}.cards .on{border-color:var(--hot)}.cards .no{border-color:transparent}.cards .no u{color:#b79a9c}
 .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-@media(max-width:859px){#ov{position:fixed;z-index:2}#side>*{order:3}#bar{order:0}#spells{order:1}#tip,#log{order:2}#side{gap:9px}#log{min-height:70px}}@media(max-width:480px){#help span{font-size:0}#help span::after{content:'Help';font-size:16px}header h1{font-size:20px}.cast{zoom:.72}#spells button{font-size:12.5px}}
+@media(max-width:859px){#ov{position:fixed;z-index:2}#side>*{order:3}#bar{order:0}#spells{order:1}#tip,#log{order:2}#side{gap:9px}#log{min-height:70px}}@media(max-width:480px){#help span{font-size:0}#help span::after{content:attr(data-short);font-size:16px}#lang{padding:4px 8px}header h1{font-size:20px}.cast{zoom:.72}#spells button{font-size:12.5px}}
 </style>
 <script>
 /*ENGINE*/

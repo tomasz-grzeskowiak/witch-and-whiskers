@@ -2,7 +2,7 @@
 
 *One little witch. One mischievous cat. Nine lives. Endless trouble.*
 
-A cosy, funny, turn-based mini-roguelike in pixel art. The Little Witch, a witch in training, and her black cat Whiskers chase Grimble, a small chaos creature who stole the Family Grimoire, through the magical cellar under the family kitchen. The cellar rearranges itself every time you go down. When Elisabeth is defeated, Whiskers spends one of his nine lives to bring her home, and she tries again a little stronger.
+A cosy, funny, turn-based mini-roguelike in pixel art. The Little Witch, a witch in training, and her black cat Whiskers chase Grimble, a small chaos creature who stole the Family Grimoire, through the magical cellar under the family kitchen. The cellar rearranges itself every time you go down. When she is defeated, Whiskers spends one of his nine lives to bring her home, and she tries again a little stronger.
 
 **Play it in your browser: [tomasz-grzeskowiak.github.io/witch-and-whiskers](https://tomasz-grzeskowiak.github.io/witch-and-whiskers/)**. No install, no account, works on a phone.
 
@@ -17,7 +17,7 @@ A cosy, funny, turn-based mini-roguelike in pixel art. The Little Witch, a witch
 
 The Little Witch lives with Mama Witch, Nana Witch and Whiskers. The house has three rules: never mix potions without permission, never feed magical creatures after midnight, and **never go into the cellar without permission**.
 
-One evening Nana is making plum jam. Whiskers knocks an old jar off the top shelf, and out pops Grimble: small, purple, glowing eyes, very bored. He grabs the Family Grimoire, giggles, and dives into the cellar. Whiskers goes after him. So does Elisabeth.
+One evening Nana is making plum jam. Whiskers knocks an old jar off the top shelf, and out pops Grimble: small, purple, glowing eyes, very bored. He grabs the Family Grimoire, giggles, and dives into the cellar. Whiskers goes after him. So does the Little Witch.
 
 Why was Grimble in a jar? Who made him? And why is the cellar so much bigger than the house? The answers are on the nine Grimoire pages scattered in the cellar, in the memories after each boss, and in the stories by the kitchen fire.
 
@@ -31,11 +31,11 @@ Why was Grimble in a jar? Who made him? And why is the cellar so much bigger tha
 | **Bosses who talk back** | King Jellybelly, Queen Silka, King Rattlebones and Professor Patchwork, a teddy bear sewn together from failed experiments. Grimble borrows a trick from every boss you met on the way |
 | **A cat with a mind of his own** | Whiskers hunts, naps, gets scared and sulks by himself. Swap places with him, or throw Catnip and he knocks monsters into lava, water or jam. Choose his character as your bond grows |
 | **Gentle or mighty magic** | The broom and each of the three spells have a charm side (heal, shield, protect) and a hex side (burn, stun, blast). What you pick changes your colours, and the ending |
-| **The kitchen** | A painted home base you can click: Mama Witch sells defensive upgrades and Nana Witch offensive ones, Whiskers' basket, the Grimoire, a bestiary, a trophy shelf that fills the picture with things brought home, family stories by the fire |
+| **The kitchen** | A painted home base you can click: Mama Witch sells defensive upgrades, Nana Witch offensive ones and the Grimoire teaches you to learn faster, Whiskers' basket, the Grimoire, a bestiary, a trophy shelf that fills the picture with things brought home, family stories by the fire |
 | **Nine strangers on the stairs** | A wizard, a merchant, a ghost, a raven, a lost knight, a bard, a fortune teller, a blacksmith who knits, and a very slow tortoise |
 | **The Daily Cellar** | One cellar a day, the same for everybody: no upgrades, one try. Share how deep you got as a row of room emoji |
 | **English or Polish** | The button in the top corner switches the whole game, story and jokes included, between English and Polish. It starts in Polish when the browser is set to Polish |
-| **Four endings** | Grimble at the family table, back in his jar, or Keeper of the Cellar, depending on your magic, and a secret one for those who find the whole Grimoire |
+| **Four endings** | The Kind Witch brings Grimble to the family table, the Mighty Witch puts him back in his jar, the Wise Witch makes him Keeper of the Cellar, and in the secret one, A Life to Give, Whiskers gives him one of his nine lives. The kitchen and the trophy shelf show where he ended up |
 
 <table>
 <tr>
@@ -72,7 +72,7 @@ Progress is saved in your browser after every move.
 
 ## How it is made
 
-- **Vanilla JavaScript, no framework, no runtime dependencies.** The whole game, with its sprites, the kitchen picture and the music, is built into a single 600 KB HTML file that also works offline from disk.
+- **Vanilla JavaScript, no framework, no runtime dependencies.** The whole game, with its sprites, the kitchen picture and the music, is built into a single 700 KB HTML file that also works offline from disk.
 - **Rules and drawing are separate.** `src/engine.js` holds only the rules and runs in Node as well as in the browser. Every event goes through one function, `say()`, and the texts live in `src/ui.js`.
 - **Seeded generation.** The route through the cellar and every floor come from the attempt's seed, so the same seed always gives the same game. `tests/check_rooms.js` builds 400 routes and checks that no room repeats, that bosses and Grimble are on the right floors, and that the stairs, every monster and every breakable jar can be reached.
 - **Balance by bot.** `tools/bot.js` plays 150 players' worth of attempts in a few seconds. With the current numbers, half of them win after 3 defeats or fewer, which is the target: hard enough to need the cat's nine lives, never stuck.

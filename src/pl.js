@@ -1,0 +1,309 @@
+// Polish words. tools/build.py puts this file inside the UI block of src/ui.js (where /*PL*/ is), so it can reach the
+// English word tables there and replace them when the player picks Polish. Only words live here: the rules are in
+// engine.js and the drawing in ui.js. A key missing here simply stays in English.
+if(PLL){
+document.title='Witch & Whiskers: Dziewięć żyć pod podłogą';
+const put=(a,b)=>a.splice(0,a.length,...b), cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
+// pl(n, word) picks one of three forms: 1 monetę, 2 monety, 5 monet (the accusative, as in "dostajesz 3 monety")
+Object.assign(PF,{coin:['monetę','monety','monet'],turn:['turę','tury','tur'],life:['życie','życia','żyć']});
+// A monster's name: who does it (pn, pN with a capital) and who gets it (pa). NAMES[k][2] is the accusative.
+const pn=k=>k==='bomb'?'bomba':PROPER.includes(k)?nm(k):nm(k).toLowerCase(), pN=k=>cap(pn(k)),
+  pa=k=>k==='bomb'?'bombę':PROPER.includes(k)?NAMES[k][2]:NAMES[k][2].toLowerCase();
+const BASEG={Flame:'Płomienia',Swap:'Zamiany',Catnip:'Kocimiętki',Broom:'Miotły'};
+
+Object.assign(NAMES,{mouse:['Mysz','Słaba i płochliwa. Przyszła tu głównie po dżem.','mysz'],
+  green_slime:['Glut','Rusza się co drugą turę, ale ciągle rośnie. Bez urazy. Bez żadnych uczuć.','gluta'],
+  small_bat:['Nietoperz','Lata, jak mu się podoba. Nawet on sam jest zaskoczony.','nietoperza'],
+  red_spider:['Pająk','Jego ugryzienie oplata cię siecią i tracisz turę. On myśli, że to przytulanie.','pająka'],
+  green_mushroom:['Grzyb','Nie chodzi. Co kilka tur kicha zarodnikami na czerwone pola.','grzyba'],
+  giant_rat:['Olbrzymi szczur','Silny. Whiskers się go boi i wolałby, żebyś o tym nie wspominała.','olbrzymiego szczura'],
+  skeleton:['Szkielet','Raz wstaje po upadku. Wejdź na kości, żeby je rozrzucić.','szkielet'],
+  mimic_book:['Głodna książka','Wygląda jak zwykła książka, dopóki nie podejdziesz. Przeczytała już wielu ludzi.','głodną książkę'],
+  will_o_wisp:['Błędny ognik','Strzela po linii prostej. Zejdź z czerwonych pól.','błędnego ognika'],
+  armored_spider:['Pancerny pająk','Pancerz zmniejsza każdy cios o 1. Zrobił go sobie na drutach.','pancernego pająka'],
+  grumpy_jam:['Zrzędliwy Dżem','Chlapie lepkim dżemem na czerwone pola wokół siebie. Jest zły, odkąd ktoś nakleił mu etykietę „truskawkowy”.','Zrzędliwy Dżem'],
+  sock_goblin:['Skarpetkowy Goblin','Nikogo nie bije. Kradnie monety i ucieka. Złap go w ciągu 6 tur, żeby je odzyskać.','Skarpetkowego Goblina'],
+  dust_bunny:['Kłębek Kurzu','Gdy oberwie, rozpada się na dwa małe, zdziwione kłębuszki.','Kłębek Kurzu'],
+  dust_puff:['Mały kłębuszek','Pół kłębka kurzu. Dwa razy bardziej zdziwiony.','mały kłębuszek'],
+  towel_ghost:['Ręcznikowy Duch','Nieśmiały. Po ciosie chowa twarz na 2 tury i się wycofuje.','Ręcznikowego Ducha'],
+  angry_teapot:['Wściekły Czajniczek','Nie chodzi. Dmucha parą po linii prostej, na czerwone pola. Wiecznie obrażony.','Wściekły Czajniczek'],
+  pot_crab:['Krab w Garnku','Garnek zatrzymuje po 2 obrażenia z dwóch pierwszych ciosów. Odrzuć go Kocimiętką albo bombą, żeby go przewrócić: utknie na 3 tury i będzie dostawał o 2 więcej.','Kraba w Garnku'],
+  snapdragon:['Lwia Paszcza','Jedna z roślin Babci. Nie chodzi, ale gryzie wszystko, co stanie obok, koty też.','Lwią Paszczę'],
+  mirror_witch:['Lustrzana Czarownica','Głupiutkie odbicie. Powtarza każdy twój krok, tylko z lewa na prawo.','Lustrzaną Czarownicę'],
+  kevin:['Kevin','Mały glut w muszce. Wszystkie nazywają się Kevin.','Kevina'],
+  slime_king:['Król Trzęsibrzuch','Bardzo dumny glut w bardzo małej koronie. Co kilka tur robi nowego Kevina.','Króla Trzęsibrzucha'],
+  spider_queen:['Królowa Silka','Prowadzi pracownię krawiecką. Rzuca sieci na czerwone pola. Uważaj na zasłony.','Królową Silkę'],
+  skeleton_king:['Król Kościotrzask','Twierdzi, że wszystko, co zginęło w tym domu, należy do niego. Szarżuje po czerwonej linii, a ranny wzywa dwa szkielety. Nosi kapcie Babci.','Króla Kościotrzaska'],
+  patchwork:['Profesor Łatka','Olbrzymi pluszowy miś zszyty z nieudanych eksperymentów. W trakcie walki dwa razy zmienia sztuczki.','Profesora Łatkę'],
+  grimble:['Grimble','Władca Psot. Znika i pojawia się gdzie indziej, pali czerwone pola i pożycza sztuczkę od każdego bossa, którego spotkałaś po drodze.','Grimble’a'],
+  storm:['Piorun','Pogoda z butelki, wypuszczona z butelki.','piorun']});
+Object.assign(SRC,{broom:'Twoja miotła',fire:'Płomień',cat:'Whiskers',trade:'Podstępna zamiana',burn:'Ogień',thorns:'Twoja ciernista sukienka',bomb:'Wybuch',ally:'Twój nowy przyjaciel',storm:'Piorun'});
+
+Object.assign(SAY,{stun:k=>`${pN(k)} widzi gwiazdki: 2 tury ogłuszenia.`,rage:n=>`Bojowa miotła: twoja miotła bije teraz o ${n} mocniej.`,spread:k=>`Ogień przeskakuje na ${pa(k)}.`,
+shield:()=>'Magiczna tarcza przyjmuje cios. Zero obrażeń.',guard:()=>'Otacza cię magiczna tarcza. Zatrzyma następny cios.',ignite:k=>`${pN(k)} płonie i wcale się z tego nie cieszy.`,
+trade:k=>`Okrutna zamiana: ty i ${pn(k)} zamieniacie się miejscami.`,loyal:n=>`Whiskers czuje się doceniony. Przez ${pl(n,'turn')} będzie odważny.`,feral:()=>'Whiskers ucieka w ciemność, żeby przez kilka tur być dzikim.',
+melt:([k,c])=>`${pN(k)} wpada do lawy. Bul. Dostajesz ${pl(c,'coin')}.`,soak:k=>`${pN(k)} ląduje w wodzie: 2 tury ogłuszenia.`,douse:()=>'Woda gasi magiczny ogień. Nic ci nie jest, a do tego jesteś bardzo czysta.',
+fuse:()=>'Bomba się pali! Wybuchnie po twoim następnym ruchu. Zejdź z czerwonych pól!',boom:()=>'Bomba wybucha!',kickbomb:()=>'Odbijasz bombę miotłą. W poradniku dla czarownic tego nie było.',
+fizzle:()=>'Bomba ląduje w wodzie i gaśnie, zawstydzona.',purr:()=>'Whiskers mruczy przez sen i leczy cię o 1.',loot:n=>`Whiskers przyniósł ci ${pl(n,'coin')}. Nie pytaj skąd.`,lootpot:()=>'Whiskers ukradł dla ciebie jeszcze eliksir.',
+hit:o=>`${SRC[o.src]} trafia ${pa(o.k)} za <b>${o.n}</b>`+(o.armour?' (pancerz zatrzymał 1)':'')+(o.left?`, zostało ${o.left} zdrowia.`:'.'),kill:([k,c])=>`${pN(k)}: koniec walki. Dostajesz ${pl(c,'coin')}.`,
+bones:()=>'Szkielet się rozsypuje, ale za 4 tury znowu wstanie. Wejdź na kości, żeby go powstrzymać.',ward:()=>'Amulet całkiem zatrzymuje cios.',ouch:([k,n])=>`${pN(k)} trafia cię za <b>${n}</b>.`,
+spell:([k,n])=>`Stoisz na czerwonym polu: ${pn(k)} trafia cię za <b>${n}</b>.`,aim:([k,n])=>`${pN(k)} celuje. W następnej turze czerwone pola dostaną za ${n}. Zejdź z nich!`,
+bonecat:()=>'Whiskers kradnie kość. Ten szkielet już nie wstanie.',bonekick:()=>'Rozrzucasz kości. Ten szkielet już nie wstanie.',locked:()=>'Schody są zamknięte. Pokonaj bossa, żeby je otworzyć.',
+pot:()=>'Wypijasz eliksir i odzyskujesz do 6 zdrowia. Truskawkowy.',fire:()=>'Rzucasz Płomień.',swap:()=>'Rzucasz Zamianę: ty i Whiskers zamieniacie się miejscami. Było mu tam wygodnie.',
+nip:k=>`Rzucasz Kocimiętkę: Whiskers skacze na ${pa(k)} i odrzuca do tyłu.`,gold:n=>`Podnosisz ${pl(n,'coin')}.`,chest:n=>`Otwierasz skrzynię: ${pl(n,'coin')} i zapach starych skarpet.`,
+potion:()=>'Znajdujesz eliksir. Naciśnij 4, żeby go wypić.',fish:()=>'Whiskers zjada rybę. Przez 15 tur niczego się nie boi, nie drzemie i bije o 1 mocniej.',
+web:()=>'Wpadasz w sieć i tracisz następną turę.',catback:()=>'Whiskers wraca, jakby nic się nie stało.',nap:()=>'Whiskers zwija się w kłębek do drzemki, tu i teraz. Zamiana albo Kocimiętka go obudzi.',
+rise:()=>'Kości się zbierają i szkielet znowu wstaje.',mimic:()=>'Ta książka ma zęby! Przez cały czas była potworem.',
+sulk:k=>`${pN(k)} trzepie Whiskersa. Obrażony, odchodzi na 6 tur. Kocimiętka od razu go przywoła.`,
+rewind:()=>'Tik, tak, tik. Jesteś tam, gdzie 3 tury temu. Whiskers zauważył.',cocoa:()=>'Pijesz kubek kakao w środku walki. Leczy do 4.',
+globe:n=>`Potrząsasz śnieżną kulą. ${n===1?'Jeden potwór zamarza':`Zamarzają potwory: ${n}`} w miejscu.`,love:k=>`${pN(k)} czyta twój list dwa razy i się rumieni. Przez 12 tur walczy po twojej stronie.`,
+unlove:k=>`${pN(k)} potrzebuje przestrzeni. Znowu jest wrogiem.`,turnip:k=>`Puf! ${pN(k)} to teraz rzepa.`,eat:()=>'Zjadasz rzepę i odzyskujesz 2 zdrowia. Lepiej o tym nie myśleć.',
+page:k=>`Strona świeci. Uczysz się: <b>${BN[k][1]}</b>${on(k)>1?', poziom 2':''}. ${on(k)>1?BN[k][3]:BN[k][2]}.`,oldpage:n=>`Znasz już tę stronę na pamięć. Sprzedajesz ją sobie za ${pl(n,'coin')}.`,
+found:t=>`Znajdujesz: <b>${T[t][1]}</b>. ${T[t][2]}.`,bell:k=>`${pN(k)} trzepie Whiskersa. Dzwoneczek dzwoni. Kot zostaje, na złość.`,
+split:()=>'Król Trzęsibrzuch się trzęsie i wyskakuje z niego nowy glut. „Naprzód, Kevin!”',call:()=>'Grimble gwiżdże. Błędne ogniki przybywają mu na pomoc.',sockweb:()=>'Sieć ześlizguje się z wełnianych skarpet. Dziękujemy, Babciu.',
+potoff:()=>'Brzdęk! Krabowi spada garnek. Teraz to po prostu krab.',shy:()=>'Ręcznikowy Duch chowa twarz w ręcznik i wycofuje się, zawstydzony.',puffs:()=>'Kłębek Kurzu rozpada się na dwa małe, bardzo zdziwione kłębuszki.',
+sockback:n=>`Odzyskujesz z worka goblina ${pl(n,'coin')}, a do tego skarpetkę.`,steal:n=>`Skarpetkowy Goblin porywa <b>${pl(n,'coin')}</b> i ucieka! Złap go w ciągu 6 tur.`,
+stealsock:()=>'Skarpetkowy Goblin nie znajduje monet, więc kradnie ci skarpetkę. Masz inne.',goblinaway:n=>`Skarpetkowy Goblin chowa się w koszu na pranie razem z twoimi monetami (${n}). Przepadły.`,
+boxpop:()=>'Coś z niego wyskakuje!',boxgold:()=>'Rozbijasz go. Wysypują się monety.',boxpot:()=>'Rozbijasz go. W środku jest eliksir, jeszcze zimny.',boxfish:()=>'Rozbijasz go. Ryba! Whiskers nagle bardzo się interesuje.',boxdust:()=>'Rozbijasz go. Tylko kurz. Whiskers jest tobą rozczarowany.',
+candle:()=>'Zapalasz świecę. W jej świetle widzisz coś na podłodze.',flip:()=>'Krab w Garnku przewraca się na plecy! Utknie na 3 tury, a każdy cios zada o 2 więcej.',unflip:()=>'Krab w Garnku staje z powrotem na nogi, bardzo obrażony.',
+stuck:k=>`${pN(k)} ląduje w dżemie i grzęźnie na 2 tury.`,
+snack:r=>({mushrooms:'Zjadasz świecącego grzyba. Leczy 2. Mrowią cię uszy.',bakery:'Zjadasz babeczkę, która nie uciekła dość szybko. Leczy 2.',moon:'Wchodzisz w promień księżyca. Jest jak ciepły koc. Leczy 2.'}[r]||'Zjadasz przekąskę. Leczy 2.'),
+cats:()=>'Wszędzie koty, wszystkie bardzo zajęte. Whiskers z przyczyn prawnych odmawia komentarza. Wasza więź rośnie o 5.',lull:()=>'Ballada bardki dotarła do bossa pierwsza. Wciąż pociąga nosem: 3 tury ogłuszenia.',
+storm:()=>'W butelce grzmi. W następnej turze piorun uderzy w czerwone pola, w potwory też.',tick:()=>'Wszystkie zegary biją naraz. Każdy potwór zamiera na turę, a twoje zaklęcia trochę się ładują.',
+raise:()=>'Król Kościotrzask klaszcze dwa razy. Wstają dwa szkielety, żeby mu pomóc.',patch2:()=>'Profesor Łatka odkręca sobie rękę i przykręca rękę do robienia zabawek. „Eksperyment drugi!”',
+patch3:()=>'Profesor Łatka montuje sobie sprężyny w stopach. Teraz będzie szarżował po czerwonych liniach.',toys:k=>k==='grimble'?'Grimble chichocze i zszywa Kłębek Kurzu.':'Profesor Łatka zszywa Kłębek Kurzu. Ten już ma swoje zdanie.'});
+const POPL={guard:'Tarcza!',shield:'Blok!',trade:'Zamiana!',rage:'+1 miotła',purr:'Mrr',douse:'Uff!',fire:'Płomień!',swap:'Zamiana!',nip:'Kocimiętka!',nap:'Drzemka',sulk:'Hmpf!',fish:'Odwaga!',web:'Sieć!',ward:'Blok!',catback:'Miau',potion:'+1 eliksir',locked:'Zamknięte',rewind:'Tik tak',cocoa:'Siorb',globe:'Brrr!',love:'Ojej',turnip:'Puf!',eat:'Chrup',page:'Nowa magia!',found:'Ooo!',sockweb:'Nic z tego',bell:'Dzyń',
+  steal:'Złodziej!',sockback:'+monety',potoff:'Brzdęk!',flip:'Fik!',shy:'Ojej!',candle:'Światło!',boxpop:'Bu!',boxfish:'Ryba!',storm:'Grzmot',tick:'Tik!',snack:'Mniam',cats:'Miau?'};
+for(const k in POPL)if(POP[k])POP[k]=[POPL[k],POP[k][1]];
+Object.assign(ITEM,{gold_coins:'Monety. Zostają ci nawet po porażce.',wooden_chest:'Skrzynia pełna monet.',health_potion:'Eliksir. Trafia do twojej torby.',fish:'Ryba. Przejdź po niej, żeby nakarmić Whiskersa: przez 15 tur będzie odważny.',turnip:'Rzepa. Kiedyś była kimś. Leczy 2.',charm_page:'Świecąca strona. Uczy losowego uroku.',hex_page:'Szepcząca strona. Uczy losowej klątwy.',diary:'Strona Rodzinnej Księgi. Zgubił ją Grimble.',snack:'Przekąska. Przejdź po niej, żeby odzyskać 2 zdrowia.'});
+const TPL={socks:['Wełniane skarpety Babci','Przez sieci pająków nie tracisz już tury','Gryzą. Nie do zatrzymania.'],
+  boots:['Kalosze w kaczki','Możesz chodzić po wodzie, gdzie nikt cię nie dogoni i magiczny ogień cię nie sięgnie','Trochę kwaczą. Uznajemy to za zaletę.'],
+  slippers:['Cieplutkie kapcie','Możesz przechodzić przez lawę','Testowane przez smoka. Smok zatrzymał sobie parę.'],
+  bell:['Dzwoneczek','Whiskers nie ucieka już, gdy trafi go potwór','Nienawidzi go. Nie zdejmie go.'],
+  cosy:['Czapka z ocieplacza na czajnik','Każde piętro zaczynasz z tarczą, która zatrzymuje jeden cios','Grzeje głowę i trzyma ją raczej na miejscu.'],
+  cheese:['Bardzo stary ser','Myszy i szczury zostawiają cię w spokoju, dopóki pierwsza ich nie uderzysz','Możliwe, że starszy niż Babcia. Nikt nie ma odwagi zapytać.'],
+  glasses:['Okulary do czytania','Płomień sięga 6 pól zamiast 4 i widzisz głodne książki','Przydają się też do drobnego druku.'],
+  letter:['List miłosny','Najbliższy zwykły potwór w zasięgu 5 pól walczy po twojej stronie przez 12 tur','„Lubisz mnie? Zaznacz: tak albo tak.”'],
+  watch:['Zegarek kieszonkowy','Cofa czas o 3 tury: zdrowie, potwory, wszystko','Zawsze jest za dziesięć podwieczorek.'],
+  globe:['Śnieżna kula','Wszystkie potwory w zasięgu wzroku zamarzają na 3 tury, bossowie na 1','W środku jest jedna bardzo mała, bardzo zdezorientowana wioska.'],
+  cocoa:['Niekończące się kakao','Leczy 4','Z piankami. To nie podlega negocjacjom.'],
+  turnip:['Różdżka rzepowa','Zamienia najbliższego zwykłego potwora w zasięgu 5 pól w rzepę. Zjedz ją, żeby odzyskać 2','Miała robić książąt.']};
+for(const k in TPL)T[k]=[T[k][0],...TPL[k]];
+const RMPL={pantry:['Spiżarnia Babci','Półki ze słoikami dżemu, jak okiem sięgnąć. Niektóre słoiki się na ciebie gapią. Słoiki pękają, gdy w nie wejdziesz.'],
+  socks:['Biuro Zaginionych Skarpet','Każda skarpeta, która zniknęła w praniu, ląduje tutaj. Niektóre znalazły nowych właścicieli. Właściciele to gobliny.'],
+  playroom:['Zapomniany Pokój Zabaw','Stare zabawki z imionami Mamy i Babci. Jedna ze skrzyń z zabawkami nuci.'],
+  mushrooms:['Grzybowa Szkółka Babci','Grzyby są tu wyższe od ciebie. Niektóre świecą, niektóre kichają. Świecące leczą.'],
+  garden:['Głodny Ogród','Rośliny Babci nabrały apetytu. Coś w kącie właśnie beknęło.'],
+  bath:['Żabia Łaźnia','Stara łazienka pełna pary. Żaby zostawiły kartkę: „Zaraz wracamy. Nie ruszać ręczników.”'],
+  library:['Biblioteka Przetrzymanych Książek','Każda książka, której Babcia zapomniała oddać, jest tutaj i wszystkie liczą dni. Stosy książek da się rozbić.'],
+  clocks:['Szafa z Zegarami','Setki zepsutych zegarów, każdy tyka w innym tempie. Co szóstą turę się zgadzają i wszystko staje.'],
+  mirrors:['Sala Głupich Odbić','Wszędzie lustra. Jedno z odbić macha odrobinę za późno. Powtarza twoje kroki, z lewa na prawo.'],
+  lab:['Stare Laboratorium Mamy','Na drzwiach kartka: LABORATORIUM MAMY. NIE WCHODZIĆ. TO DO CIEBIE, MAMO. Pismo ma jakieś dziewięć lat.'],
+  bakery:['Niedokończona Piekarnia','Pachnie cudownie. Babeczki założyły związek zawodowy. Uważaj na gorące blachy.'],
+  weather:['Szafka z Pogodą','Babcia trzyma pogodę w butelkach na później. Ktoś powyjmował korki. Co czwartą turę piorun.'],
+  candles:['Jaskinia Tysiąca Świec','Jest bardzo ciemno. Każda świeca kryje rodzinne wspomnienie. Wejdź w świecę, żeby ją zapalić.'],
+  moon:['Sypialnia Księżyca','Ćśś. Księżyc śpi tu, kiedy świeci słońce. Promienie księżyca na podłodze leczą.'],
+  cats:['Tajne Królestwo Kotów','Całe królestwo, o którym wiedzą tylko koty. Tabliczka: ZAKAZ PSÓW. ZAKAZ KĄPIELI. W PIĄTKI RYBA.'],
+  sticky:['Lepkie Królestwo','Całe królestwo z dżemu. Tron się chwieje.'],
+  silken:['Jedwabny Pałac','Zasłony, zasłony, zasłony. Wszystkie ręcznie robione. Prosimy wytrzeć nogi.'],
+  lostfound:['Królewskie Biuro Rzeczy Znalezionych','Parasole, klucze, jedna wrotka i tron z rzeczy, które ktoś na pewno odłożył w bezpieczne miejsce.'],
+  badideas:['Pokój Bardzo Złych Pomysłów','Każdy eksperyment, który się nie udał, ląduje tutaj. Jeden z nich to bardzo duży pluszowy miś.'],
+  heart:['Serce pod Domem','Najstarszy pokój ze wszystkich. Ściany buczą. Gdzieś w ciemności chichocze Grimble.'],
+  kitchen:['Kuchnia','']};
+for(const k in RMPL)if(RM[k])Object.assign(RM[k],{n:RMPL[k][0],i:RMPL[k][1]});
+put(CHAT,['Whiskers sprawdza cegłę. Cegła zdała.','Whiskers idzie przodem, jakby to wszystko był jego pomysł.','Whiskers kicha. Gdzieś w ciemności pająk mówi „na zdrowie”.','Whiskers zatrzymuje się, żeby umyć łapę. Tylko jedną.','Whiskers na ciebie patrzy. Wie, że rozmawiasz z miotłą.','Z dołu dobiega chichot. To Grimble. To na pewno Grimble.','Whiskers zrzuca kamyk z półki. Sprawiedliwości stało się zadość.','Pachnie tu dżemem śliwkowym. Zawsze pachniało.','Whiskers nie bierze odpowiedzialności za ostatnie wydarzenia.','Twoja miotła zostawia czysty pas na podłodze. Mama byłaby dumna. Mama nie może się o tym dowiedzieć.','Whiskers uznał, że to twój problem.','Na ścianie tabliczka: „Nie biegać. Nie przeklinać. Podwieczorek o czwartej.” To pismo Babci.','Whiskers odmawia komentarza bez obecności adwokata.','Znajdujesz spinkę do włosów w kolorach Mamy. Mama na pewno kiedyś tu była.','Obok przelatuje wyrwana kartka. Jest na niej „Grimble lubi:” i nic więcej. Niegrzecznie.','Whiskers dokonał redystrybucji dostępnych zasobów.']);
+put(LOWCHAT,['Whiskers liczy swoje życia, potem patrzy na twoje zdrowie. Marszczy brwi.','Whiskers siada ci na stopie. To albo miłość, albo aluzja do eliksirów.','Whiskers pragnie zauważyć, że na takie rzeczy jest eliksir.','Whiskers idzie trochę bliżej ciebie. Jeśli o tym wspomnisz, zaprzeczy.']);
+Object.assign(TIP,{lava:'Nikt nie wchodzi do lawy, ale Kocimiętka odrzuca potwory o dwa pola. Jeśli za nimi jest lawa: bul.',water:'Żeby przejść przez wodę, potrzebujesz kaloszy. Potwory wrzucone do wody są ogłuszone.',
+  bomb:'Wejdź w bombę, żeby ją odbić i zapalić. Wybucha po twoim następnym ruchu i rani wszystkich w pobliżu, ciebie też. Płomień zapala bomby obok celu.',
+  nap:'Whiskers czasem zasypia tam, gdzie stoi. Śpiąc, nie walczy i się nie rusza. Niczego nie żałuje.',
+  aim:'Czerwone pola to ostrzeżenie. Cokolwiek stoi na nich po twoim następnym ruchu, dostaje cios. Zejdź z nich albo atakuj i przyjmij obrażenia.',
+  bones:'Szkielet wstaje raz. Przejdź po jego kościach albo pozwól Whiskersowi ukraść jedną.',fish:'Nakarmiony kot atakuje nawet duże potwory i bossów.',
+  web:'Przez pająki tracisz turę. Spal je Płomieniem, zanim do ciebie dojdą, albo znajdź wełniane skarpety.',sulk:'Whiskers nie może zginąć, ale po ciosie na chwilę odchodzi.',
+  hide:'Whiskers boi się dużych potworów i sam z nimi nie walczy. Kocimiętka i tak każe mu zaatakować.',hunt:'Miecz nad Whiskersem znaczy, że wybrał cel i na niego poluje.',
+  found:'Masz jedno miejsce na rzecz do noszenia i jedno na rzecz do użycia. Gdy miejsce jest zajęte, możesz się zamienić. Naciśnij 5, żeby użyć rzeczy.',
+  page:'Strony na podłodze uczą cię magii za darmo. Złote strony mają uroki, czerwone klątwy.',
+  box:'Słoiki, kosze i stosy książek pękają, gdy w nie wejdziesz: monety, eliksiry, ryby, a czasem potwór.',
+  jam:'Dżem się klei. Potwór, który w niego wejdzie albo zostanie w niego wrzucony, na chwilę grzęźnie. Twoje buty są odporne na dżem.',
+  steal:'Skarpetkowe Gobliny kradną monety i uciekają. Whiskers uwielbia na nie polować, a Płomień sięga daleko.',
+  storm:'Piorun uderza w czerwone pola w następnej turze. Trafia też potwory, więc zwab je tam.',
+  tick:'W Szafie z Zegarami co szóstą turę wszystko zamiera. Zaplanuj na tę chwilę mocny cios.',candle:'Zapalone świece pokazują rzeczy na podłodze. Każdą świecę można zapalić raz.',
+  shy:'Nieśmiały potwór nie oddaje, kiedy chowa twarz. Goń go!',flip:'Przewrócony Krab w Garnku jest bezbronny przez 3 tury, a każdy cios zadaje o 2 więcej.',
+  t_move:'Chodź strzałkami albo WASD; na telefonie dotknij planszy obok Elisabeth. Wejdź w potwora, żeby uderzyć go miotłą.',
+  t_cat:'Whiskers chodzi i walczy sam. Mała ikonka nad jego głową pokazuje, co kombinuje.',
+  t_spell:'Klawisze 1, 2 i 3 rzucają zaklęcia: Płomień, Zamianę i Kocimiętkę. Po rzuceniu zaklęcie potrzebuje kilku tur, żeby się naładować.',
+  t_stairs:'Znajdź schody w dół, żeby zejść na następne piętro. Każde zejście leczy cię o 2.'});
+
+Object.assign(SP,{fire:['purple_flame',()=>on('hearth')?'Ogień domowy':on('hell')?'Dziki ogień':'Płomień',()=>`Pali ${on('hearth')>1?'2 najbliższych wrogów':'najbliższego wroga'} w zasięgu ${flameRange(G)} pól za <b>${flameDmg(G)}</b>${on('hearth')?on('hearth')>1?' i leczy cię o 1 za każdego':' i leczy cię o 1':''}${on('hell')?`, a potem wróg płonie przez 4 tury, po <b>${burnDmg(G)}</b> na turę`+(on('hell')>1?'. Jeśli zginie w ogniu, ogień przeskakuje dalej':''):''}. Ściany go zatrzymują.`],
+  swap:['sparkle',()=>on('safe')?'Bezpieczny krok':on('trade')?'Podstępna zamiana':'Zamiana',()=>on('trade')?`Zamieniasz się miejscami z najbliższym wrogiem w zasięgu 4 pól: <b>${tradeDmg(G)}</b> obrażeń i 2 tury ogłuszenia${on('trade')>1?', tak jak wszystko obok niego':''}. Gdy nikogo nie ma w pobliżu, zamieniasz się z Whiskersem.`:`Zamieniasz się miejscami z Whiskersem, choćby był daleko. To go budzi.${on('safe')?` Potem tarcza zatrzymuje następny cios${on('safe')>1?', a ty odzyskujesz 1 zdrowia':''}.`:''}`],
+  item:['',()=>G.active?T[G.active][1]:'Pusty schowek',()=>G.active?T[G.active][2]+'.':'Tu trafia rzecz do użycia. Rozejrzyj się po piwnicy albo zapytaj czarodzieja.'],
+  nip:['catnip',()=>on('loyal')?'Wierny kot':on('feral')?'Dziki kot':'Kocimiętka',()=>`Whiskers skacze na wroga najbliżej ciebie za <b>${nipDmg(G)}</b>${on('feral')>1?', trafiając też wszystko wokół,':''} i odrzuca go o 2 pola. Działa, nawet gdy kot śpi, boi się albo go nie ma.${on('loyal')?` Potem jest odważny przez ${on('loyal')>1?'8 tur, a jego zwycięstwa leczą cię o 1':'5 tur'}.`:''}${on('feral')?` Potem ucieka na ${pl(3-on('feral'),'turn')}.`:''}`],
+  pot:['health_potion',()=>'Eliksir',()=>'Przywraca 6 zdrowia. Zużywa jeden eliksir.'],wait:['hourglass',()=>'Czekaj',()=>'Pomijasz turę. Niech wróg podejdzie, a wtedy uderz pierwsza.']});
+const BNPL={heart:['Ciepłe serce','+3 zdrowia'],claws:['Ostre pazury','+1 obrażenie dla Whiskersa'],haste:['Szybkie zaklęcia','Zaklęcia ładują się o turę szybciej'],thorns:['Ciernista sukienka','Kto cię uderzy, traci 1 zdrowia'],harvest:['Żniwa','Co trzecie zwycięstwo leczy 1 zdrowia'],ward:['Amulet','Co czwarty cios nie robi krzywdy'],
+  hearth:['Ogień domowy','Płomień leczy cię też o 1','Płomień trafia 2 wrogów i leczy cię o 1 za każdego'],hell:['Dziki ogień','Płomień podpala wroga: 1 obrażenie na turę przez 4 tury','Ogień pali za 2 na turę i przeskakuje dalej, gdy płonący wróg zginie'],
+  safe:['Bezpieczny krok','Zamiana daje ci tarczę, która zatrzymuje następny cios','Zamiana leczy cię też o 1'],trade:['Podstępna zamiana','Zamieniasz się miejscami z najbliższym wrogiem zamiast z Whiskersem: 4 obrażenia i 2 tury ogłuszenia','7 obrażeń, a wszystko obok niego też jest ogłuszone'],
+  loyal:['Wierny kot','Po Kocimiętce Whiskers jest odważny przez 5 tur i atakuje wszystko','Odważny przez 8 tur, a jego zwycięstwa leczą cię wtedy o 1'],feral:['Dziki kot','Kocimiętka zadaje podwójne obrażenia, potem Whiskers ucieka na 2 tury','Kocimiętka trafia też wszystko wokół celu, a Whiskers wraca po 1 turze'],
+  clean:['Czyste zamiatanie','Co czwarte uderzenie miotłą ogłusza wroga na 2 tury. Bossowie dostają zamiast tego 2 obrażenia więcej','Co trzecie uderzenie miotłą'],blood:['Bojowa miotła','Każdy potwór pokonany miotłą sprawia, że bije o 1 mocniej, najwyżej +3. Rana odbiera 1','Najwyżej +5, a rany niczego nie odbierają']};
+for(const k in BNPL)BN[k]=[BN[k][0],...BNPL[k]];
+const PKPL={hat:['Solidny kapelusz Mamy','+2 zdrowia'],broom:['Okuta miotła Babci','+1 obrażenie miotły'],claws:['Kocia siłownia','+1 obrażenie dla Whiskersa'],flask:['Eliksiry w słoikach','+1 eliksir na start'],treats:['Przysmaki','Whiskers rzadziej drzemie'],moon:['Światło księżyca','Płomień ładuje się o turę szybciej'],memory:['Opowieści Babci','Zaczynasz z losową umiejętnością'],choice:['Większy wybór','Wybierasz z 4 umiejętności zamiast z 3']};
+for(const k in PKPL)PK[k]=[PK[k][0],...PKPL[k]];
+put(MEM,[['Liścik od Grimble’a','Do bossa przykleiła się etykieta od dżemu, z tyłu zapisana wielkimi, krzywymi literami: „GRIMBLE TU BYŁ. GRIMBLE SIĘ NUDZI. GRIMBLE CHCE SIĘ BAWIĆ.” Pod spodem malutki rysunek słoika ze smutną buźką.'],
+  ['Rysunek kredkami','Wśród bałaganu leży rysunek fioletową kredką. Trzy czarownice i czarny kot siedzą przy kuchennym stole. Na samym końcu stołu, dużo mniejszy, fioletowy kleks w czapeczce urodzinowej. Pod spodem: „JA TEŻ?”'],
+  ['Etykieta ze słoika','Znajdujesz dolną połowę rozbitego słoika. Etykieta, okrągłym pismem dużo młodszej Babci: „GRIMBLE. Mój błąd. Zrobiłam go w dziesiąte urodziny i nie umiałam odczarować. Przepraszam, maleńki. Słoik na razie.” „Na razie” jest podkreślone dwa razy.']]);
+Object.assign(TROPHY,{slime_king:'Król Trzęsibrzuch upuszcza malutką koronę i przyjaznego glucika. Glucik wraca z tobą do domu w słoiku po dżemie.',spider_queen:'Królowa Silka daje ci zasłonę, „w zamian za te, po których deptałaś”. Jest piękna. I odrobinę się klei.',skeleton_king:'Król Kościotrzask oddaje kapcie Babci. „Niech je sobie weźmie. Uwierają.”',patchwork:'Profesor Łatka kurczy się z powrotem do małego, lekko przypalonego misia. Zabierasz go do domu. Chyba mu ulżyło.'});
+Object.assign(BOSSTALK,{slime_king:['„STAĆ!” woła Król Trzęsibrzuch. „Pokłoń się władcy Lepkiego Królestwa!”','„To słoik po dżemie” – mówisz.','„To KRÓLEWSKI słoik.” Za nim mały glut imieniem Kevin kiwa głową bardzo poważnie.'],
+  spider_queen:['„Wiesz, ile czasu robiłam te zasłony?” pyta Królowa Silka.','„Są bardzo ładne” – mówisz.','„Dziękuję. Zaatakuję cię odrobinę mniej entuzjastycznie.”'],
+  skeleton_king:['„Wszystko, co zginęło w tym domu, należy do mnie!” woła Król Kościotrzask. „Parasole! Klucze! Lewe skarpetki!”','Patrzysz na jego stopy. „Czy to kapcie Babci?”','„...Znalezione, nie kradzione.”'],
+  patchwork:['„Ach, gość!” mówi Profesor Łatka i poprawia guzik, który ma zamiast oka. „Jestem Eksperymentem Czterdzieści Dwa. A także Siedem. A także Dziewiętnaście.”','„Kto cię zrobił?”','„Kilka osób, wszystkie młode i wszystkie miały potem kłopoty.” Strzela szwami jak palcami. „Zaczynamy?”'],
+  grimble:['Mały fioletowy kształt siedzi na Rodzinnej Księdze jak kura na jajku. „Znalazłaś mnie!” mówi Grimble. „Nikt mnie nigdy nie znajduje. Nikt nawet nie SZUKA.”','„Ukradłeś naszą księgę” – mówisz.','„POŻYCZYŁEM. Siedziałem w słoiku pięćdziesiąt lat. Wiesz, jak nudno jest w słoiku?” Robi bardzo wielkie oczy. „Pobaw się ze mną!”']});
+put(PAGES,[['Pierwsze zaklęcie Elisabeth','Kredką: „ZAPAL ŚFIECE.” Pod spodem starannym pismem Mamy: „Świeca zapalona. Zasłony też. Obiecujący początek. Koc gaśniczy trzymamy odtąd w kuchni.”'],
+  ['Leczniczy eliksir Mamy','Trzy krople rosy, gałązka mięty, łyżka miodu i „dobre słowo, wypowiedziane na głos podczas mieszania”. Na marginesie: „Dobre słowo nie jest opcjonalne, Elisabeth.”'],
+  ['Pierwszy magiczny kot','Dawno temu pierwsza czarownica w rodzinie znalazła w burzy czarnego kociaka. Usiadł na jej księdze zaklęć i nie chciał zejść. Uznała, że w ten sposób pomaga. Każdy kot od tamtej pory się z tym zgadza.'],
+  ['Tajny dżem śliwkowy Babci','Śliwki, cukier, szczypta cynamonu, a podczas mieszania trzeba śpiewać. „Dżem lepiej tężeje, kiedy zna melodię.” Piosenka jest zapisana niżej. Ma jedenaście zwrotek. Dziewięć jest o kotach.'],
+  ['Zakazane zaklęcie','ZAKLĘCIE TWORZENIA CZEGOŚ Z NICZEGO. Nie próbuj tego. Strona to głównie ślady przypaleń i jeden mały, fioletowy odcisk łapki.'],
+  ['Dzieciństwo Mamy','Rysunek Beatrycze, lat osiem: Babcia, bardzo wysoka, z parą buchającą z uszu. Podpis: „Mama, kiedy powiększyłam piwnicę.” Potem, lat dziewięć: „Mama, kiedy powiększyłam ją ZNOWU.”'],
+  ['Eksperyment Babci','Annabelle, lat dziesięć: „Dziś spróbowałam zakazanego zaklęcia. Coś wyszło. Jest małe, fioletowe i chichocze. Zjadło mój tort urodzinowy, a potem pracę domową. Nazwałam to Grimble.”'],
+  ['Skąd się wziął Grimble','Annabelle, tydzień później: „Grimble nie jest zły, tylko się nudzi, a tyle magii w takim małym stworzeniu zawsze broi. Mama mówi, że musi iść do słoika, dopóki nie dorosnę na tyle, żeby się nim zająć.” Długa przerwa. Potem dorosłym pismem: „Nigdy po niego nie wróciłam.”'],
+  ['Sekret dziewięciu żyć','Bardzo starym atramentem: „Kot czarownicy ma dziewięć żyć po to, żeby mógł je oddawać. Oddaje je tylko komuś, kogo sam wybrał.” Obok odbito ubłoconą łapkę. Bardzo przypomina łapkę Whiskersa.']]);
+put(DEATH,['Krąg zielonych iskier, obłoczek kociej sierści i jesteś z powrotem w kuchni. Whiskers udaje, że wcale cię nie uratował.','Whiskers liczy pozostałe życia na pazurach. Wzdycha i idzie do miski.','Mama, nie odrywając wzroku od kociołka: „Elisabeth. Czemu masz żabę w kapeluszu?” Pauza. „Właściwie nie. Nie chcę wiedzieć.”','Lądujesz na kuchennej podłodze z cichym pacnięciem. Babcia bez słowa podaje ci herbatę. Bardzo się stara nie patrzeć na drzwi do piwnicy.','„Miau” – mówi Whiskers. Brzmi to bardzo jak „uważaj”.','Mama: „Elisabeth! Co ci mówiłam o piwnicy?” A potem, dużo ciszej: „...I czemu twój kapelusz dymi?”','Whiskers przykrył cię kocykiem. To jego kocyk. Jest na nim mnóstwo sierści.','Babcia: „Piwnica? Och, nie byłam tam od lat.” Mówi to bardzo szybko i wychodzi z pokoju.']);
+const TRPL={slime_king:'Przyjazny mały glut, prezent od Króla Trzęsibrzucha. Mieszka w słoiku po dżemie i ma na imię Kevin.',spider_queen:'Zasłona Królowej Silki, zawieszona w oknie. Wciąż odrobinę się klei.',skeleton_king:'Kapcie Babci, odzyskane od Króla Kościotrzaska. Babcia mówi, że teraz uwierają.',patchwork:'Profesor Łatka, znów wielkości misia, siedzi na krześle i wszystkiego pilnuje.',grimble:'Grimble, na krześle, na którym nikt inny nie siada. Pod odpowiednim nadzorem.'};
+for(const k in TRPL)TROPHIES[k][4]=TRPL[k];
+const SPPL={door:'Drzwi do piwnicy',mama:'Mama',nana:'Babcia',basket:'Koszyk Whiskersa',grimoire:'Rodzinna Księga',shelf:'Regał z książkami',trophies:'Półka z trofeami',fire:'Kominek',table:'Kuchenny stół'};
+for(const k in SPPL)SPOTS[k][0]=SPPL[k];
+Object.assign(RL,{hunter:['sword','Łowca',['Nigdy się nie boi: atakuje też duże potwory i bossów.','Nigdy się nie boi, atakuje nawet bossów i widzi zdobycz z daleka.','Nigdy się nie boi, atakuje nawet bossów, widzi dalej i drapie o 1 mocniej.']],
+  thief:['gold_pouch','Złodziej',['Kradnie 1 dodatkową monetę z każdego pokonanego potwora i 2 na każdym nowym piętrze.','Kradnie 2 dodatkowe monety z każdego pokonanego potwora i 4 na każdym nowym piętrze.','Kradnie 2 dodatkowe monety z każdego pokonanego potwora, 6 na każdym nowym piętrze, a czasem eliksir.']],
+  lazy:['cat_sleeping','Leniuch',[4,6,8].map(n=>`Częściej drzemie, ale gdy śpi, leczy cię o 1 zdrowia na turę, gdziekolwiek jest. Do ${n} na piętro.`)]});
+put(MAMA,['„Najpierw tarcze, potem bohaterstwo. Taka jest zasada. Sama ją wymyśliłam, więc jest dobra.”','„Elisabeth! Co ci mówiłam o chodzeniu do piwnicy?” Westchnienie. „No dobrze. Weź przynajmniej porządny kapelusz.”','„Powiedz mi, że to nie jest kolejna żaba.”','„Nigdy nie sprawiałam tylu kłopotów co ty.” Babcia od kominka, bardzo głośno: „HA.”','„Zaklęcie jest jak zupa. Mieszaj spokojnie i nigdy nie pozwalaj pomagać kotu.”']);
+put(NANA,['„Och, piwnica? Nie byłam tam od lat.” Mówi to bardzo szybko.','„Technicznie rzecz biorąc, to nie był wybuch. To była entuzjastyczna przemiana.”','„Jak spotkasz szkielet w moich kapciach, powiedz mu, że chcę je z powrotem.”','„Dżem lepiej tężeje, kiedy zna melodię. Czarownice też.”','„Najlepsze zaklęcia to głównie wypadki, które ktoś zapisał.”']);
+Object.assign(NANAT,{skeleton_king:'„Kościotrzask? Och, przemiły gość. Wciąż wisi mi trzy słoiki truskawkowego.”',spider_queen:'„Silka zrobiła te zasłony? Zawsze miała oko do koronek. I do kostek.”',patchwork:'„Profesor Łatka! Ja mu przyszyłam lewe ucho. Twoja mama guzik. O śrubie nie rozmawiamy.”',slime_king:'„Trzęsibrzuch jest teraz królem? Był łyżką dżemu, która kichnęła. Brawo on.”'});
+put(PETS,['Whiskers pozwala na dokładnie jedno pogłaskanie, potem delikatnie cię gryzie. To czułość.','Whiskers mruczy jak mały silniczek. Prosi o odnotowanie, że wcale o to nie prosił.','Whiskers przewraca się na plecy i pokazuje brzuszek. To pułapka. Wiesz, że to pułapka. I tak to robisz.','Whiskers patrzy na drzwi do piwnicy, potem na ciebie. „Miau.” Brzmi jak „znowu?”.','Whiskers ugniata ci kolano, uznaje, że jest za kościste, i odchodzi.']);
+put(STORIES,[[0,'Trzy zasady','Babcia spisała zasady domu w roku, w którym urodziła się Mama. Zasada trzecia brzmiała kiedyś „Nigdy nie schodź do piwnicy”. Mama dopisała „bez pozwolenia”, kiedy miała dziesięć lat, kredką, i nikt nie odważył się tego zmazać.'],[2,'Pierwszy kot','Każda czarownica w rodzinie miała czarnego kota. Babcia mówi, że to koty wybierają czarownice, a nie odwrotnie. Whiskers wybrał ciebie we wtorek, z wnętrza czajnika.'],[4,'Inne życia Whiskersa','Nikt nie wie, ile żyć Whiskers już wydał. Babcia mówi, że jedno poszło na drabinę, jedno na bardzo wysoką szafę, a jedno, w tajemniczych okolicznościach, na ogórka. Nigdy nie wyjaśnił sprawy ogórka.'],[6,'Babcia w wieku dziesięciu lat','Babcia nie lubi rozmawiać o swoich dziesiątych urodzinach. Jeśli zapytasz, robi herbatę. Dużo herbaty.'],[8,'Słoik Grimble’a','Późno w nocy znajdujesz Babcię przy pustej półce, na której stał stary słoik. „Pięćdziesiąt lat” – mówi. „Zawsze chciałam po niego wrócić.”'],[9,'Wszystkie trzy','Mama mówi, że Księga nie jest skończona. Każda czarownica w rodzinie dopisuje stronę. Podaje ci pióro. „Twoja kolej. Tym razem bez błędów.”']]);
+Object.assign(ENDN,{little:'Mała Czarownica',mighty:'Potężna Czarownica',wise:'Mądra Czarownica',family:'Rodzina Czarownic'});
+Object.assign(EV,{merchant:['Pim, wędrowny kupiec','„Lokalizacja, lokalizacja, lokalizacja” – mówi Pim, siedząc na schodach magicznej piwnicy. „Żadnej konkurencji. Klientów też nie, ale zawsze.” Płacisz tymi samymi monetami co za ulepszenia w kuchni.'],
+  wizard:['Bartłomiej Prawie Mądry','„Ach! Właśnie sprzątałem.” Wcale nie sprząta. Zasnął na stercie magicznych rzeczy. „Weź jedną. Jedną! Jestem hojny, ale to nie sklep.”'],
+  ghost:['Gerald, duch','„Uuu” – mówi Gerald. „Przepraszam. Nawyk. Wynajmowałem kiedyś pokój na górze. Twoja Babcia wciąż wisi mi słoik śliwkowego.” Chętnie pomoże. Jego pomoc jest trochę chłodna.'],
+  raven:['Pani Pióro, kruczyca','Mierzy cię wzrokiem od stóp do głów i notuje coś w malutkim notesiku. Masz wrażenie, że to ocena w skali od jednego do dziesięciu.'],
+  knight:['Zagubiony rycerz','Bardzo mały rycerz w bardzo dużej zbroi trzyma mapę do góry nogami. „Nie lękaj się, młoda czarownico! Wiem dokładnie, gdzie jesteśmy.” Nie wie.'],
+  bard:['Rózia Bardka','Wesoła pani w zielonym kapeluszu z piórem stroi lutnię. „Piszę piosenki o tutejszych bossach. Nie znoszą ich. Chcesz jedną?”'],
+  fortune:['Madame Opaline','Starsza pani w fioletowym szalu wpatruje się w kryształową kulę. „Widzę... kota. Czarnego kota. Stoi za tobą.” Stoi.'],
+  smith:['Bjorn Kowal','Duży brodaty mężczyzna w skórzanym fartuchu. W jednej ręce młot, w drugiej druty. „Miotły albo robótki. W obu jestem dobry.”'],
+  tortoise:['Profesor Skorupka','Żółw w okrągłych okularach, ze stosem książek na skorupie. „Ach, czytelniczka. Opowiem ci o... o... o...” Mruga powoli.']});
+Object.assign(GOT,{potion:'Z kryształowej kuli wyskakuje eliksir.',coins:'Z kryształowej kuli wytacza się 15 monet.',fish:'Ryba! Whiskers będzie odważny na następnym piętrze.'});
+Object.assign(OPT,{trinket:o=>[T[o.t][0],o.knit?`Zrobione dla ciebie na drutach: ${T[o.t][1]}`:T[o.t][1],`<em class="slot">${slotOf(o.t)==='active'?'Do użycia':'Do noszenia'}</em>${T[o.t][2]}.${G[slotOf(o.t)]?` Zastępuje: ${T[G[slotOf(o.t)]][1]}.`:''}`],
+  potion:()=>['health_potion','Eliksir','Jeszcze jeden eliksir do torby.'],fish:()=>['fish','Świeża ryba','Whiskers zaczyna następne piętro odważny przez 20 tur.'],
+  skill:o=>[o.s[0],BN[o.s[0]][1],tag(o.s[0])+btext(o.s[0])+'. Działa do końca tej wyprawy.'],
+  trade:o=>[o.s[0],`Zamień zaklęcie: ${BN[o.s[0]][1]}`,`${tag(o.s[0])}${btext(o.s[0])}. Zapominasz${on(o.give)>1?' jeden poziom':''}: ${BN[o.give][1]}.`],
+  gift:o=>['friendly_ghost','Przyjmij prezent',`Tracisz 3 punkty maksymalnego zdrowia, a zyskujesz: ${o.s.map(k=>`${BN[k][1]} (${btext(k)})`).join(' i ')}.`],
+  rest:()=>['healing','Posiedź chwilę z Geraldem','Odzyskujesz całe zdrowie. Gerald opowiada ci o swoich kolanach.'],scout:()=>['raven','Wyślij kruczycę przodem','Następny boss zaczyna z 25% mniejszym zdrowiem.'],
+  feather:()=>['quill','Wymień eliksir na pióro','+1 obrażenie miotły do końca tej wyprawy. Kosztuje 1 eliksir.'],
+  helmet:()=>['knight_act','Pożycz jego zapasowy hełm','Każde z 3 następnych pięter zaczynasz z tarczą, która zatrzymuje jeden cios. Pachnie zupą.'],
+  map:o=>[G.event.k==='knight'?'knight':'fortune',G.event.k==='knight'?'Zapytaj o drogę':'Zajrzyj w kryształową kulę',o.done?`Następne pokoje: <b>${nextRooms().join(', ')||'teraz już tylko Grimble'}</b>.${G.event.k==='knight'?' „A schody są po lewej.” Nie są.':''}`:'Dowiedz się, jakie pokoje będą dalej.'],
+  song:()=>['bard_act','Lecznicza piosenka','Odzyskujesz 5 zdrowia. Piosenka jest o tobie. Rymuje „Elisabeth” z „kotlet”. Mimo to działa.'],
+  ballad:()=>['bard','Smutna ballada o następnym bossie','Bardka idzie przodem i mu ją śpiewa. Następny boss zaczyna walkę, pociągając nosem: 3 tury ogłuszenia.'],
+  gamble:o=>['fortune_act','Zapłać za wróżbę',o.done?(o.got==='skill'?`Kula pokazuje ci zaklęcie. Uczysz się: <b>${BN[o.s2][1]}</b>.`:GOT[o.got]):'Eliksir, ryba, 15 monet albo nowa umiejętność. Nikt nie wie co, a już najmniej Madame Opaline.'],
+  sharpen:()=>['smith_act','Naostrz miotłę','+1 obrażenie miotły do końca tej wyprawy. „Włosie ze stali. No, z włosia. Ale ostre.”'],
+  study:o=>['tortoise',`Uczcie się razem: ${BN[o.s[0]][1]}`,`${tag(o.s[0])}${btext(o.s[0])}. Trwa to tak długo, że Whiskers przesypia pierwsze 6 tur następnego piętra.`],
+  nap:()=>['tortoise_act','Utnij sobie z nim drzemkę','Odzyskujesz całe zdrowie. Whiskers się dołącza: wasza więź rośnie o 2.']});
+Object.assign(END,{little:['Mała Czarownica',['Nie walczysz z Grimble’em. Siadasz obok niego na podłodze, tak jak Mama siada przy tobie, kiedy jest ci smutno, i czekasz.','Po chwili przestaje migotać. Delikatnie, czystą i dobrą magią pomagasz mu wejść do nowego słoika, ładniejszego, z dziurkami na powietrze i okienkiem. Pozwala ci.','Niesiesz Księgę do domu. Grimble patrzy, jak odchodzisz, wielkimi, smutnymi, świecącymi oczami. Whiskers patrzy na słoik. Patrzy na ciebie. Powoli podnosi łapę.']],
+  mighty:['Potężna Czarownica',['Grimble rzuca każdą sztuczkę, jaką zna. Ty rzucasz większe. Serce pod Domem drży, świece gasną, a kiedy dym opada, Grimble jest bardzo mały i bardzo zdziwiony.','Zamykasz jego dziką magię w słoiku z czystego światła. Księga jest bezpieczna. Jeszcze nigdy nie czułaś się tak potężna.','Na górze Mama i Babcia patrzą na świecący słoik, potem na ciebie, potem na siebie nawzajem. „Musimy porozmawiać o tym, co z nim zrobić” – mówi Babcia. Whiskers nic nie mówi. Whiskers ma wszystkich na oku.']],
+  wise:['Mądra Czarownica',['W połowie zaklęcia przerywasz. Grimble nie atakuje. On się popisuje. Przesiedział pięćdziesiąt lat sam w słoiku i chce tylko, żeby ktoś się z nim pobawił.','Bierzesz trochę łagodnej magii i trochę potężnej i splatasz z nich smycz z gwiezdnego światła. Nie słoik. Grimble patrzy na smycz, potem na ciebie, i szczerzy zęby.','„Zasady” – mówisz mu. „Są trzy.” Wysłuchuje wszystkich trzech. Łamie drugą, zanim dojdziecie do schodów. Grimble to nowy przyjaciel i mnóstwo roboty.']],
+  family:['Rodzina Czarownic',['Z wszystkimi dziewięcioma stronami Księga opowiada całą historię: zaklęcie Babci, błąd Babci i małe stworzenie, po które zawsze chciała wrócić.','Nie walczysz. Wołasz o pomoc. Mama schodzi po schodach ze swoimi zaklęciami ochronnymi, Babcia przychodzi ze słoikiem dżemu śliwkowego i łzami w oczach. Trzy czarownice, jedno zaklęcie: nie słoik, nie smycz, tylko miejsce przy stole.','Na górze nastawia się czajnik. Babcia śpiewa całą piosenkę do dżemu, wszystkie jedenaście zwrotek, fałszując. Mama udaje, że surowo pilnuje, o której Grimble idzie spać. Grimble je pierwsze ciasto od pięćdziesięciu lat. Whiskers kradnie łyżeczkę.']]});
+
+const SHORT={socks:'Skarpety',boots:'Kalosze',slippers:'Kapcie',bell:'Dzwonek',cosy:'Czapka',cheese:'Ser',glasses:'Okulary',letter:'List',watch:'Zegarek',globe:'Kula',cocoa:'Kakao',turnip:'Różdżka'};
+Object.assign(L,{
+  help:'Jak grać',helpShort:'Pomoc',other:'English',otherAria:'Switch the game to English (zmień język na angielski)',
+  snd:['Cisza','Dźwięki','Muzyka'],sndAria:['Dźwięk wyłączony','Same dźwięki, bez muzyki','Muzyka i dźwięki'],
+  board:'Plansza gry. Strzałki: ruch, 1 do 3: zaklęcia, 4: eliksir, spacja: czekaj.',
+  health:(h,m)=>'Zdrowie '+h+' / '+m,home:'Dom',floor:(n,daily)=>(daily?'Dzienna · ':'')+'Piętro '+n+' / '+LAST,
+  livesLeft:n=>'Whiskersowi zostało '+pl(n,'life'),kitchenRm:'<b>Kuchnia</b> · ciepło i bezpiecznie',
+  storm:n=>` · piorun za ${pl(n,'turn')}`,clock:n=>` · zegary wybiją za ${pl(n,'turn')}`,
+  short:{fire:'Płomień',swap:'Zamiana',nip:'Kocimiętka',pot:'Eliksir',wait:'Czekaj',empty:'Pusto'},itemShort:t=>SHORT[t]||T[t][1],space:'Spacja',
+  goal:d=>`Dojdź do schodów. Wejdź we wroga, żeby uderzyć go miotłą za <b>${d}</b>.`,yourSpells:'Twoje zaklęcia',
+  nothingWorn:'<b>Nic do noszenia</b><br>Rozejrzyj się po piwnicy za czymś o specjalnej mocy.',newTip:'Nowość:',tutTip:'Wskazówka:',
+  atHome:'W domu',onFloor:'Na tym piętrze',whiskers:r=>'Whiskers'+(r?' '+RL[r][1]:''),
+  basket:n=>`leży w koszyku i udaje, że wcale na ciebie nie czeka. Zostało mu ${pl(n,'life')}.`,brave:n=>` <b>Odważny</b> przez ${pl(n,'turn')}.`,hitsFor:n=>`Bije za <b>${n}</b>. `,
+  catPlan:(c,big,pr)=>c.away?`się obraził i wróci za ${pl(c.away,'turn')}. Kocimiętka przywoła go od razu.`:c.plan==='sleep'?`śpi jeszcze ${pl(c.nap,'turn')}. ${role(G,'lazy')?G.purr<2+2*role(G,'lazy')?`Śpiąc, leczy cię (na tym piętrze jeszcze ${2+2*role(G,'lazy')-G.purr}). `:'Na tym piętrze już cię nie podleczy. ':''}Zamiana albo Kocimiętka go obudzi.`:c.plan==='hide'?`widzi coś dużego${big?` (${pn(big.k)})`:''} i trzyma się z daleka. Kocimiętka i tak każe mu zaatakować.`:c.plan==='hunt'&&pr?pr.down?'skrada się do kości, żeby jedną ukraść.':`poluje na ${pa(pr.k)} i podrapie za <b>${pawDmg(G)}</b>.`:'idzie za tobą. W pobliżu nie ma małej zdobyczy.',
+  yourSkills:'Twoje umiejętności',charmsN:n=>`Uroki ${n}`,hexesN:n=>`Klątwy ${n}`,
+  tagShort:k=>`${kind(k)==='charm'?'Urok':'Klątwa'} ${BASEG[BASE[k]]}`,level2:', poziom 2',
+  zzz:'zzz',eep:'ups',stunned:'ogłuszenie',wet:'Za mokro!',hot:'Za gorąco!',
+  broomName:()=>on('clean')?'Czyste zamiatanie':on('blood')?'Bojowa miotła':'Miotła',
+  broomText:()=>`Wejdź we wroga, żeby uderzyć go za <b>${broomDmg(G)}</b>.${on('clean')?` Co ${on('clean')>1?'trzecie':'czwarte'} uderzenie ogłusza na 2 tury (bossowie dostają zamiast tego 2 obrażenia więcej).`:''}${on('blood')?` Każdy pokonany nią potwór dodaje 1 obrażenie, najwyżej +${on('blood')>1?5:3}. ${on('blood')>1?'Rany niczego nie odbierają.':'Każda rana odbiera 1.'}`:''}`,
+  why:k=>k==='wait'?'Zawsze gotowe':k==='item'&&!G.active?'Pusto':k==='item'&&!G.cd.item&&!canCast(G,k)?G.active==='cocoa'?'Zdrowie pełne':G.active==='watch'?'Nie ma jeszcze czego cofać':'Żaden potwór w zasięgu':k==='pot'?(G.pot?G.hp<G.max?`Masz ${G.pot}`:`Masz ${G.pot}, zdrowie pełne`:'Brak'):G.cd[k]?`Gotowe za ${pl(G.cd[k],'turn')}`:canCast(G,k)?'Gotowe':k==='fire'?'Brak wroga w zasięgu':k==='swap'?'Whiskersa nie ma':'Brak wroga do ataku',
+  LOOK:'Wskaż coś na planszy, żeby zobaczyć, co to jest.',
+  lookAlly:f=>`<b>${nm(f.k)}, nowy przyjaciel.</b> Walczy po twojej stronie jeszcze ${pl(f.ally,'turn')}.`,lookBook:'<b>Książka.</b> Zwykła stara książka, leży sobie na podłodze...',
+  lookFoe:f=>`<b>${nm(f.k)}, zdrowie ${f.hp} z ${f.max}.</b> ${NAMES[f.k][1]}`,lookBones:n=>`<b>Kości.</b> Szkielet wstanie za ${pl(n,'turn')}. Wejdź tu, żeby go powstrzymać.`,
+  lookCat:'<b>Whiskers.</b> Wejdź w niego, żeby zamienić się miejscami i go obudzić.',lookLit:'<b>Zapalona bomba.</b> Wybuchnie po twoim następnym ruchu.',lookBomb:'<b>Bomba.</b> Wejdź w nią, żeby ją odbić i zapalić.',
+  you:'Ty.',lookDanger:m=>`<b>Uwaga.</b> W następnej turze to pole dostanie za ${m.dmg}${m.web?', a ty stracisz turę':''}.`,
+  lookLava:'<b>Lawa.</b> Nie da się przejść. Wrzucaj do niej potwory Kocimiętką.',lookWater:'<b>Woda.</b> Żeby przez nią przejść, potrzebujesz kaloszy.',
+  lookLocked:'<b>Zamknięte schody.</b> Pokonaj bossa, żeby je otworzyć.',lookStairs:'<b>Schody w dół.</b> Prowadzą na następne piętro. Odzyskujesz 2 zdrowia.',
+  sub:'Dziewięć żyć pod podłogą',tagline:'Jedna mała czarownica. Jeden psotny kot. Dziewięć żyć. Kłopotów bez końca.',
+  resume:p=>p.daily?`Wróć do dzisiejszej piwnicy, piętro ${p.floor}`:`Wróć na piętro ${p.floor}`,abandon:'Wyjdź z piwnicy',cont:'Dalej',startOver:'Zacznij od nowa',begin:'Zaczynamy',
+  keys:'Strzałki albo WASD: ruch. 1, 2, 3: zaklęcia. 4: eliksir. 5: rzecz. Spacja: czekaj. Na telefonie dotknij planszy w stronę, w którą chcesz iść.',
+  intro:'<h2>Zakazana piwnica</h2><p>Jesteś Elisabeth, czarownicą na praktykach, z bardzo dużym kapeluszem. Mieszkasz z Mamą, Babcią i Whiskersem, a w domu obowiązują trzy zasady. Nigdy nie mieszaj eliksirów bez pozwolenia. Nigdy nie karm magicznych stworzeń po północy. <b>Nigdy nie schodź do piwnicy bez pozwolenia.</b> Trzecia zasada wydaje ci się wyjątkowo niesprawiedliwa.</p><p>Dziś wieczorem Babcia robiła dżem śliwkowy. Whiskers wspiął się na najwyższą półkę i, całkiem możliwe, że przypadkiem, strącił stary słoik. Wyskoczyło z niego coś małego i fioletowego, ze świecącymi oczami. Złapało <b>Rodzinną Księgę Zaklęć</b>, zachichotało i dało nura przez drzwi do piwnicy. Whiskers pobiegł za tym.</p><p>Chwytasz miotłę. Jeśli się pospieszysz, odzyskasz księgę, zanim Mama i Babcia się zorientują.</p><p class="say">„Babcia mówiła, że na dole nie ma nic ciekawego.”<br>„Babcia będzie musiała się z czegoś wytłumaczyć.”</p><p class="soft">Whiskers ma dziewięć żyć. Jeśli zajdzie taka potrzeba, wyda jedno, żeby przynieść cię do domu.</p>',
+  openDoor:'Otwórz drzwi do piwnicy',
+  bondHead:l=>`Twoja więź z Whiskersem: poziom ${l}`,
+  bondText:(l,n)=>`${n?`${meta.bond||0} z ${n} do następnego poziomu. `:'Najwyższy poziom. '}Rośnie z każdym piętrem i każdym potworem, którego Whiskers pokona.${l?' Wybierz, jaki jest. Możesz to tu zmienić w każdej chwili. I tak już taki był.':' Na poziomie 1 wybierzesz, jaki jest.'}`,
+  chosen:'Wybrany',learned:'Opanowane',coins:n=>`Twoje monety: <b>${n}</b>. Ulepszenia są na zawsze.`,backKitchen:'Wróć do kuchni',
+  mamaT:'Mama Czarownica',mamaInfo:'Beatrycze uczy magii ochronnej: kapelusze, które wytrzymują, zaklęcia, które szybciej wracają, większy wybór umiejętności.',
+  nanaT:'Babcia Czarownica',nanaInfo:'Annabelle zna dawną magię, zaczarowane przetwory i rodzinne historie.',
+  livesBox:(n,nights)=>`Zostało żyć: <b>${n} z 9</b>. ${nights>1?'Nów księżyca dał mu już kiedyś dziewięć nowych. Nie wyjaśni jak.':'Gdy się skończą, nów księżyca da mu dziewięć nowych.'}`,pet:'Pogłaszcz Whiskersa',
+  bestiary:'Bestiariusz',bestiaryInfo:(a,b)=>`Wszystko, co spotkałaś w piwnicy. ${a} z ${b}.`,notMet:'Jeszcze nie spotkane.',
+  trophyT:'Półka z trofeami',trophyInfo:'Rzeczy przyniesione z piwnicy. Widać je też w kuchni.',
+  grimJar:'Grimble w słoiku z dziurkami na powietrze i okienkiem, na górnej półce. Co rano macha. Może kiedyś znajdzie się dla niego miejsce przy stole.',
+  emptySpot:'Puste miejsce',forEnd:'Na coś z samego dna piwnicy.',forBoss:'Czeka na bossa.',
+  fireT:'Przy kominku',fireSub:'Tu rodzina opowiada historie. Nowe pojawiają się, gdy znajdujesz kolejne strony Księgi.',moreStories:'Więcej historii, gdy znajdziesz więcej stron.',
+  tableT:'Kuchenny stół',tableSub:'Herbata, ciasteczka i tablica obwieszona listami Mamy.',notice:'Tablica',
+  noticeText:(m,seen)=>`Najgłębsze piętro: <b>${m.best}</b> z 9. Ile razy Whiskers przyniósł cię do domu: <b>${m.deaths}</b>. Złapany Grimble: <b>${m.wins}</b> ${m.wins===1?'raz':'razy'}.<br>Odwiedzone pokoje piwnicy: <b>${seen} z 20</b>. Strony Księgi: <b>${m.pages||0} z ${DIARY}</b>.${m.lastDaily?`<br>Codzienna piwnica: najlepiej ${m.dailyBest>9?'złapany Grimble':'piętro '+m.dailyBest}, seria ${m.streak||0}.`:''}`,
+  endings:'Zakończenia',endingsHint:'Łagodna magia, potężna magia albo trochę obu: uroki i klątwy, które wybierasz, decydują o zakończeniu.',
+  doorT:'Drzwi do piwnicy',doorSub:'Drzwi nie są zamknięte. Nigdy nie były. To jakoś jeszcze gorzej.',
+  doorInfo:'Za każdym razem, gdy ktoś je otwiera, piwnica się przestawia: dziewięć pięter, pięć pokoi do zwiedzenia, trzech bossów i Grimble na samym dnie.',
+  goDown:'Zejdź do piwnicy',dailyResult:'Dzisiejsza piwnica: twój wynik',dailySame:'Dzisiejsza piwnica: taka sama dla wszystkich',dailyT:'Dzisiejsza piwnica',
+  homeAgain:'Znowu w domu',kitchenT:'Kuchnia',deadInfo:n=>`Whiskers wydał jedno ze swoich żyć, żeby przynieść cię do domu. Monety zostają, a zaczynasz trochę silniejsza: +${n} zdrowia.`,
+  hubInfo:'Ciepło, bezpiecznie i pachnie dżemem śliwkowym. Kliknij kogoś albo coś.',
+  kitchenAlt:'Kuchnia czarownic: kominek, półki z dżemem, kociołek, stół nakryty do herbaty i drzwi do piwnicy.',
+  grimoireT:'Rodzinna Księga Zaklęć',noPages:'Jeszcze żadnych stron. Grimble porozrzucał je po całej piwnicy, no bo jakżeby inaczej.',
+  missing:n=>`Brakuje jeszcze ${n}. Pojawiają się w każdym pokoju do zwiedzenia.`,closeBook:'Zamknij księgę',
+  pageT:'Strona Księgi',pageN:(n,all)=>`Strona ${n} z ${all}. Możesz je znów przeczytać w kuchni.`,lookCatBtn:'Spójrz na Whiskersa',keepSafe:'Schowaj ją bezpiecznie',
+  share:r=>`Witch & Whiskers · Codzienna piwnica ${r.day}\n${routeOf(r)}\n${r.won?`💜 Grimble złapany! ${ENDN[r.end]||''}`:`🐾 Piętro ${r.floor} z 9`} · ${pl(r.turns,'turn')}\n${PLAY_URL}`,
+  dailyIntro:()=>`<h2>Dzisiejsza piwnica</h2><p>Dziś wszyscy dostają tę samą piwnicę: te same dziewięć pokoi, te same potwory w tych samych miejscach. Sprawdź, jak głęboko zejdziesz, i porównaj się ze znajomymi.</p><p class="soft">Schodzisz taka, jak pierwszej nocy: <b>${DAILY_HP} zdrowia</b>, bez ulepszeń, bez umiejętności z domu, z Whiskersem, który nie wybrał jeszcze charakteru. <b>Jedna próba.</b> Jeśli coś pójdzie nie tak, przyniesie cię do domu, nie wydając żadnego z żyć. Znalezione monety i strony Księgi zostają twoje.</p>`,
+  dailyGo:'Schodzę',notToday:'Nie dziś',route:'Twoja trasa',
+  dailyLine:(r,streak)=>`${r.won?`<b>Złapałaś Grimble’a!</b> Tury: ${r.turns}. ${ENDN[r.end]||''}.`:`<b>Piętro ${r.floor} z 9.</b> Tury: ${r.turns}.`} ${streak>1?`Seria: <b>${streak} dni z rzędu</b>.`:''}`,
+  resultAria:'Twój wynik, gotowy do udostępnienia',copy:'Kopiuj mój wynik',midnight:'Nowa piwnica otwiera się o północy.',copied:'Skopiowane. Wklej, gdzie chcesz.',
+  dailyDoneT:'Dzisiejsza piwnica: zaliczona!',dailyCarry:'Whiskers wnosi cię po schodach. To się nie liczy do jego dziewięciu żyć: to był tylko trening, mówi, patrząc w bok.',
+  swapT:'Zamienić?',swapInfo:q=>`Naraz możesz ${q==='active'?'nosić przy sobie jedną rzecz do użycia':'mieć na sobie jedną specjalną rzecz'}.`,onFloorCard:'Na podłodze',youHave:'Masz',takeNew:'Weź nową',keepOld:'Zostaw starą',
+  floorOf:(n,all)=>`Piętro ${n} z ${all}.`,catchHim:'Złap go',raiseBroom:'Unieś miotłę',
+  eventStats:(h,m,p,c)=>`Zdrowie <b>${h} / ${m}</b>. Eliksiry <b>${p}</b>. Monety <b>${c}</b>.`,goStairs:'Zejdź po schodach',noThanks:'Nie, dziękuję',
+  no:o=>o.done?(o.a==='map'||o.a==='gamble'?'Zrobione':'Kupione'):o.c>meta.coins?'Za mało monet':o.a==='feather'?'Brak eliksirów':o.a==='rest'||o.a==='song'?'Zdrowie pełne':'Niemożliwe',
+  chooseSkill:'Wybierz umiejętność',chooseInfo:'Uroki chronią, klątwy niszczą. Wybór jednej strony zaklęcia zamyka drugą do końca tej wyprawy.',
+  stairsOpen:'Schody w dół są otwarte.',goOn:'Dalej',
+  winStats:(c,h,d,n,e,pages)=>`Uroki <b>${c}</b>, klątwy <b>${h}</b>. Ile razy Whiskers przyniósł cię do domu: <b>${d}</b>. Odkryte zakończenia: <b>${n} z 4</b>.${n<4?' Magia, którą wybierasz, decyduje o zakończeniu.':''}${e==='wise'&&pages<DIARY?` Dla zrównoważonej magii jest inne zakończenie, gdy masz całą Księgę (stron: ${pages} z ${DIARY}).`:''}`,
+  wipeT:'Zacząć od nowa?',wipeInfo:'Stracisz monety, ulepszenia i wszystkie odrodzenia.',noBack:'Nie, wróć',yesErase:'Tak, skasuj postępy',
+  howT:'Jak grać',basics:'Podstawy',
+  how:li=>`${li('stairs_down','<b>Cel.</b> Znajdź schody i zejdź dziewięć pięter. Na piętrach 3, 5 i 7 pilnuje ich boss. Na piętrze 9 czeka Grimble.')}
+${li('elis_walk','<b>Tury.</b> Najpierw ty, potem Whiskers, potem potwory. Nic się nie rusza, kiedy myślisz. Wejdź w potwora, żeby go uderzyć.')}
+${li('grimble','<b>Czerwone pola.</b> Dostaną cios zaraz po twoim następnym ruchu. Zejdź z nich.')}
+${li('cat_walk','<b>Whiskers.</b> Chodzi i walczy sam. Ikonka nad jego głową pokazuje, co kombinuje.')}
+${li('purple_flame','<b>Zaklęcia (1, 2, 3).</b> Płomień, Zamiana i Kocimiętka. Po rzuceniu zaklęcie potrzebuje kilku tur, żeby się naładować.')}`,
+  more:[['Piwnica',li=>`${li('jam_jar','<b>Pokoje.</b> Piwnica za każdym razem się przestawia. Każda wyprawa odwiedza 9 z 20 pokoi, każdy z własnymi sztuczkami.')}
+${li('tile_lava','<b>Lawa.</b> Nikt do niej nie wchodzi. Potwory do niej wrzucone spalają się. Bossowie są za ciężcy, żeby ich odrzucić.')}
+${li('tile_water','<b>Woda.</b> Nikt jej nie przejdzie bez kaloszy. Potwory do niej wrzucone są ogłuszone.')}
+${li('kevin','<b>Dżem.</b> Klei się. Potwory, które w niego wejdą albo zostaną w niego wrzucone, grzęzną. Ty nie.')}
+${li('sack','<b>Słoiki i kosze.</b> Wejdź w nie, żeby je rozbić: monety, eliksiry, ryby, a czasem potwór.')}
+${li('bomb','<b>Bomba.</b> Wejdź w nią, żeby odbić ją do 3 pól dalej i zapalić. Wybucha po twoim następnym ruchu: 5 obrażeń dla potworów, 3 dla ciebie.')}
+${li('socks','<b>Coś do noszenia.</b> Jedno miejsce. Działa zawsze: skarpety na sieci, kalosze na wodę, kapcie na lawę i więcej.')}
+${li('watch','<b>Coś do użycia (5).</b> Jedno miejsce. Cofnij czas, wyślij potworowi list miłosny, wypij kakao. Ładuje się powoli.')}
+${li('spellbook','<b>Magiczne strony.</b> Złote strony uczą uroku, czerwone klątwy.')}
+${li('grimoire','<b>Strony Księgi.</b> Jest ich dziewięć, w pokojach do zwiedzenia. Zostają na zawsze i co nieco wyjaśniają.')}`],
+   ['Whiskers robi, co chce',li=>`${li('cat_walk','<b>Idzie za tobą.</b> W pobliżu nie ma zdobyczy, więc trzyma się blisko.')}
+${li('sword','<b>Miecz: poluje.</b> Goni myszy, nietoperze, pająki, gluty, gobliny i kości.')}
+${li('shield','<b>Tarcza: boi się.</b> Unika dużych potworów i bossów.')}
+${li('cat_sleeping','<b>Zzz: drzemie.</b> Przez kilka tur nic nie robi i robi to świetnie.')}
+${li('fish','<b>Ryba: odważny.</b> Przez 15 tur atakuje wszystko i bije mocniej.')}`],
+   ['Twoje zaklęcia',li=>`${li('purple_flame','<b>Płomień (1).</b> Pali najbliższego wroga w zasięgu 4 pól.')}
+${li('sparkle','<b>Zamiana (2).</b> Zamieniasz się miejscami z Whiskersem. Dobre na ucieczkę.')}
+${li('catnip','<b>Kocimiętka (3).</b> Whiskers skacze na wroga najbliżej ciebie, bez względu na humor, i go odrzuca. Wybiera stronę, z której potwór poleci do lawy, wody, dżemu albo na bombę.')}
+${li('hourglass','Po rzuceniu zaklęcie potrzebuje kilku tur, żeby się naładować. Liczba na nim pokazuje ile.')}`],
+   ['Uroki i klątwy',li=>`${li('spellbook','<b>Uroki</b> to łagodna magia: leczą, osłaniają i pomagają Whiskersowi. <b>Klątwy</b> to potężna magia: palą, ogłuszają i wysadzają. Miotła, Płomień, Zamiana i Kocimiętka mają po jednym i drugim, każde z dwoma poziomami.')}
+${li('elis_walk','Stronę wybierasz dla każdego z nich osobno, więc łagodny Płomień i dziki kot mogą iść w parze. Kolory i ubranie zmieniają się razem z twoją magią, zakończenie też.')}`],
+   ['Gdy przegrasz',li=>li('cat_token','Whiskers wydaje jedno ze swoich dziewięciu żyć i przynosi cię do kuchni. Wybrane umiejętności przepadają, ale monety zostają, kupujesz trwałe ulepszenia i zaczynasz z 1 zdrowiem więcej. Postęp zapisuje się po każdym ruchu.')]],
+  motionOn:'Włącz z powrotem animacje',motionOff:'Mniej ruchu',backGame:'Wróć do gry',gotIt:'Jasne'});
+}

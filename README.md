@@ -33,6 +33,7 @@ Why was Grimble in a jar? Who made him? And why is the cellar so much bigger tha
 | **The kitchen** | A painted home base you can click: Mama and Nana teach permanent upgrades, Whiskers' basket, the Grimoire, a bestiary, a trophy shelf that fills the picture with things brought home, family stories by the fire |
 | **Nine strangers on the stairs** | A wizard, a merchant, a ghost, a raven, a lost knight, a bard, a fortune teller, a blacksmith who knits, and a very slow tortoise |
 | **The Daily Cellar** | One cellar a day, the same for everybody: no upgrades, one try. Share how deep you got as a row of room emoji |
+| **English or Polish** | The button in the top corner switches the whole game, story and jokes included, between English and Polish. It starts in Polish when the browser is set to Polish |
 | **Four endings** | The Little Witch, The Mighty Witch, The Wise Witch, and a secret one for those who find the whole Grimoire |
 
 <table>
@@ -62,7 +63,7 @@ You act once, then Whiskers, then the monsters. Nothing moves while you think.
 | Space | Wait a turn |
 | Phone | Tap the board in the direction you want to go |
 
-Red tiles will be hit right after your next move: step off them. Everything on the board explains itself when you point at it, and new things get a short tip the first time they appear. There is a "Reduce motion" option on the How to play screen.
+Red tiles will be hit right after your next move: step off them. Everything on the board explains itself when you point at it, and new things get a short tip the first time they appear. The first descent teaches the basics one small tip at a time; the How to play screen keeps the basics short and folds away the rest. There is a "Reduce motion" option on the How to play screen.
 
 Progress is saved in your browser after every move.
 
@@ -85,7 +86,8 @@ The full game design document, with every room, monster, item and number: [docs/
 
 ```
 src/engine.js     the rules, no drawing; also runs in Node
-src/ui.js         drawing, texts, screens, input, sound, saving
+src/ui.js         drawing, texts, screens, input, sound, saving (English words)
+src/pl.js         the Polish words, put over the English ones when Polish is chosen
 src/index.html    page and styles, with placeholders for the code
 assets/           atlas.png + atlas.json (the sprites the game uses), kitchen.webp
 assets/sprites/   the same sprites as separate files, for editing
@@ -121,7 +123,8 @@ Open `dist/index.html#dev` to get a `DEV` object in the browser console (`DEV.G`
 | Rooms: monsters, hazards, rules | `ROOMS` in `src/engine.js`, look and texts in `RM` in `src/ui.js` |
 | Prices of upgrades | `PERKS` in `src/engine.js` |
 | Recharge times | `CD` and `USE` in `src/engine.js` |
-| Jokes, names, Grimoire, endings | the tables near the top of `src/ui.js` and `PAGES`, `MEM`, `BOSSTALK`, `EV`, `END`, `STORIES` |
+| Jokes, names, Grimoire, endings | the tables near the top of `src/ui.js` and `PAGES`, `MEM`, `BOSSTALK`, `EV`, `END`, `STORIES`; the Polish words are in `src/pl.js` |
+| Words on screens and in the side panel | `L` in `src/ui.js` (English) and `src/pl.js` (Polish) |
 | Colours of the page | `:root` in `src/index.html` |
 | The tune | `TUNE` and `BASS` in `src/ui.js` |
 

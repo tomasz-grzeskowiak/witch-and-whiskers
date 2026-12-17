@@ -2,7 +2,7 @@
 
     python tools/drawn.py            # needs Pillow and numpy; then python tools/build.py --atlas
 
-grimble.png (48 x 48, the final boss), grimble_small.png (32 x 32, for scenes)
+grimble.png (56 x 56, the final boss), grimble_small.png (32 x 32, for scenes)
 patchwork.png (48 x 48, Professor Patchwork)
 snapdragon.png, snapdragon_act.png (32 x 32, a biting flower in a pot; jaws open when you come close)
 and, from drawn_classic.py, the ten classic monsters and the bones (they replace the cut ones of the same name),
@@ -61,29 +61,120 @@ class Canvas:
         Image.fromarray(self.px, "RGBA").save(OUT / name)
 
 
+def taper(c, pts, r0, r1, steps=40):
+    """A tapered stroke along a quadratic Bezier: thick at the start, thin at the end."""
+    (x0, y0), (x1, y1), (x2, y2) = pts
+    m = np.zeros((c.n, c.n), bool)
+    for i in range(steps + 1):
+        t = i / steps
+        x = (1 - t) ** 2 * x0 + 2 * (1 - t) * t * x1 + t * t * x2
+        y = (1 - t) ** 2 * y0 + 2 * (1 - t) * t * y1 + t * t * y2
+        r = r0 + (r1 - r0) * t
+        m |= c.ellipse(x, y, r, r)
+    return m
+
+
+def flame(c, x, y, k, lean=0.0):
+    """A small magic flame pointing up (leaning by `lean`): returns the outer and the core mask."""
+    outer = c.ellipse(x, y, 2.6 * k, 2.6 * k) | c.poly([(x - 2.4 * k, y - .4 * k), (x + lean * k, y - 7 * k), (x + 2.4 * k, y - .4 * k)])
+    core = c.ellipse(x, y + .4 * k, 1.3 * k, 1.4 * k) | c.poly([(x - 1.1 * k, y), (x + .6 * lean * k, y - 4 * k), (x + 1.1 * k, y)])
+    return outer, core
+
+def outline(c, col):
+    """Like Canvas.outline, but nothing wraps round from the far edge."""
+    a = np.pad(c.px[..., 3] > 0, 1)
+    edge = a[:-2, 1:-1] | a[2:, 1:-1] | a[1:-1, :-2] | a[1:-1, 2:]
+    c.px[edge & ~a[1:-1, 1:-1]] = hexc(col)
+
+
 def grimble(n):
-    s = n / 48
+    """Grimble, the Lord of Mischief: big curled horns with fire on the points, angry glowing eyes,
+    a grin full of fangs, both clawed hands up with purple fire in them, smoke instead of feet.
+    Everything but the tail and the light is drawn for one side and mirrored, so both sides match. Drawn on a 56 grid."""
+    s = n / 56
     c = Canvas(n)
-    body = c.ellipse(24 * s, 27 * s, 15 * s, 13.5 * s)
-    tail = c.ellipse(9 * s, 38 * s, 4 * s, 3 * s) | c.ellipse(5 * s, 41.5 * s, 2.4 * s, 2 * s)
-    horns = c.poly([(13 * s, 17 * s), (12 * s, 7 * s), (19 * s, 15 * s)]) | c.poly([(29 * s, 15 * s), (36 * s, 7 * s), (35 * s, 17 * s)])
-    feet = c.ellipse(17 * s, 40 * s, 4 * s, 2.6 * s) | c.ellipse(31 * s, 40 * s, 4 * s, 2.6 * s)
-    c.fill(horns, "#6b4aa8")
-    c.fill(c.poly([(13 * s, 13 * s), (12.4 * s, 8.5 * s), (15 * s, 12 * s)]) | c.poly([(34 * s, 12 * s), (35.4 * s, 8.5 * s), (35 * s, 13 * s)]), "#a688e8")
-    c.fill(feet, "#241a52")
-    c.shade(body | tail, ["#8a8ee0", "#5a55b8", "#4a43a0", "#3d3488", "#2b2160"], 15 * s, 18 * s, 22 * s)
-    # glowing eyes with dark pupils looking a little up and to the side
-    for ex in (18, 30):
-        c.fill(c.ellipse(ex * s, 25 * s, 4.6 * s, 5.4 * s), "#ffe36b")
-        c.fill(c.ellipse((ex - 1) * s, 24 * s, 2.6 * s, 3 * s), "#fff7c2")
-        c.fill(c.ellipse((ex + 1) * s, 26 * s, 1.8 * s, 2.6 * s), "#1a0f2a")
-    c.fill(c.ellipse(12.5 * s, 31.5 * s, 2.4 * s, 1.4 * s) | c.ellipse(35.5 * s, 31.5 * s, 2.4 * s, 1.4 * s), "#c86bb8")
-    # a wide, slightly lopsided grin with one fang
-    mouth = c.ellipse(24.5 * s, 32.5 * s, 6 * s, 3 * s) & (c.y > 32 * s)
-    c.fill(mouth, "#1a0f2a")
-    c.fill(c.ellipse(25.5 * s, 35 * s, 2.6 * s, 1.2 * s) & mouth, "#e05a8a")
-    c.fill(c.poly([(21 * s, 32 * s), (24 * s, 32 * s), (22.5 * s, 35 * s)]), "#ffffff")
-    c.outline("#120a22")
+    P = lambda *v: tuple(q * s for q in v)
+
+    def M(d, *pts):
+        """Points given for his left side (our left), mirrored to the right side when d is -1."""
+        return [P(28 + d * (x - 28), y) for x, y in pts]
+
+    # the tail hangs down behind the smoke and curls up at the end, away from the hands
+    tail = taper(c, [P(33, 45), P(47, 57), P(51, 44.5)], 2.3 * s, 1.1 * s)
+    tip = c.poly([P(51.2, 38.6), P(54.6, 45), P(47.8, 45)])
+    c.fill(tail, "#2c2168")
+    c.fill(tip, "#d0408f")
+
+    # smoke under him instead of feet: he floats
+    smoke = (c.ellipse(*P(20, 47), 5.5 * s, 4.2 * s) | c.ellipse(*P(28, 48.5), 6 * s, 4.8 * s) | c.ellipse(*P(36, 47), 5.5 * s, 4.2 * s)
+             | c.ellipse(*P(21, 51), 2.2 * s, 3 * s) | c.ellipse(*P(28, 52.5), 2.4 * s, 3.2 * s) | c.ellipse(*P(35, 51), 2.2 * s, 3 * s))
+    c.shade(smoke, ["#4a3896", "#36287a", "#271c5e", "#1b1346"], 22 * s, 44 * s, 12 * s)
+
+    # big horns sweeping out and up, dark at the root and pale at the point, ridged
+    horns = np.zeros((n, n), bool)
+    for d in (1, -1):
+        h = taper(c, M(d, (21, 20), (1, 21), (5, 5.5)), 4.4 * s, .9 * s)
+        c.shade(h, ["#b8aaf0", "#8471c8", "#5a4898", "#3a2c74", "#261b56"], *P(28 + d * (4 - 28), 2), 24 * s)
+        horns |= h
+    for d in (1, -1):
+        for hx, hy in ((6.5, 15), (4.5, 10)):
+            c.fill(c.ellipse(*M(d, (hx, hy))[0], 2.6 * s, .55 * s) & horns, "#20174a")
+
+    # the body: a big round shape, lit from the top left
+    body = c.ellipse(*P(28, 31), 15.5 * s, 15 * s)
+    c.shade(body, ["#8e86e6", "#6559c4", "#4d40a4", "#3b2f86", "#2a1f66"], 20 * s, 21 * s, 26 * s)
+
+    # two arms, the same on both sides: out from the body, up, three curved claws
+    for d in (1, -1):
+        arm = taper(c, M(d, (16, 37.5), (7.5, 39), (7.5, 30.5)), 2.9 * s, 2.3 * s)
+        palm = c.ellipse(*M(d, (7.5, 29.6))[0], 2.8 * s, 2.4 * s)
+        c.shade(arm | palm, ["#7062cc", "#5244ac", "#3b2f8a", "#2c2170"], *M(d, (6, 26))[0], 13 * s)
+        for a, b, e in (((5.4, 28.4), (3.6, 26), (3.8, 22.4)), ((7.5, 27.6), (7.2, 24.4), (7.8, 21.2)), ((9.6, 28.4), (11.4, 26), (11.2, 22.4))):
+            c.fill(taper(c, M(d, a, b, e), 1.2 * s, .25 * s, 24), "#ece4ff")
+            c.fill(taper(c, M(d, a, b, e), .45 * s, .2 * s, 24) & c.ellipse(*M(d, a)[0], 2.2 * s, 2.2 * s), "#b8acd8")
+
+    # a dark shadow under the brow, and angry glowing eyes with slit pupils
+    for d in (1, -1):
+        ex = 28 + d * (21.5 - 28)
+        x0, x1 = 28 + d * (16.1 - 28), 28 + d * (26.5 - 28)
+        c.fill(c.ellipse(*P(ex, 27.6), 6 * s, 5 * s) & body, "#2e2370")
+        eye = c.ellipse(*P(ex, 28.8), 4.8 * s, 3.9 * s)
+        lid = c.poly([P(x0, 23.6), P(x1, 27.6), P(x1, 15), P(x0, 15)] if d > 0 else [P(x1, 27.6), P(x0, 23.6), P(x0, 15), P(x1, 15)])
+        eye &= ~lid
+        c.fill(eye, "#ffb53a")
+        c.fill(eye & c.ellipse(*P(ex - .4 * d, 29.6), 3.4 * s, 2.6 * s), "#ffe45c")
+        c.fill(c.ellipse(*P(ex + .6 * d, 29.4), .9 * s, 2.8 * s) & eye, "#160a24")
+        c.fill(c.line(*P(x0, 22.8), *P(x1 + .6 * d, 27.2), 2 * s), "#160a24")
+
+    # a wide grin full of sharp teeth, glowing inside, two long fangs
+    mouth = c.ellipse(*P(28, 34), 11.5 * s, 7 * s) & ~c.ellipse(*P(28, 30.6), 12.5 * s, 5.4 * s)
+    c.fill(mouth, "#1a0b26")
+    c.fill(mouth & c.ellipse(*P(28, 39.8), 5 * s, 1.8 * s), "#d0408f")
+    up = lambda x: 30.6 + 5.4 * np.sqrt(max(0, 1 - ((x - 28) / 12.5) ** 2))
+    lo = lambda x: 34 + 7 * np.sqrt(max(0, 1 - ((x - 28) / 11.5) ** 2))
+    for tx in (19.5, 22.5, 25.5, 30.5, 33.5, 36.5):
+        c.fill(c.poly([P(tx - 1.4, up(tx) - .6), P(tx + 1.4, up(tx) - .6), P(tx, up(tx) + 2.2)]) & mouth, "#f4eefc")
+    for tx in (24, 32):          # fangs
+        c.fill(c.poly([P(tx - 1.7, up(tx) - .6), P(tx + 1.7, up(tx) - .6), P(tx + .3 * (28 - tx) / 4, up(tx) + 4.4)]) & mouth, "#ffffff")
+    for tx in (21.5, 28, 34.5):
+        c.fill(c.poly([P(tx - 1.3, lo(tx) + .6), P(tx, lo(tx) - 2), P(tx + 1.3, lo(tx) + .6)]) & mouth, "#e8def8")
+
+    # fire on the horn points, leaning outwards, and a flame held over each hand
+    spots = [(5.3, 7, .8, -.9), (50.7, 7, .8, .9), (7.6, 20.2, 1.0, -.4), (48.4, 20.2, 1.0, .4)]
+    fires = [flame(c, fx * s, fy * s, k * s, lean) for fx, fy, k, lean in spots]
+    for o, i in fires:
+        c.fill(o, "#a63bd8")
+    for o, i in fires:
+        c.fill(i, "#ffb0f0")
+    outline(c, "#0f0820")
+    # sparks between the horns, not outlined, only where there is room
+    if n >= 48:
+        for sx_, sy_ in ((17.5, 8.5), (38.5, 8.5)):
+            x, y = int(sx_ * s), int(sy_ * s)
+            c.px[y, x] = hexc("#ffe6ff")
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                if not c.px[y + dy, x + dx, 3]:
+                    c.px[y + dy, x + dx] = hexc("#d070ff")
     return c
 
 
@@ -166,7 +257,7 @@ def snapdragon(open_):
 
 
 if __name__ == "__main__":
-    grimble(48).save("grimble.png")
+    grimble(56).save("grimble.png")
     grimble(32).save("grimble_small.png")
     patchwork().save("patchwork.png")
     snapdragon(False).save("snapdragon.png")

@@ -2,7 +2,7 @@
 
 *One little witch. One mischievous cat. Nine lives. Endless trouble.*
 
-A cosy, funny, turn-based mini-roguelike in pixel art. Elisabeth, a little witch in training, and her black cat Whiskers chase Grimble, a small chaos creature who stole the Family Grimoire, through the magical cellar under the family kitchen. The cellar rearranges itself every time you go down. When Elisabeth is defeated, Whiskers spends one of his nine lives to bring her home, and she tries again a little stronger.
+A cosy, funny, turn-based mini-roguelike in pixel art. The Little Witch, a witch in training, and her black cat Whiskers chase Grimble, a small chaos creature who stole the Family Grimoire, through the magical cellar under the family kitchen. The cellar rearranges itself every time you go down. When Elisabeth is defeated, Whiskers spends one of his nine lives to bring her home, and she tries again a little stronger.
 
 **Play it in your browser: [tomasz-grzeskowiak.github.io/witch-and-whiskers](https://tomasz-grzeskowiak.github.io/witch-and-whiskers/)**. No install, no account, works on a phone.
 
@@ -11,11 +11,11 @@ A cosy, funny, turn-based mini-roguelike in pixel art. Elisabeth, a little witch
 ![No dependencies](https://img.shields.io/badge/runtime%20dependencies-none-6b8e23)
 [![MIT License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-![The kitchen, the family's home base, with Mama, Nana, Elisabeth, Whiskers and the trophies from the cellar](docs/screenshots/kitchen.png)
+![The kitchen, the family's home base, with Mama Witch, Nana Witch, the Little Witch, Whiskers and the trophies from the cellar](docs/screenshots/kitchen.png)
 
 ## The story
 
-Elisabeth lives with Mama, Nana and Whiskers. The house has three rules: never mix potions without permission, never feed magical creatures after midnight, and **never go into the cellar without permission**.
+The Little Witch lives with Mama Witch, Nana Witch and Whiskers. The house has three rules: never mix potions without permission, never feed magical creatures after midnight, and **never go into the cellar without permission**.
 
 One evening Nana is making plum jam. Whiskers knocks an old jar off the top shelf, and out pops Grimble: small, purple, glowing eyes, very bored. He grabs the Family Grimoire, giggles, and dives into the cellar. Whiskers goes after him. So does Elisabeth.
 
@@ -31,11 +31,11 @@ Why was Grimble in a jar? Who made him? And why is the cellar so much bigger tha
 | **Bosses who talk back** | King Jellybelly, Queen Silka, King Rattlebones and Professor Patchwork, a teddy bear sewn together from failed experiments. Grimble borrows a trick from every boss you met on the way |
 | **A cat with a mind of his own** | Whiskers hunts, naps, gets scared and sulks by himself. Swap places with him, or throw Catnip and he knocks monsters into lava, water or jam. Choose his character as your bond grows |
 | **Gentle or mighty magic** | The broom and each of the three spells have a charm side (heal, shield, protect) and a hex side (burn, stun, blast). What you pick changes your colours, and the ending |
-| **The kitchen** | A painted home base you can click: Mama and Nana teach permanent upgrades, Whiskers' basket, the Grimoire, a bestiary, a trophy shelf that fills the picture with things brought home, family stories by the fire |
+| **The kitchen** | A painted home base you can click: Mama Witch sells defensive upgrades and Nana Witch offensive ones, Whiskers' basket, the Grimoire, a bestiary, a trophy shelf that fills the picture with things brought home, family stories by the fire |
 | **Nine strangers on the stairs** | A wizard, a merchant, a ghost, a raven, a lost knight, a bard, a fortune teller, a blacksmith who knits, and a very slow tortoise |
 | **The Daily Cellar** | One cellar a day, the same for everybody: no upgrades, one try. Share how deep you got as a row of room emoji |
 | **English or Polish** | The button in the top corner switches the whole game, story and jokes included, between English and Polish. It starts in Polish when the browser is set to Polish |
-| **Four endings** | The Little Witch, The Mighty Witch, The Wise Witch, and a secret one for those who find the whole Grimoire |
+| **Four endings** | Grimble at the family table, back in his jar, or Keeper of the Cellar, depending on your magic, and a secret one for those who find the whole Grimoire |
 
 <table>
 <tr>
@@ -78,7 +78,7 @@ Progress is saved in your browser after every move.
 - **Balance by bot.** `tools/bot.js` plays 150 players' worth of attempts in a few seconds. With the current numbers, half of them win after 3 defeats or fewer, which is the target: hard enough to need the cat's nine lives, never stuck.
 - **Pixel art pipeline.** `tools/sprites.py` cuts AI-generated sprite sheets into clean 32 x 32 and 48 x 48 sprites (background removal, loose speck cleanup, downscale, 20-colour palette); `tools/drawn.py`, `tools/drawn_classic.py` and `tools/drawn_rooms.py` draw Grimble, Professor Patchwork, the snapdragon, the classic monsters, the hedgehog, the owl and the toy block in code; `tools/build.py` packs everything into one atlas and one HTML file.
 - **A daily challenge without a server.** The Daily Cellar seeds the route and every floor from the date, so everybody in the world plays the same cellar without any backend.
-- **Saves that never break.** Old saves are upgraded step by step when the game changes (the save format is on version 5), and progress is never deleted.
+- **Saves that never break.** Old saves are upgraded step by step when the game changes (the save format is on version 6), and progress is never deleted.
 - **Published by GitHub Actions.** Every push to `main` runs the room checks and publishes `dist/` on GitHub Pages.
 
 The full game design document, with every room, monster, item and number: [docs/GAME_DESIGN.md](docs/GAME_DESIGN.md).

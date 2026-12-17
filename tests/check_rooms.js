@@ -72,10 +72,10 @@ ok(seenRooms.size === 21, `all rooms come up across seeds (${seenRooms.size})`);
 {
   const G = E.newRun(E.newMeta(), seeded(5));
   const end = (boons, pages) => { G.boons = boons; G.meta.pages = pages; return E.ending(G); };
-  ok(end({ hearth: 2, safe: 1 }, 0) === 'little', 'charms: The Little Witch');
+  ok(end({ hearth: 2, safe: 1 }, 0) === 'little', 'charms: The Kind Witch');
   ok(end({ hell: 2, trade: 2 }, 0) === 'mighty', 'hexes: The Mighty Witch');
   ok(end({ hearth: 2, hell: 1 }, 3) === 'wise', 'both: The Wise Witch');
-  ok(end({ hearth: 2, hell: 1 }, 9) === 'family', 'both and all pages: A Family of Witches');
+  ok(end({ hearth: 2, hell: 1 }, 9) === 'family', 'both and all pages: A Life to Give');
   ok(end({}, 9) === 'little', 'no magic at all counts as gentle');
 }
 // the room mechanics: soap, chutes, belts, toy blocks, the hedgehog and the friends who live in rooms

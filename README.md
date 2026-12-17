@@ -6,6 +6,8 @@ A cosy, funny, turn-based mini-roguelike in pixel art. The Little Witch, a witch
 
 **Play it in your browser: [tomasz-grzeskowiak.github.io/witch-and-whiskers](https://tomasz-grzeskowiak.github.io/witch-and-whiskers/)**. No install, no account, works on a phone.
 
+**Inside:** [the story](#the-story) · [the cellar](#the-cellar) · [who lives there](#who-lives-in-the-cellar) · [charms and hexes](#magic-charms-and-hexes) · [things to find](#things-to-find) · [English or Polish](#english-or-polish) · [the Daily Cellar](#the-daily-cellar) · [how to play](#how-to-play) · [how it is made](#how-it-is-made)
+
 [![Publish the game](https://github.com/tomasz-grzeskowiak/witch-and-whiskers/actions/workflows/pages.yml/badge.svg)](https://github.com/tomasz-grzeskowiak/witch-and-whiskers/actions/workflows/pages.yml)
 ![One HTML file](https://img.shields.io/badge/build-one%20HTML%20file-8a4f7d)
 ![No dependencies](https://img.shields.io/badge/runtime%20dependencies-none-6b8e23)
@@ -33,23 +35,94 @@ Why was Grimble in a jar? Who made him? And why is the cellar so much bigger tha
 | **Gentle or mighty magic** | The broom and each of the three spells have a charm side (heal, shield, protect) and a hex side (burn, stun, blast). What you pick changes your colours, and the ending |
 | **The kitchen** | A painted home base you can click: Mama Witch sells defensive upgrades, Nana Witch offensive ones and the Grimoire teaches you to learn faster, Whiskers' basket, the Grimoire, a bestiary, a trophy shelf that fills the picture with things brought home, family stories by the fire |
 | **Nine strangers on the stairs** | A wizard, a merchant, a ghost, a raven, a lost knight, a bard, a fortune teller, a blacksmith who knits, and a very slow tortoise |
-| **The Daily Cellar** | One cellar a day, the same for everybody: no upgrades, one try. Share how deep you got as a row of room emoji |
-| **English or Polish** | The button in the top corner switches the whole game, story and jokes included, between English and Polish. It starts in Polish when the browser is set to Polish |
+| **The Daily Cellar, English or Polish** | One cellar a day, the same for everybody, and the whole game in two languages: see below |
 | **Four endings** | The Kind Witch brings Grimble to the family table, the Mighty Witch puts him back in his jar, the Wise Witch makes him Keeper of the Cellar, and in the secret one, A Life to Give, Whiskers gives him one of his nine lives. The kitchen and the trophy shelf show where he ended up |
 
 <table>
 <tr>
 <td><img src="docs/screenshots/board.png" alt="Nana's Jam Pantry: jam on the floor, breakable jars, a grumpy jam and rats"></td>
-<td><img src="docs/screenshots/grimble.png" alt="The Heart Beneath the House: the final fight with Grimble"></td>
+<td><img src="docs/screenshots/grimble.png" alt="The Heart Beneath the House: the final fight with Grimble, his health bar on the top wall"></td>
 </tr>
 <tr>
 <td><img src="docs/screenshots/boss.png" alt="Professor Patchwork introduces himself before the fight"></td>
 <td><img src="docs/screenshots/stranger.png" alt="Madame Opaline, the fortune teller, offers a fortune or a look at the next rooms"></td>
 </tr>
-<tr>
-<td colspan="2"><img src="docs/screenshots/daily.png" alt="The result of a Daily Cellar: the route as room emoji and a text to share"></td>
-</tr>
 </table>
+
+## The cellar
+
+![Eight of the fifteen explore rooms: the Forgotten Playroom, the Lost Socks Department, the Frog Bathhouse, the Unfinished Bakery, the Overdue Library, the Cave of a Thousand Candles, the Hungry Garden and the Weather Cupboard](docs/screenshots/rooms.png)
+
+Every attempt is nine floors. Floors 1, 2, 4, 6 and 8 are five of the fifteen explore rooms, floors 3, 5 and 7 are three of the four boss rooms, and floor 9 is always the Heart Beneath the House. No room comes twice in one attempt, and monsters grow stronger with the floor, not the room, so an early room is never too hard. Going down the stairs heals 2. After floors 2, 4, 6 and 8 a stranger waits on the stairs.
+
+<details>
+<summary><b>All twenty rooms</b></summary>
+
+| Room | Monsters | Special |
+|---|---|---|
+| Nana's Jam Pantry | mouse, grumpy jam, slime, bat, rat | Jam on the floor; breakable jam jars |
+| The Lost Socks Department | sock goblin, dust bunny, mouse, spider, rat | Two joined laundry chutes: step into one and you come out of the other, and so do monsters knocked in |
+| The Forgotten Playroom | dust bunny, bat, hungry book, skeleton, sock goblin | Letter blocks to push: a block fills lava or water, bonks a monster for 3 or topples over. Toy boxes, often with a monster inside |
+| Nana's Mushroom Nursery | mushroom, slime, spider, snapdragon, armoured spider | Glowing mushrooms heal |
+| The Hungry Garden | hedgehog, snapdragon, mushroom, spider, bat | Hedgehogs (only here); water and compost |
+| The Frog Bathhouse | towel ghost, pot crab, slime, bat, armoured spider | Soap: step on it and you slide to the far side, and so do monsters knocked onto it |
+| The Overdue Library | hungry book, bat, wisp, skeleton, towel ghost | Mrs. Hoot the owl wants her overdue book back. Book piles that break open |
+| The Clockwork Closet | mouse, wisp, skeleton, pot crab, dust bunny | Every 6th turn the clocks strike: all monsters stop and your spells recharge faster |
+| The Hall of Silly Reflections | mirror witch, bat, wisp, armoured spider | The mirror witch copies your steps, mirrored |
+| Mama's Old Potion Laboratory | slime, pot crab, wisp, grumpy jam, rat | Bombs and potion crates |
+| The Unfinished Bakery | angry teapot, dust bunny, mouse, rat, grumpy jam | Conveyor belts carry whoever stands still, monsters into the hot trays too. Cupcakes heal |
+| The Weather Cupboard | wisp, bat, towel ghost, armoured spider, spider | Every 4th turn lightning strikes three tiles near you, monsters included |
+| The Cave of a Thousand Candles | wisp, skeleton, hungry book, towel ghost, mouse | Dark: light candles to see. Great-Grandma Agatha knits in a corner |
+| The Moon's Bedroom | bat, wisp, armoured spider, towel ghost, mouse | Moonbeams heal |
+| The Secret Kingdom of Cats | mice and a bat | Easy. Fish, and Whiskers is very happy |
+| The Sticky Kingdom | King Jellybelly | Boss room, jam everywhere |
+| The Silken Palace | Queen Silka | Boss room |
+| The Royal Lost and Found | King Rattlebones | Boss room with lava |
+| The Room of Very Bad Ideas | Professor Patchwork | Boss room with bombs |
+| The Heart Beneath the House | Grimble | Always floor 9 |
+
+</details>
+
+## Who lives in the cellar
+
+![The family, the bosses, the household and classic monsters, and the friends and strangers on the stairs](docs/screenshots/cast.png)
+
+Each monster plays differently: the sock goblin steals your coins and runs, the pot crab has to be knocked over, the dust bunny splits in two, the hedgehog curls up against everything but bombs, and the golden mouse never fights and runs for its hole. Whiskers hunts small prey, keeps away from big monsters, naps when he feels like it and cannot die: a hit only makes him leave for a while. As your bond grows you choose his character: the **Hunter** is never scared, the **Thief** steals extra coins, and the **Lazybones** naps more but heals you while he sleeps.
+
+## Magic: charms and hexes
+
+![After a floor: pick one of three cards, here a charm and a hex for Catnip and a plain skill](docs/screenshots/skills.png)
+
+After every floor you pick one of three cards: usually a charm, a hex and a plain skill. Each of the four basics has a charm side (gentle magic that protects) and a hex side (mighty magic that destroys), with two levels each. Picking one side closes the other until the attempt ends, and the sides you picked decide the ending. Neither side ever costs you health.
+
+| Basic | Charm: protects | Hex: destroys |
+|---|---|---|
+| **Broom**: walk into a monster | **Clean sweep**: every fourth hit stuns for 2 turns; bosses take 2 more instead | **Battle broom**: every monster it defeats makes it hit 1 harder, up to +3 |
+| **Flame** (key 1): 2 damage to the nearest monster within 4 tiles | **Hearthfire**: Flame also heals you 1 | **Wildfire**: the enemy burns for 1 a turn for 4 turns |
+| **Swap** (key 2): trade places with Whiskers, however far | **Safe step**: a shield that stops the next hit | **Trick swap**: swap with the nearest enemy instead, 4 damage and stunned for 2 turns |
+| **Catnip** (key 3): Whiskers leaps, 3 damage and a knockback into lava, water or jam | **Loyal cat**: Whiskers is brave for 5 turns and attacks anything | **Feral cat**: double damage, then he runs off for 2 turns |
+
+Plain skills: **Warm heart** (+3 health), **Sharp claws** (Whiskers hits 1 harder), **Quick spells**, **Thorned dress** (whoever hits you loses 1), **Harvest** (every third kill heals) and **Amulet** (every fourth blow does no harm).
+
+Between attempts the kitchen keeps everything you earned. Mama Witch sells defence (a sturdy hat for more health, more potions), Nana Witch sells attack (an iron-bound broom, faster Flame), and the Grimoire teaches you to learn (a wider choice of cards, a skill to start with). Every defeat also adds 1 health, so you always come back a little stronger.
+
+## Things to find
+
+![Seven things to wear and five to use, each with what it does](docs/screenshots/items.png)
+
+You have two slots: one thing to wear, always on, and one to use with key 5, which recharges. They turn up on the floor or come from the wizard on the stairs. Jars, baskets and book piles break open for coins, potions, fish or a surprise; bombs can be kicked and lit; lava, water and jam are hazards for you and traps for monsters.
+
+## English or Polish
+
+<img src="docs/screenshots/polish.png" alt="Profesor Łatka, Professor Patchwork in Polish, introduces himself before the fight">
+
+The whole game, story and jokes included, is in English and in Polish: in Polish Grimble is Grymas, Whiskers is Wąsik and Professor Patchwork is Profesor Łatka. The button in the top corner switches the language, and the game starts in Polish when the browser is set to Polish.
+
+## The Daily Cellar
+
+<img src="docs/screenshots/daily.png" alt="The result of a Daily Cellar: the route as room emoji and a text to share">
+
+One cellar a day, the same for everybody in the world: no upgrades, no skills from home, one try. At the end you get the route as a row of room emoji, how deep you got and a text to copy and share. The kitchen table keeps your best result and your daily streak.
 
 ## How to play
 
@@ -97,7 +170,7 @@ tools/sprites.py  cuts the sheets in assets/raw into sprites and the kitchen pic
 tools/drawn.py    draws Grimble, Professor Patchwork, the snapdragon and (with drawn_classic.py and drawn_rooms.py) the classic monsters, the hedgehog, the owl and the toy block in code
 tools/build.py    puts everything into dist/index.html
 tools/bot.js      a bot that plays many games, to check the balance
-tools/screenshots.py  retakes the README screenshots with headless Chrome
+tools/screenshots.py  retakes the README screenshots and the rooms, cast and items pictures with headless Chrome
 docs/ART.md       how to make more sprites in the same style
 tests/            room checks (Node) and browser tests (Playwright)
 docs/             game design document, screenshots

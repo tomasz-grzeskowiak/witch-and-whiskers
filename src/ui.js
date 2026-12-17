@@ -735,5 +735,5 @@ function start(){const b=meta.best;G=newRun(meta);meta.best=b;G.state='idle'}
 let loaded=0;const ready=()=>{if(++loaded<2)return;start();hud();show(title);requestAnimationFrame(loop)};
 img.onload=ready;KIMG.onload=ready;KIMG.onerror=ready;
 img.src=ATLAS;KIMG.src='/*KITCHEN*/';
-if(location.hash==='#dev')window.DEV={get G(){return G},get meta(){return meta},go,A,KEY,show,station,save,win,event,SAY,L,TIP,OPT,SP};
+if(location.hash==='#dev')window.DEV={get G(){return G},get meta(){return meta},go,A,KEY,show,station,save,win,event,SAY,L,TIP,OPT,SP,ic,T,NAMES,boon,set R(v){R=v}};
 }

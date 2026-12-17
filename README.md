@@ -206,7 +206,7 @@ Open `dist/index.html#dev` to get a `DEV` object in the browser console (`DEV.G`
 
 *For Elżbietka, my niece and goddaughter: the real little witch.*
 
-Idea, story and game design direction: Tomasz Grześkowiak. Code and texts were written with Claude. Most sprites and the kitchen picture were made with an AI image generator and reduced to 32 x 32 (or 48 x 48) pixels; the broom, Grimble, Professor Patchwork, the snapdragon and the ten classic monsters were drawn in code. Fonts: Pixelify Sans and Atkinson Hyperlegible, loaded from Google Fonts. The music box tune is generated in code with the Web Audio API.
+Made by Tomasz Grześkowiak: the idea, the story and characters, the game design and the development, built with AI-assisted coding. Most sprites and the kitchen picture started as AI-generated art that `tools/sprites.py` turns into 32 x 32 (or 48 x 48) pixel art; the broom, Grimble, Professor Patchwork, the snapdragon and the ten classic monsters are drawn in code. Fonts: Pixelify Sans and Atkinson Hyperlegible, loaded from Google Fonts. The music box tune is generated in code with the Web Audio API.
 
 ## License
 

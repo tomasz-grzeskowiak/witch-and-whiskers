@@ -8,7 +8,7 @@
 - After changing rules: `node tools/bot.js` (about 3 deaths before the first win is the target), `node tests/check_rooms.js`, then the browser tests in `tests/` (they need Playwright, which is not installed on this machine yet, and still describe the old Hazel version in places).
 - Rooms: `ROOMS` (rules) in engine.js and `RM` (look, texts) in ui.js must have the same keys. The route is `G.rooms`, made by `planRooms(G)` from the run's seed.
 - Sprites: sheets in `assets/raw/` → `python tools/sprites.py` → `assets/sprites/` → `python tools/build.py --atlas`. The atlas must stay 320 px wide. The grey-haired grandma sprite is not Nana; Nana has red hair.
-- Saves live in localStorage under `nine-lives`. Old saves must keep loading: new run fields need a default in `upgrade()`, and `v` goes up (now 5). Never delete progress.
+- Saves live in localStorage under `nine-lives`. Old saves must keep loading: new run fields need a default in `upgrade()`, and `v` goes up (now 6). Never delete progress.
 - Daily Cellar: `newRun(meta, rnd, day)`; the route and each floor are seeded from the date (`dayHash`, `seeded` in engine.js). No perks, no cat role, no lives spent. `tests/check_rooms.js` checks that two different players get the same floors.
 - Open `dist/index.html#dev` to get `DEV` in the console (`DEV.G` is the running game).
 - Design: charms protect, hexes destroy, and neither may cost the player health. Picking one side of a basic closes the other.
@@ -23,6 +23,7 @@
 - Hexes and charms now give the same median (3 defeats before the first win), but hex-only players still fall more often against Grimble: no healing in a long fight.
 - Story rule: each secret has one place (Grimoire = how Grimble was made and the cellar, memories = how Grimble feels, fireside = family and cat). Do not repeat a reveal in two places.
 - README screenshots: `python tools/screenshots.py` (headless Chrome) after visible changes.
-- Art: Grimble, Patchwork, the snapdragon (with an open-jaw frame when Elisabeth is two steps away) and the ten classic monsters are drawn in code (`tools/drawn.py`, `tools/drawn_classic.py`); they run after `tools/sprites.py` and replace cut sprites of the same name. See `docs/ART.md`.
+- Art: Grimble, Patchwork, the snapdragon (with an open-jaw frame when Elisabeth is two steps away) and the ten classic monsters, the hedgehog, Mrs. Hoot and the toy block are drawn in code (`tools/drawn.py`, `tools/drawn_classic.py`, `tools/drawn_rooms.py`); they run after `tools/sprites.py` and replace cut sprites of the same name. See `docs/ART.md`.
+- Room mechanics: soap, laundry chutes, conveyor belts (`haz` values `soap`, `chute`, `belt0`..`belt3`), toy blocks (`G.toys`) and friends (`G.npc`, `talk()`). A floor is accepted only if `linked()` holds, which walks like the witch does (`reach()`, with slides and chutes). Belts never carry anyone who walked that turn, so they cannot trap the witch. `tools/bot.js` keeps off slippery tiles and uses a chute only when nothing else leads on.
 - The first descent teaches with four tips on floor 1 (`TUT` and `tut()` in ui.js), not with the How to play screen.
 - Ideas: a chart of the bot results for the portfolio, more fireside stories, sounds per room.

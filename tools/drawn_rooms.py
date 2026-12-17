@@ -1,0 +1,132 @@
+"""Characters and things that belong to one room, drawn in code like the classic monsters:
+
+hedgehog.png, hedgehog_act.png   the garden's hedgehog, walking and curled up in a prickly ball (with an apple on its spines)
+owl.png                          Mrs. Hoot, the librarian (round glasses on a chain, a date stamp)
+toy_block.png                    a wooden letter block from the playroom
+
+    python tools/drawn.py    # draws these too (after tools/sprites.py); then python tools/build.py --atlas
+"""
+import numpy as np
+
+from drawn import Canvas
+from drawn_classic import eye
+
+SPINE = ["#b07a52", "#8a5a3a", "#6a4028", "#4e2e1c"]
+
+
+def spikes(c, cx, cy, rx, ry, n, start, end, size):
+    """Little triangles standing out of the edge of an ellipse, from angle start to end (radians, 0 = right, clockwise)."""
+    m = np.zeros((32, 32), bool)
+    for i in range(n):
+        t = start + (end - start) * i / max(n - 1, 1)
+        bx, by = cx + rx * np.cos(t), cy + ry * np.sin(t)
+        tx, ty = cx + (rx + size) * np.cos(t), cy + (ry + size) * np.sin(t)
+        nx, ny = -np.sin(t) * 1.8, np.cos(t) * 1.8
+        pts = [(bx - nx, by - ny), (tx, ty), (bx + nx, by + ny)]
+        # keep the points clockwise for Canvas.poly
+        area = sum(x0 * y1 - x1 * y0 for (x0, y0), (x1, y1) in zip(pts, pts[1:] + pts[:1]))
+        m |= c.poly(pts if area > 0 else pts[::-1])
+    return m
+
+
+def apple(c, x, y):
+    c.shade(c.ellipse(x, y, 2.6, 2.4), ["#ff8a7a", "#e04848", "#b82a3a"], x - 1, y - 1, 3)
+    c.fill(c.ellipse(x - .9, y - .8, .7, .6), "#ffd0c0")
+    c.fill(c.line(x, y - 2.2, x + .6, y - 4, .8), "#5a3a20")
+    c.fill(c.ellipse(x + 1.8, y - 3.4, 1.3, .7), "#78c03c")
+
+
+def hedgehog():
+    c = Canvas(32)
+    back = c.ellipse(14, 22, 10, 7.5) & (c.y < 29)
+    c.fill(spikes(c, 14, 22, 9, 6.5, 9, np.pi * 1.02, np.pi * 2.05, 3.2), SPINE[2])
+    c.shade(back, SPINE, 10, 16, 12)
+    # a cream face and tummy at the front
+    face = c.ellipse(23, 24.5, 5.2, 4.2) | c.poly([(24, 21), (30, 25), (25, 27.5)])
+    c.shade(face, ["#f6e2c0", "#e8c89c", "#d0a878"], 21, 22, 6)
+    c.fill(c.ellipse(30, 25, 1.2, 1.1), "#2a1a14")                                     # nose
+    eye(c, 25, 23, 1.3, .3)
+    c.fill(c.ellipse(22.6, 26.2, 1.2, .7), "#f2a0b0")                                  # rosy cheek
+    c.fill(c.ellipse(11, 29.3, 2.2, 1.1) | c.ellipse(20, 29.3, 2.2, 1.1), "#d0a878")  # feet
+    # light spine tips on the back, all leaning backwards
+    for x, y in ((7, 20), (10, 17.5), (14, 16.5), (18, 17.5), (8.5, 24), (12, 21.5), (16, 21), (11, 26), (15, 25.5)):
+        c.fill(c.line(x, y, x - 1.6, y - 1.6, .9), "#e0b080")
+    apple(c, 10, 13.5)
+    c.outline("#2a1810")
+    return c
+
+
+def hedgehog_curled():
+    c = Canvas(32)
+    ball = c.ellipse(16, 22, 8.5, 8)
+    c.fill(spikes(c, 16, 22, 8, 7.5, 14, 0, np.pi * 2 * 13 / 14, 3) & (c.y < 30), SPINE[3])
+    c.shade(ball, SPINE, 12, 17, 11)
+    # a few lighter spine tips on the ball
+    for x, y in ((12, 18), (16, 16.5), (20, 18), (14, 22), (19, 23), (13, 26), (18, 27)):
+        c.fill(c.line(x, y, x + 1, y - 1.4, .8), "#d09a6a")
+    c.fill(c.ellipse(22.5, 25.5, 2.2, 1.8), "#e8c89c")                                 # just the snout peeking out
+    c.fill(c.ellipse(24, 25.6, .9, .8), "#2a1a14")
+    c.fill(c.line(20.2, 23.6, 21.6, 23.6, .7), "#2a1a14")                              # a shut eye
+    apple(c, 16, 11.5)
+    c.outline("#2a1810")
+    return c
+
+
+def owl():
+    c = Canvas(32)
+    body = c.ellipse(16, 21, 9, 9.5) & (c.y < 30)
+    tufts = c.poly([(8, 9), (12, 13), (8, 14)]) | c.poly([(24, 9), (24, 14), (20, 13)])
+    c.shade(body | tufts, ["#c89a6a", "#a8784c", "#865a36", "#684228"], 12, 15, 13)
+    # a cream tummy with little V feathers
+    belly = c.ellipse(16, 24.5, 5.5, 5.5) & (c.y < 30)
+    c.fill(belly, "#f2e2c4")
+    for x, y in ((14, 23), (18, 23), (16, 26), (13.5, 28.5), (18.5, 28.5)):
+        c.fill(c.line(x - 1, y - .8, x, y, .7) | c.line(x, y, x + 1, y - .8, .7), "#c8a67a")
+    # wings folded at the sides
+    c.fill((c.ellipse(8.5, 22, 2.6, 6) | c.ellipse(23.5, 22, 2.6, 6)) & body, "#6a4428")
+    # big eyes behind round glasses
+    for ex in (12.2, 19.8):
+        c.fill(c.ellipse(ex, 16, 3.6, 3.6), "#f7d070")
+        c.fill(c.ellipse(ex, 16, 2.7, 2.7), "#fff4d8")
+        c.fill(c.ellipse(ex + .4, 16.3, 1.4, 1.6), "#1a0f1a")
+        c.fill(c.ellipse(ex - .3, 15.4, .5, .5), "#ffffff")
+    rim = (c.ellipse(12.2, 16, 4.1, 4.1) & ~c.ellipse(12.2, 16, 3.5, 3.5)) | (c.ellipse(19.8, 16, 4.1, 4.1) & ~c.ellipse(19.8, 16, 3.5, 3.5))
+    c.fill(rim | c.line(15.6, 15.4, 16.4, 15.4, .8), "#3a2a40")
+    c.fill(c.line(8.4, 17.5, 9, 24, .6), "#e0b040")                                    # the glasses' chain
+    c.fill(c.poly([(15, 18.5), (17, 18.5), (16, 21)]), "#e0a030")                       # beak
+    c.fill(c.ellipse(13, 30.2, 1.6, .8) | c.ellipse(19, 30.2, 1.6, .8), "#e0a030")      # feet
+    # her date stamp, held in one wing
+    c.fill(c.line(26, 21, 26, 25.5, 1.6), "#8a4a2a")
+    c.fill(c.ellipse(26, 26.5, 2.4, 1.2), "#c83c5a")
+    c.outline("#2a1820")
+    return c
+
+
+def toy_block():
+    c = Canvas(32)
+    front = c.poly([(5, 12), (22, 12), (22, 29), (5, 29)])
+    top = c.poly([(5, 12), (9, 7), (26, 7), (22, 12)])
+    side = c.poly([(22, 12), (26, 7), (26, 24), (22, 29)])
+    c.fill(front, "#e05a5a")
+    c.fill(top, "#f29a8a")
+    c.fill(side, "#a83a48")
+    c.fill(front & ~c.poly([(7, 14), (20, 14), (20, 27), (7, 27)]), "#f7c948")         # a yellow frame round the letter
+    # the letter A
+    c.fill(c.line(9.5, 25, 13.5, 15.5, 1.6) | c.line(13.5, 15.5, 17.5, 25, 1.6) | c.line(11, 21.5, 16, 21.5, 1.4), "#fff4d8")
+    c.fill(c.ellipse(24, 15, 1, 1) | c.ellipse(24, 20, 1, 1), "#f7c948")               # dots on the side
+    c.fill(c.line(11, 9.5, 20, 9.5, 1), "#ffd0c0")                                      # a shine on top
+    c.outline("#2a1420")
+    return c
+
+
+ALL = {"hedgehog": hedgehog, "hedgehog_act": hedgehog_curled, "owl": owl, "toy_block": toy_block}
+
+
+def save_all():
+    for name, draw in ALL.items():
+        draw().save(name + ".png")
+    return list(ALL)
+
+
+if __name__ == "__main__":
+    print("drawn:", ", ".join(save_all()))

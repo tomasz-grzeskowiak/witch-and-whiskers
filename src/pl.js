@@ -90,18 +90,18 @@ const TPL={socks:['Wełniane skarpety Babci','Przez sieci pająków nie tracisz 
   turnip:['Różdżka rzepowa','Zamienia najbliższego zwykłego potwora w zasięgu 5 pól w rzepę. Zjedz ją, żeby odzyskać 2','Miała robić książąt.']};
 for(const k in TPL)T[k]=[T[k][0],...TPL[k]];
 const RMPL={pantry:['Spiżarnia Babci','Półki ze słoikami dżemu, jak okiem sięgnąć. Niektóre słoiki się na ciebie gapią. Słoiki pękają, gdy w nie wejdziesz.'],
-  socks:['Biuro Zaginionych Skarpet','Każda skarpeta, która zniknęła w praniu, ląduje tutaj. Niektóre znalazły nowych właścicieli. Właściciele to gobliny.'],
-  playroom:['Zapomniany Pokój Zabaw','Stare zabawki z imionami Mamy i Babci. Jedna ze skrzyń z zabawkami nuci.'],
+  socks:['Biuro Zaginionych Skarpet','Każda skarpeta, która zniknęła w praniu, ląduje tutaj. Niektóre znalazły nowych właścicieli. Właściciele to gobliny. Dwa zsypy na pranie łączą się pod podłogą.'],
+  playroom:['Zapomniany Pokój Zabaw','Stare zabawki z imionami Mamy i Babci. Wejdź w klocki z literami, żeby je przesuwać. Jedna ze skrzyń z zabawkami nuci.'],
   mushrooms:['Grzybowa Szkółka Babci','Grzyby są tu wyższe od ciebie. Niektóre świecą, niektóre kichają. Świecące leczą.'],
-  garden:['Głodny Ogród','Rośliny Babci nabrały apetytu. Coś w kącie właśnie beknęło.'],
-  bath:['Żabia Łaźnia','Stara łazienka pełna pary. Żaby zostawiły kartkę: „Zaraz wracamy. Nie ruszać ręczników.”'],
-  library:['Biblioteka Przetrzymanych Książek','Każda książka, której Babcia zapomniała oddać, jest tutaj i wszystkie liczą dni. Stosy książek da się rozbić.'],
+  garden:['Głodny Ogród','Rośliny Babci nabrały apetytu. Coś w kącie właśnie beknęło. Mieszkają tu jeże: co drugą turę zwijają się w kulkę.'],
+  bath:['Żabia Łaźnia','Stara łazienka pełna pary i rozlanego mydła. Żaby zostawiły kartkę: „Zaraz wracamy. Nie ruszać ręczników.” Mydło jest śliskie.'],
+  library:['Biblioteka Przetrzymanych Książek','Każda książka, której Babcia zapomniała oddać, jest tutaj i wszystkie liczą dni. Pani Huhu, bibliotekarce, brakuje jednej z nich. Stosy książek da się rozbić.'],
   clocks:['Szafa z Zegarami','Setki zepsutych zegarów, każdy tyka w innym tempie. Co szóstą turę się zgadzają i wszystko staje.'],
   mirrors:['Sala Głupich Odbić','Wszędzie lustra. Jedno z odbić macha odrobinę za późno. Powtarza twoje kroki, z lewa na prawo.'],
   lab:['Stare Laboratorium Mamy','Na drzwiach kartka: LABORATORIUM MAMY. NIE WCHODZIĆ. TO DO CIEBIE, MAMO. Pismo ma jakieś dziewięć lat.'],
-  bakery:['Niedokończona Piekarnia','Pachnie cudownie. Babeczki założyły związek zawodowy. Uważaj na gorące blachy.'],
+  bakery:['Niedokończona Piekarnia','Pachnie cudownie. Babeczki założyły związek zawodowy. Uważaj na gorące blachy: taśmy wiozą w ich stronę każdego, kto stoi w miejscu.'],
   weather:['Szafka z Pogodą','Babcia trzyma pogodę w butelkach na później. Ktoś powyjmował korki. Co czwartą turę piorun.'],
-  candles:['Jaskinia Tysiąca Świec','Jest bardzo ciemno. Każda świeca kryje rodzinne wspomnienie. Wejdź w świecę, żeby ją zapalić.'],
+  candles:['Jaskinia Tysiąca Świec','Jest bardzo ciemno. Każda świeca kryje rodzinne wspomnienie. Wejdź w świecę, żeby ją zapalić. Ktoś robi w ciemności na drutach.'],
   moon:['Sypialnia Księżyca','Ćśś. Księżyc śpi tu, kiedy świeci słońce. Promienie księżyca na podłodze leczą.'],
   cats:['Tajne Królestwo Kotów','Całe królestwo, o którym wiedzą tylko koty. Tabliczka: ZAKAZ PSÓW. ZAKAZ KĄPIELI. W PIĄTKI RYBA.'],
   sticky:['Lepkie Królestwo','Całe królestwo z dżemu. Tron się chwieje.'],
@@ -289,6 +289,9 @@ ${li('tile_water','<b>Woda.</b> Nikt jej nie przejdzie bez kaloszy. Potwory do n
 ${li('kevin','<b>Dżem.</b> Klei się. Potwory, które w niego wejdą albo zostaną w niego wrzucone, grzęzną. Ty nie.')}
 ${li('sack','<b>Słoiki i kosze.</b> Wejdź w nie, żeby je rozbić: monety, eliksiry, ryby, a czasem potwór.')}
 ${li('bomb','<b>Bomba.</b> Wejdź w nią, żeby odbić ją do 3 pól dalej i zapalić. Wybucha po twoim następnym ruchu: 5 obrażeń dla potworów, 3 dla ciebie.')}
+${li('toy_block','<b>Klocki.</b> W pokoju zabaw. Wejdź w klocek, żeby go pchnąć: zasypuje lawę i wodę, a potwora trafia za 3.')}
+${li('socks','<b>Mydło, zsypy i taśmy.</b> Na mydle ślizgasz się na drugą stronę, zsyp na pranie wyrzuca cię drugim zsypem, a taśma przesuwa każdego, kto na niej stoi w miejscu.')}
+${li('owl','<b>Przyjaciele.</b> Pani Huhu w bibliotece i prababcia Agata w jaskini świec pomogą ci raz. Wejdź w nie, żeby porozmawiać.')}
 ${li('socks','<b>Coś do noszenia.</b> Jedno miejsce. Działa zawsze: skarpety na sieci, kalosze na wodę, kapcie na lawę i więcej.')}
 ${li('watch','<b>Coś do użycia (5).</b> Jedno miejsce. Cofnij czas, wyślij potworowi list miłosny, wypij kakao. Ładuje się powoli.')}
 ${li('spellbook','<b>Magiczne strony.</b> Złote strony uczą uroku, czerwone klątwy.')}
@@ -306,4 +309,38 @@ ${li('hourglass','Po rzuceniu zaklęcie potrzebuje kilku tur, żeby się nałado
 ${li('elis_walk','Stronę wybierasz dla każdego z nich osobno, więc łagodny Płomień i dziki kot mogą iść w parze. Kolory i ubranie zmieniają się razem z twoją magią, zakończenie też.')}`],
    ['Gdy przegrasz',li=>li('cat_token','Whiskers wydaje jedno ze swoich dziewięciu żyć i przynosi cię do kuchni. Wybrane umiejętności przepadają, ale monety zostają, kupujesz trwałe ulepszenia i zaczynasz z 1 zdrowiem więcej. Postęp zapisuje się po każdym ruchu.')]],
   motionOn:'Włącz z powrotem animacje',motionOff:'Mniej ruchu',backGame:'Wróć do gry',gotIt:'Jasne'});
+// ---- rooms with something special: soap, chutes, belts, toy blocks, the hedgehog, the golden mouse and two friends
+Object.assign(NAMES,{hedgehog:['Jeż','Co drugą turę zwija się w kolczastą kulkę i wtedy nic go nie rani. Uderz, kiedy się rozwinie. Mieszka tylko w ogrodzie.','jeża'],
+  gold_mouse:['Złota mysz','Bardzo rzadka. Ucieka i po 10 turach chowa się do norki. Złap ją, a dostaniesz 12 monet.','złotą mysz']});
+Object.assign(FOLK,{owl:['owl','Pani Huhu, bibliotekarka'],agatha:['ancestor_act','Prababcia Agata']});
+SRC.toy='Klocek';ITEM.late_book='Przetrzymana książka z biblioteki. Zanieś ją Pani Huhu.';
+Object.assign(SAY,{slide:()=>'Hop! Ślizgasz się po mydle.',chute:()=>'Szuuu! W dół jednym zsypem i na zewnątrz drugim.',
+  chutefoe:k=>`${pN(k)} wpada do zsypu na pranie i wyskakuje drugim.`,bonk:k=>`Bum! Klocek przewraca się na ${pa(k)}.`,
+  bridge:()=>'Plum. Klocek zasypuje dziurę i teraz jest tam podłoga.',topple:()=>'Klocek nie ma gdzie się przesunąć, więc się przewraca i rozpada.',
+  prickly:()=>'Jeż jest zwinięty w kolczastą kulkę: zero obrażeń. Uderz, kiedy się rozwinie.',
+  goldmouse:()=>'Z norki wygląda złota mysz! Złap ją w ciągu 10 tur, zanim ucieknie do domu.',goldaway:()=>'Złota mysz chowa się z powrotem do norki. Może następnym razem.',
+  goldcaught:([k,c])=>`Łapiesz złotą mysz! Płaci ${pl(c,'coin')}, żebyś ją puściła, więc ją puszczasz.`,
+  latebook:()=>'Podnosisz bardzo przetrzymaną książkę z biblioteki. Pani Huhu na pewno chce ją odzyskać.',
+  owlask:()=>'„Huhu. Jedna z moich książek jest bardzo przetrzymana” – mówi Pani Huhu. „Oddaj ją, a pożyczę ci coś lepszego.”',
+  owlthanks:()=>'„Tylko sześćdziesiąt lat spóźnienia. Huhu.” Pani Huhu stempluje książkę i podaje ci stronę z tylnej półki.',owlbye:()=>'„Ćśś” – mówi Pani Huhu i wraca do stemplowania.',
+  agathaask:n=>`„Za ciemno na robótki, kochanie” – mówi prababcia Agata. „Zapalisz mi jeszcze ${n===1?'jedną świecę':pl(n,'candle')}?”`,
+  agathathanks:()=>'„Od razu lepiej.” Druty prababci Agaty stukają i po chwili podaje ci coś, co właśnie zrobiła.',agathabye:()=>'„Leć już, kochanie. Ubierz się ciepło.”'});
+Object.assign(PF,{candle:['świecę','świece','świec']});
+Object.assign(POP,{slide:['Hop!','p'],chute:['Szuuu!','p'],bonk:['Bum!','p'],bridge:['Plum!','p'],prickly:['Kolce!','p'],latebook:['Książka!','p'],owlthanks:['Huhu!','p'],agathathanks:['Gotowe!','p']});
+Object.assign(TIP,{soap:'Mydło jest śliskie: wejdź na nie, a prześlizgniesz się na drugą stronę, chyba że coś na nim leży. Potwory odrzucone na mydło też się ślizgają.',
+  chute:'Dwa zsypy na pranie są połączone: wejdź do jednego, a wyjdziesz drugim. Odrzucone do zsypu potwory też.',
+  belt:'Taśmy co turę przesuwają o jedno pole, w stronę strzałek, każdego, kto na nich stoi w miejscu. Przejść po nich można bez problemu. Potwory też jadą, nawet na gorące blachy.',
+  toy:'Wejdź w klocek, żeby go pchnąć. Zasypuje lawę albo wodę, trafia potwora za 3, a jeśli nie ma gdzie się przesunąć, przewraca się.',
+  owl:'Mieszka tu Pani Huhu, bibliotekarka. Wejdź w nią, żeby porozmawiać. Gdzieś na tym piętrze leży jej przetrzymana książka.',
+  agatha:'Mieszka tu prababcia Agata. Wejdź w nią, żeby porozmawiać. Przydałoby się jej trochę więcej światła.',
+  hedgehog:'Jeże co drugą turę zwijają się w kulkę i wtedy nic ich nie rani. Uderz, kiedy się rozwiną. Kocimiętka i tak je odrzuca.',
+  goldmouse:'Złote myszy nigdy nie walczą. Uciekają, a po 10 turach wracają do domu. Whiskers uwielbia je gonić.'});
+Object.assign(L,{lookWall:'<b>Ściana.</b> Nikt przez nią nie przejdzie.',lookProp:'<b>Mebel.</b> Stoi na drodze: nikt przez niego nie przejdzie.',lookFloor:'<b>Podłoga.</b> Możesz tu wejść.',
+  lookBox:'<b>Coś do rozbicia.</b> Wejdź w to, żeby rozbić: monety, eliksiry, ryby, a czasem potwór.',lookCandle:'<b>Świeca.</b> Wejdź w nią, żeby ją zapalić.',lookLitCandle:'<b>Zapalona świeca.</b> Oświetla podłogę wokół siebie.',
+  lookToy:'<b>Klocek.</b> Wejdź w niego, żeby go pchnąć. Zasypuje lawę i wodę, trafia potwory.',lookJam:'<b>Dżem.</b> Możesz tu wejść. Potwory w nim grzęzną.',
+  lookSoap:'<b>Mydło.</b> Ślisko: wejdź, a prześlizgniesz się na drugą stronę.',lookChute:'<b>Zsyp na pranie.</b> Wejdź, a wyjdziesz drugim zsypem.',
+  lookBelt:d=>`<b>Taśma.</b> Kto stoi na niej w miejscu, jedzie co turę o pole ${['w górę','w prawo','w dół','w lewo'][d]}. Przejść po niej można bez problemu.`,
+  lookTray:'<b>Gorąca blacha.</b> Nie da się przejść. Wrzucaj na nią potwory Kocimiętką albo pozwól, żeby zawiozła je taśma.',
+  lookCurl:f=>`<b>${nm(f.k)}, zwinięty w kulkę.</b> Teraz nic go nie rani. Uderz w następnej turze, kiedy się rozwinie. Zdrowie ${f.hp} z ${f.max}.`,
+  lookNpc:n=>`<b>${FOLK[n.k][1]}.</b> ${n.done?'Już ci pomogła. Wejdź w nią, żeby się przywitać.':'Wejdź w nią, żeby porozmawiać.'}`,carryBook:'Niesiesz przetrzymaną książkę Pani Huhu.'});
 }

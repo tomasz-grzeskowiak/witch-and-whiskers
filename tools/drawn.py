@@ -5,7 +5,8 @@
 grimble.png (48 x 48, the final boss), grimble_small.png (32 x 32, for scenes)
 patchwork.png (48 x 48, Professor Patchwork)
 snapdragon.png, snapdragon_act.png (32 x 32, a biting flower in a pot; jaws open when you come close)
-and, from drawn_classic.py, the ten classic monsters and the bones (they replace the cut ones of the same name)
+and, from drawn_classic.py, the ten classic monsters and the bones (they replace the cut ones of the same name),
+and, from drawn_rooms.py, the garden's hedgehog, Mrs. Hoot the owl and the playroom's toy block
 Shapes are filled, shaded from the top left and get a dark outline, like the other sprites.
 """
 from pathlib import Path
@@ -171,4 +172,5 @@ if __name__ == "__main__":
     snapdragon(False).save("snapdragon.png")
     snapdragon(True).save("snapdragon_act.png")
     from drawn_classic import save_all
-    print("drawn: grimble, grimble_small, patchwork, snapdragon, snapdragon_act,", ", ".join(save_all()))
+    from drawn_rooms import save_all as save_rooms
+    print("drawn: grimble, grimble_small, patchwork, snapdragon, snapdragon_act,", ", ".join(save_all() + save_rooms()))

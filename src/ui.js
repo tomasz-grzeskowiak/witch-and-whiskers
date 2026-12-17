@@ -72,6 +72,14 @@ const L={
   lookCat:'<b>Whiskers.</b> Walk into him to trade places and wake him.',lookLit:'<b>Lit bomb.</b> It explodes after your next move.',lookBomb:'<b>Bomb.</b> Walk into it to knock it away and light it.',
   you:'You.',lookDanger:m=>`<b>Danger.</b> This tile will be hit next turn for ${m.dmg}${m.web?', and you would lose a turn':''}.`,
   lookLava:'<b>Lava.</b> Impassable. Knock monsters into it with Catnip.',lookWater:'<b>Water.</b> You need duck boots to cross it.',
+  lookWall:'<b>Wall.</b> Nobody walks through it.',lookProp:'<b>Furniture.</b> In the way: nobody walks through it.',lookFloor:'<b>Floor.</b> You can walk here.',
+  lookBox:'<b>Something to break.</b> Walk into it to break it open: coins, potions, fish, or now and then a monster.',lookCandle:'<b>Candle.</b> Walk into it to light it.',lookLitCandle:'<b>Lit candle.</b> It lights up the floor around it.',
+  lookToy:'<b>Toy block.</b> Walk into it to push it. It fills lava and water, and bonks monsters.',lookJam:'<b>Jam.</b> You can walk here. Monsters get stuck in it.',
+  lookSoap:'<b>Soap.</b> Slippery: step on it and you slide to the far side.',lookChute:'<b>Laundry chute.</b> Step in, and you come out of the other one.',
+  lookBelt:d=>`<b>Conveyor belt.</b> Whoever stands still on it is carried one tile ${['up','right','down','left'][d]} every turn. Walking across is fine.`,
+  lookTray:'<b>Hot tray.</b> Impassable. Knock monsters onto it with Catnip, or let a belt carry them.',
+  lookCurl:f=>`<b>${nm(f.k)}, curled up.</b> Nothing hurts it now. Hit it next turn, when it uncurls. Health ${f.hp} of ${f.max}.`,
+  lookNpc:n=>`<b>${FOLK[n.k][1]}.</b> ${n.done?'She has already helped you. Walk into her to say hello.':'Walk into her to talk.'}`,carryBook:'You are carrying Mrs. Hoot’s overdue book.',
   lookLocked:'<b>Locked stairs.</b> Defeat the boss to open them.',lookStairs:'<b>Stairs down.</b> Leads to the next floor. You recover 2 health.',
   // title and story
   sub:'Nine Lives Below',tagline:'One little witch. One mischievous cat. Nine lives. Endless trouble.',
@@ -133,6 +141,9 @@ ${li('tile_water','<b>Water.</b> Nobody crosses it without duck boots. Monsters 
 ${li('kevin','<b>Jam.</b> Sticky. Monsters that walk or are knocked into it get stuck. You do not.')}
 ${li('sack','<b>Jars and baskets.</b> Walk into them to break them: coins, potions, fish, or sometimes a monster.')}
 ${li('bomb','<b>Bomb.</b> Walk into it to knock it up to 3 tiles away and light it. It explodes after your next move: 5 damage to monsters, 3 to you.')}
+${li('toy_block','<b>Toy blocks.</b> In the playroom. Walk into one to push it: it fills lava and water and bonks monsters for 3.')}
+${li('socks','<b>Soap, chutes and belts.</b> Soap makes you slide to the far side, a laundry chute drops you out of the other one, and a belt carries whoever stands still on it.')}
+${li('owl','<b>Friends.</b> Mrs. Hoot in the library and Great-Grandma Agatha in the candle cave each help you once. Walk into them to talk.')}
 ${li('socks','<b>Something to wear.</b> One slot. It always works: socks against webs, boots for water, slippers for lava and more.')}
 ${li('watch','<b>Something to use (5).</b> One slot. Turn back time, send a monster a love letter, drink cocoa. Recharges slowly.')}
 ${li('spellbook','<b>Magic pages.</b> Gold pages teach a charm, red pages teach a hex.')}
@@ -175,8 +186,12 @@ const NAMES={mouse:['Mouse','Weak and jumpy. Mostly here for the jam.'],
   skeleton_king:['King Rattlebones','Owns everything lost in the house, he says. Charges along the red line, calls two skeletons when hurt. Wears Nana\'s slippers.'],
   patchwork:['Professor Patchwork','A giant teddy bear sewn together from failed experiments. Changes his tricks twice during the fight.'],
   grimble:['Grimble','The Lord of Mischief. Blinks around, burns the red tiles and borrows a trick from every boss you met on the way.'],
-  storm:['Lightning','Bottled weather, unbottled.']};
-const SPR={snapdragon:'red_mushroom',dust_puff:'dust_bunny',mirror_witch:'elis_walk'};
+  storm:['Lightning','Bottled weather, unbottled.'],
+  hedgehog:['Hedgehog','Curls up into a prickly ball every other turn. Nothing hurts it then: hit it when it uncurls. Lives only in the garden.'],
+  gold_mouse:['Golden mouse','Very rare. Runs away and slips back into its hole after 10 turns. Corner it for 12 coins.']};
+// Friends who live in a room: sprite and name
+const FOLK={owl:['owl','Mrs. Hoot, the librarian'],agatha:['ancestor_act','Great-Grandma Agatha']};
+const SPR={snapdragon:'red_mushroom',dust_puff:'dust_bunny',mirror_witch:'elis_walk',gold_mouse:'mouse'};
 const sk=k=>k==='snapdragon'&&F.snapdragon?k:SPR[k]||k; // the drawn snapdragon (tools/drawn.py); the red mushroom only if it is missing
 const PROPER=['slime_king','spider_queen','skeleton_king','patchwork','grimble','kevin'];
 const nm=k=>NAMES[k][0];
@@ -184,7 +199,7 @@ const the=k=>k==='bomb'?'the bomb':PROPER.includes(k)?nm(k):'the '+nm(k).toLower
 // pl(3,'coin'): '3 coins'. Polish has three forms (1 moneta, 2 monety, 5 monet); PF holds them, filled by pl.js.
 const PF={},pl=(n,w)=>{const f=PF[w];if(!f)return n+' '+w+(n===1?'':'s');const t=n%10,h=n%100;return n+' '+(n===1?f[0]:t>1&&t<5&&(h<12||h>14)?f[1]:f[2])};
 const The=k=>the(k).replace(/^the/,'The');
-const SRC={broom:'Your broom',fire:'Flame',cat:'Whiskers',trade:'Trick swap',burn:'Fire',thorns:'Your thorned dress',bomb:'The blast',ally:'Your new friend',storm:'Lightning'};
+const SRC={broom:'Your broom',fire:'Flame',cat:'Whiskers',trade:'Trick swap',burn:'Fire',thorns:'Your thorned dress',bomb:'The blast',ally:'Your new friend',storm:'Lightning',toy:'A toy block'};
 const SAY={stun:k=>`${The(k)} sees little stars and is stunned for 2 turns.`,rage:n=>`Battle broom: your broom now hits ${n} harder.`,spread:k=>`The fire jumps to ${the(k)}.`,shield:()=>'Your magic shield takes the hit. No damage.',guard:()=>'A magic shield surrounds you. It stops the next hit.',ignite:k=>`${The(k)} is on fire and not happy about it.`,trade:k=>`Cruel trade: you and ${the(k)} swap places.`,loyal:n=>`Whiskers feels appreciated. He stays brave for ${n} turns.`,feral:()=>'Whiskers runs off into the dark to be wild for a few turns.',melt:([k,c])=>`${The(k)} falls into the lava. Bloop. You get ${pl(c,'coin')}.`,soak:k=>`${The(k)} lands in the water and is stunned for 2 turns.`,douse:()=>'The water puts the magic fire out. You are unharmed, and very clean.',fuse:()=>'A bomb is lit! It explodes after your next move. Get off the red tiles!',boom:()=>'The bomb explodes!',kickbomb:()=>'You knock the bomb away with your broom. Witches do not do this in the brochure.',fizzle:()=>'The bomb lands in the water and goes out, embarrassed.',purr:()=>'Whiskers purrs in his sleep and heals you for 1.',loot:n=>`Whiskers brought you ${pl(n,'coin')}. Do not ask.`,lootpot:()=>'Whiskers also stole a potion for you.',
 hit:o=>`${SRC[o.src]} hits ${the(o.k)} for <b>${o.n}</b>`+(o.armour?' (armour blocked 1)':'')+(o.left?`, ${o.left} health left.`:'.'),kill:([k,c])=>`${The(k)} is defeated. You get ${pl(c,'coin')}.`,
 bones:()=>'The skeleton falls apart, but it will get up again in 4 turns. Step on the bones to stop it.',ward:()=>'Your amulet blocks the blow completely.',ouch:([k,n])=>`${The(k)} hits you for <b>${n}</b>.`,spell:([k,n])=>`You stood on a red tile: ${the(k)} hits you for <b>${n}</b>.`,aim:([k,n])=>`${The(k)} takes aim. Red tiles will be hit next turn for ${n}. Step off them!`,
@@ -205,7 +220,7 @@ raise:()=>'King Rattlebones claps twice. Two skeletons get up to help him.',patc
 // short words that pop up on the board: text, p = over the witch, c = over the cat
 const POP={guard:['Shield!','p'],shield:['Blocked!','p'],trade:['Trick swap!','p'],rage:['+1 broom','p'],purr:['Purr','c'],douse:['Safe!','p'],fire:['Flame!','p'],swap:['Swap!','p'],nip:['Catnip!','c'],nap:['Nap time','c'],sulk:['Hmph!','c'],fish:['Brave!','c'],web:['Webbed!','p'],ward:['Blocked!','p'],catback:['Meow','c'],potion:['+1 potion','p'],locked:['Locked','p'],rewind:['Tick tock','p'],cocoa:['Slurp','p'],globe:['Brrr!','p'],love:['Aww','p'],turnip:['Poof!','p'],eat:['Crunch','p'],page:['New magic!','p'],found:['Ooh!','p'],sockweb:['Nope','p'],bell:['Jingle','c']};
 Object.assign(POP,{steal:['Thief!','p'],sockback:['+coins','p'],potoff:['Clang!','p'],flip:['Flip!','p'],shy:['Eep!','p'],candle:['Light!','p'],boxpop:['Boo!','p'],boxfish:['Fish!','c'],storm:['Rumble','p'],tick:['Tick!','p'],snack:['Yum','p'],cats:['Meow?','c']});
-const ITEM={gold_coins:'Coins. You keep them after death.',wooden_chest:'A chest full of coins.',health_potion:'A potion. Adds one to your bag.',fish:'A fish. Walk over it to feed Whiskers: he becomes brave for 15 turns.',turnip:'A turnip. It used to be someone. Heals 2.',charm_page:'A glowing page. Teaches you a random charm.',hex_page:'A page that whispers. Teaches you a random hex.',diary:'A page of the Family Grimoire. Grimble dropped it.',snack:'A snack. Walk over it to heal 2.'};
+const ITEM={gold_coins:'Coins. You keep them after death.',wooden_chest:'A chest full of coins.',health_potion:'A potion. Adds one to your bag.',fish:'A fish. Walk over it to feed Whiskers: he becomes brave for 15 turns.',turnip:'A turnip. It used to be someone. Heals 2.',charm_page:'A glowing page. Teaches you a random charm.',hex_page:'A page that whispers. Teaches you a random hex.',diary:'A page of the Family Grimoire. Grimble dropped it.',snack:'A snack. Walk over it to heal 2.',late_book:'An overdue library book. Bring it to Mrs. Hoot.'};
 // [icon, name, what it does, a remark]. One thing to wear and one thing to use at a time.
 const T={socks:['socks','Nana\'s wool socks','Spider webs no longer make you lose a turn','Itchy. Unstoppable.'],
 boots:['boots','Duck boots','You can walk on water, where nobody can follow and magic fire cannot hurt you','They quack a little. This is considered a feature.'],
@@ -223,18 +238,18 @@ turnip:['twand','Turnip wand','Turns the nearest ordinary monster within 5 tiles
 // furniture for the solid blocks, the thing you break (box), and what bombs look like
 const RM={
 pantry:{n:'Nana\'s Jam Pantry',i:'Shelves of jam jars as far as you can see. Some of the jars are looking at you. Jars break when you walk into them.',f:'stone_floor',a:'cracked_stone_floor',w:'wall_orange_brick',h:[330,.6,0],props:['barrel','crate','barrel','crate','sack'],box:'jam_jar'},
-socks:{n:'The Lost Socks Department',i:'Every sock that ever vanished in the wash ends up here. Some of them have found new owners. The owners are goblins.',f:'tile_stone',a:'stone_floor',w:'brick_wall',h:[215,.5,0],props:['sack','crate','barrel','sack','crate'],box:'sack'},
-playroom:{n:'The Forgotten Playroom',i:'Old toys with Mama\'s and Nana\'s names on them. One of the toy boxes is humming.',f:'tile_stone',a:'cracked_stone_floor',w:'wall_orange_brick',h:[45,.35,.05],props:['crate','bookshelf','barrel','crate','banner'],box:'golden_chest'},
+socks:{n:'The Lost Socks Department',i:'Every sock that ever vanished in the wash ends up here. Some of them have found new owners. The owners are goblins. Two laundry chutes are joined under the floor.',f:'tile_stone',a:'stone_floor',w:'brick_wall',h:[215,.5,0],props:['sack','crate','barrel','sack','crate'],box:'sack'},
+playroom:{n:'The Forgotten Playroom',i:'Old toys with Mama\'s and Nana\'s names on them. Walk into the letter blocks to push them about. One of the toy boxes is humming.',f:'tile_stone',a:'cracked_stone_floor',w:'wall_orange_brick',h:[45,.35,.05],props:['crate','bookshelf','barrel','crate','banner'],box:'golden_chest'},
 mushrooms:{n:'Nana\'s Mushroom Nursery',i:'The mushrooms here are taller than you. Some glow, some sneeze. The glowing ones heal.',f:'tile_mossy_floor',a:'tile_stone',w:'wall_mossy_brick',h:[150,.9,0],props:['cauldron','barrel','alchemy_table','crate','barrel']},
-garden:{n:'The Hungry Garden',i:'Nana\'s plants have developed an appetite. Something in the corner just burped.',f:'tile_mossy_floor',a:'stone_floor',w:'wall_mossy_brick',h:[100,1.1,0],props:['barrel','crate','cauldron','barrel','sack']},
-bath:{n:'The Frog Bathhouse',i:'An old bathroom full of steam. The frogs left a note: “Back in five minutes. Do not touch the towels.”',f:'tile_stone',a:'tile_grate',w:'brick_wall',h:[180,.7,.05],props:['barrel','crate','barrel','cauldron','crate']},
-library:{n:'The Overdue Library',i:'Every book Nana forgot to return is down here, and they have been counting the days. Book piles break open.',f:'stone_floor',a:'cracked_stone_floor',w:'wall_red_brick',h:[20,.5,0],props:['bookshelf','bookshelf','candelabra','bookshelf','alchemy_table'],box:'spellbook'},
+garden:{n:'The Hungry Garden',i:'Nana\'s plants have developed an appetite. Something in the corner just burped. Hedgehogs live here: every other turn they curl up.',f:'tile_mossy_floor',a:'stone_floor',w:'wall_mossy_brick',h:[100,1.1,0],props:['barrel','crate','cauldron','barrel','sack']},
+bath:{n:'The Frog Bathhouse',i:'An old bathroom full of steam and spilt soap. The frogs left a note: “Back in five minutes. Do not touch the towels.” Soap is slippery.',f:'tile_stone',a:'tile_grate',w:'brick_wall',h:[180,.7,.05],props:['barrel','crate','barrel','cauldron','crate']},
+library:{n:'The Overdue Library',i:'Every book Nana forgot to return is down here, and they have been counting the days. Mrs. Hoot, the librarian, is missing one of them. Book piles break open.',f:'stone_floor',a:'cracked_stone_floor',w:'wall_red_brick',h:[20,.5,0],props:['bookshelf','bookshelf','candelabra','bookshelf','alchemy_table'],box:'spellbook'},
 clocks:{n:'The Clockwork Closet',i:'Hundreds of broken clocks, all ticking at different speeds. Every sixth turn they agree, and everything stops.',f:'tile_cracked',a:'tile_stone',w:'wall_orange_brick',h:[35,.4,0],props:['crate','candelabra','barrel','crate','bookshelf']},
 mirrors:{n:'The Hall of Silly Reflections',i:'Mirrors everywhere. One of your reflections waves a little too late. It copies your steps, left to right.',f:'tile_stone',a:'stone_floor',w:'brick_wall',h:[260,.4,.08],props:['candelabra','crate','banner','candelabra','barrel']},
 lab:{n:'Mama\'s Old Potion Laboratory',i:'A sign on the door: MAMA\'S LAB. KEEP OUT. THIS MEANS YOU, NANA. The handwriting is about nine years old.',f:'tile_cracked',a:'tile_stone',w:'wall_mossy_brick',h:[290,.6,0],props:['alchemy_table','cauldron','alchemy_table','barrel','bookshelf'],box:'magic_potion',bomb:'poison_potion'},
-bakery:{n:'The Unfinished Bakery',i:'It smells wonderful. The cupcakes have formed a union. Mind the hot trays.',f:'stone_floor',a:'cracked_stone_floor',w:'wall_orange_brick',h:[28,.8,.04],props:['barrel','cauldron','crate','barrel','sack'],lava:'Hot tray'},
+bakery:{n:'The Unfinished Bakery',i:'It smells wonderful. The cupcakes have formed a union. Mind the hot trays: the conveyor belts carry whoever stands still towards them.',f:'stone_floor',a:'cracked_stone_floor',w:'wall_orange_brick',h:[28,.8,.04],props:['barrel','cauldron','crate','barrel','sack'],lava:'Hot tray'},
 weather:{n:'The Weather Cupboard',i:'Nana keeps weather in bottles for later. Someone has taken the corks out. Every fourth turn, lightning.',f:'tile_stone',a:'tile_grate',w:'brick_wall',h:[205,.3,-.05],props:['barrel','crate','barrel','crate','alchemy_table']},
-candles:{n:'The Cave of a Thousand Candles',i:'It is very dark. Each candle holds a family memory. Walk into one to light it.',f:'cracked_stone_floor',a:'stone_floor',w:'brick_wall',h:[30,.5,-.1],props:['candelabra','crate','barrel','candelabra','crate'],box:'candle'},
+candles:{n:'The Cave of a Thousand Candles',i:'It is very dark. Each candle holds a family memory. Walk into one to light it. Somebody is knitting in the dark.',f:'cracked_stone_floor',a:'stone_floor',w:'brick_wall',h:[30,.5,-.1],props:['candelabra','crate','barrel','candelabra','crate'],box:'candle'},
 moon:{n:'The Moon\'s Bedroom',i:'Shh. The moon sleeps here while the sun is out. Moonbeams on the floor heal you.',f:'tile_stone',a:'stone_floor',w:'wall_red_brick',h:[235,.6,-.05],props:['bed','candelabra','bookshelf','bed','crate']},
 cats:{n:'The Secret Kingdom of Cats',i:'A whole kingdom, known only to cats. A sign says: NO DOGS. NO BATHS. FISH ON FRIDAYS.',f:'tile_stone',a:'stone_floor',w:'wall_orange_brick',h:[45,.9,.05],props:['barrel','sack','banner','crate','barrel']},
 sticky:{n:'The Sticky Kingdom',i:'A whole kingdom made of jam. The throne is wobbling.',f:'stone_floor',a:'cracked_stone_floor',w:'wall_mossy_brick',h:[300,.8,0],props:['barrel','crate','barrel','crate','barrel']},
@@ -308,6 +323,26 @@ const DEATH=['A ring of green sparks, a puff of cat hair, and you are back in th
 
 // The first descent teaches one thing at a time, in the tip box: one tip about every 7 turns on floor 1.
 // Players who had progress before these tips existed skip them; a new player sees all four, even after a defeat.
+Object.assign(SAY,{slide:()=>'Whee! You slide across the soap.',chute:()=>'Whoosh! Down one laundry chute and out of the other.',
+chutefoe:k=>`${The(k)} tumbles down a laundry chute and pops out of the other one.`,bonk:k=>`Bonk! The toy block topples onto ${the(k)}.`,
+bridge:()=>'Plop. The toy block fills the hole, and now it is floor.',topple:()=>'The toy block cannot move, so it topples over and falls apart.',
+prickly:()=>'The hedgehog is curled up in a prickly ball: no damage. Hit it when it uncurls.',
+goldmouse:()=>'A golden mouse peeks out of a hole! Catch it within 10 turns, before it runs home.',goldaway:()=>'The golden mouse slips back into its hole. Maybe next time.',
+goldcaught:([k,c])=>`You catch the golden mouse! It pays ${pl(c,'coin')} to be let go, and you let it go.`,
+latebook:()=>'You pick up a very overdue library book. Mrs. Hoot will want it back.',
+owlask:()=>'“Hoo. One of my books is very overdue,” says Mrs. Hoot. “Bring it back and I will lend you something better.”',
+owlthanks:()=>'“Only sixty years late. Hoo.” Mrs. Hoot stamps the book and hands you a page from the back shelf.',owlbye:()=>'“Shh,” says Mrs. Hoot, and goes back to her stamping.',
+agathaask:n=>`“Too dark to knit, dear,” says Great-Grandma Agatha. “Light ${n===1?'one more candle':n+' more candles'} for me?”`,
+agathathanks:()=>'“Much better.” Great-Grandma Agatha’s needles click, and she hands you something she has just knitted.',agathabye:()=>'“Off you go, dear. Wrap up warm.”'});
+Object.assign(POP,{slide:['Whee!','p'],chute:['Whoosh!','p'],bonk:['Bonk!','p'],bridge:['Plop!','p'],prickly:['Prickly!','p'],latebook:['A book!','p'],owlthanks:['Hoo!','p'],agathathanks:['Knitted!','p']});
+Object.assign(TIP,{soap:'Soap is slippery: step on it and you slide to the far side, unless something lying there stops you. Monsters knocked onto it slide too.',
+chute:'The two laundry chutes are joined: step into one and you come out of the other. Monsters knocked into one go too.',
+belt:'Conveyor belts carry whoever stands still on them one tile every turn, the way the arrows point. Walking across is fine. Monsters ride too, even into the hot trays.',
+toy:'Walk into a toy block to push it. It fills lava or water, bonks a monster for 3, and topples over if it cannot move.',
+owl:'Mrs. Hoot, the librarian, lives here. Walk into her to talk. Her overdue book is lying somewhere on this floor.',
+agatha:'Great-Grandma Agatha lives here. Walk into her to talk. She would like a little more light.',
+hedgehog:'Hedgehogs curl up every other turn, and then nothing hurts them. Hit them when they uncurl. Catnip still knocks them back.',
+goldmouse:'Golden mice never fight. They run, and they go home after 10 turns. Whiskers loves chasing them.'});
 Object.assign(TIP,{t_move:'Walk with the arrow keys or WASD; on a phone, tap the board next to Elisabeth. Walk into a monster to hit it with your broom.',
   t_cat:'Whiskers moves and fights by himself. The little icon over his head shows what he is up to.',
   t_spell:'Keys 1, 2 and 3 cast your spells: Flame, Swap and Catnip. After casting, a spell needs a few turns to recharge.',
@@ -338,6 +373,23 @@ const hopOf=(e,p)=>calm?0:Math.sin(Math.PI*Math.min(1,Math.abs(e.x-p.x)+Math.abs
 const rlook=()=>RM[G.room]||RM.pantry;
 const rtile=n=>{const r=rlook();if(!r.h)return null;const [hh,ss,ll]=r.h;return tint('r'+G.room+n,n,(h,s,l)=>[hh,Math.min(1,s*ss+.1*ss),Math.max(0,Math.min(1,l+ll))])};
 const tile=(n,x,y)=>spr(n,x,y,{img:rtile(n)});
+// walls are drawn darker than the floor and raised: a light top edge, a dark front and a shadow on the floor below
+const wtile=n=>{const r=rlook();const [hh,ss,ll]=r.h||[0,1,0];return tint('rw'+G.room+n,n,(h,s,l)=>[r.h?hh:h,Math.min(1,s*ss*.9),Math.max(0,Math.min(1,l+ll-.13))])};
+const isW=(x,y)=>x<1||y<1||x>9||y>9||G.block[y][x]===1;
+function walls(){for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(!isW(x,y))continue;const X=x*S,Y=y*S;
+  if(y<10&&!isW(x,y+1)){g.fillStyle='rgba(16,6,20,.55)';g.fillRect(X,Y+S-13,S,13);g.fillStyle='rgba(16,6,20,.34)';g.fillRect(X,Y+S,S,7);g.fillStyle='rgba(16,6,20,.16)';g.fillRect(X,Y+S+7,S,7)}
+  if(y>0&&!isW(x,y-1)){g.fillStyle='rgba(255,236,210,.24)';g.fillRect(X,Y,S,4)}
+  if(x>0&&!isW(x-1,y)){g.fillStyle='rgba(16,6,20,.5)';g.fillRect(X,Y,3,S)}
+  if(x<10&&!isW(x+1,y)){g.fillStyle='rgba(16,6,20,.5)';g.fillRect(X+S-3,Y,3,S)}}}
+// soap, laundry chutes and conveyor belts are painted over the floor
+function special(z,x,y,now){const X=x*S,Y=y*S,t=calm?0:now;
+  if(z==='soap'){g.fillStyle='rgba(196,236,255,.62)';g.beginPath();g.roundRect(X+3,Y+3,S-6,S-6,12);g.fill();g.fillStyle='rgba(255,255,255,.9)';
+    for(const [a,b,r] of [[16,18,5],[40,14,3],[46,40,6],[22,44,3],[32,30,2]]){g.beginPath();g.arc(X+a,Y+b+Math.sin(t/500+a+x)*1.5,r,0,7);g.fill()}g.fillStyle='rgba(255,255,255,.5)';g.fillRect(X+10,Y+52,30,3)}
+  else if(z==='chute'){g.fillStyle='#120818';g.beginPath();g.arc(X+32,Y+34,23,0,7);g.fill();g.strokeStyle='#d9a84a';g.lineWidth=5;g.stroke();g.strokeStyle='#7a5a9a';g.lineWidth=3;
+    for(let i=0;i<3;i++){g.beginPath();g.arc(X+32,Y+34,7+i*5,t/300+i*2,t/300+i*2+2.2);g.stroke()}}
+  else if(z.startsWith('belt')){const d=+z[4],dx=[0,1,0,-1][d],dy=[-1,0,1,0][d];g.fillStyle='#3a3046';g.fillRect(X,Y+8,S,S-16);g.fillStyle='#e0a030';g.fillRect(X,Y+8,S,3);g.fillRect(X,Y+S-11,S,3);
+    g.save();g.beginPath();g.rect(X,Y+11,S,S-22);g.clip();g.strokeStyle='#bfb0d0';g.lineWidth=4;const o=(t/12)%24;
+    for(let i=-1;i<4;i++){const c=X+32+dx*(i*24-36+o),r=Y+32+dy*(i*24-36+o);g.beginPath();if(dx){g.moveTo(c-6*dx,r-9);g.lineTo(c+4*dx,r);g.lineTo(c-6*dx,r+9)}else{g.moveTo(c-9,r-6*dy);g.lineTo(c,r+4*dy);g.lineTo(c+9,r-6*dy)}g.stroke()}g.restore()}}
 const DARK=()=>roomOf(G).rule==='dark';
 function draw(now=performance.now()){
   if('textRendering' in g)g.textRendering='optimizeSpeed'; // no fi/fl ligatures in the pixel font
@@ -346,10 +398,17 @@ function draw(now=performance.now()){
   if(shake>0&&!calm){g.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);shake*=.85;if(shake<.5)shake=0}
   const r=rlook(),a=r.f,b=r.a,w=r.w,hz=k=>k==='lava'&&G.room==='bakery'?tint('tray','tile_lava',(h,s,l)=>[28,s*.8,l*.9]):null;
   for(let y=0;y<H;y++)for(let x=0;x<W;x++){const edge=x<1||y<1||x>9||y>9,v=edge?1:G.block[y][x],z=!edge&&G.haz[y][x];
-    if(v===1)tile(w,x,y);else if(z&&z!=='jam')spr('tile_'+z,x,y,{img:hz(z)});else tile((x*7+y*5+G.floor)%9===0?b:a,x,y);
+    if(v===1)spr(w,x,y,{img:wtile(w)});else if(z==='lava'||z==='water')spr('tile_'+z,x,y,{img:hz(z)});else{tile(a,x,y);if((x*7+y*5+G.floor)%9===0)spr(b,x,y,{img:rtile(b),a:.4});if(z&&z!=='jam')special(z,x,y,now)} // the second floor tile only shows through, so it never looks like rubble in the way
     if(z==='jam'){g.fillStyle='#7a1f5cc8';g.beginPath();g.roundRect(x*S+5,y*S+7,S-10,S-12,14);g.fill();g.fillStyle='#b23c86';g.fillRect(x*S+14,y*S+16,10,6);g.fillRect(x*S+40,y*S+34,6,6);g.fillStyle='#f2a0d0';g.fillRect(x*S+16,y*S+16,4,3)}
-    if(v>1)spr(r.props[v-2],x,y)}
-  for(const o of G.boxes||[]){if(r.box==='candle'){if(o.lit){const q=g.createRadialGradient(o.x*S+32,o.y*S+20,4,o.x*S+32,o.y*S+20,110);q.addColorStop(0,'#ffc46a55');q.addColorStop(1,'#ffc46a00');g.fillStyle=q;g.fillRect(o.x*S-90,o.y*S-90,244,244)}spr('candle',o.x,o.y,{img:o.lit?null:tint('unlit','candle',(h,s,l)=>[h,s*.15,l*.6])})}else spr(r.box||'barrel',o.x,o.y)}
+    if(v>1){shadow(x,y,.36,.4);spr(r.props[v-2],x,y)}}
+  walls();
+  // the tile under the mouse gets a frame when you could stand there
+  if(hov&&!screen&&!aim&&!isW(hov.x,hov.y)){const {x,y}=hov;if(!boxAt(G,x,y)&&!bombAt(G,x,y)&&!toyAt(G,x,y)&&!npcAt(G,x,y)&&!(lava(G,x,y)&&!has(G,'slippers'))&&!(water(G,x,y)&&!has(G,'boots'))){g.strokeStyle='rgba(255,244,216,.75)';g.lineWidth=3;g.strokeRect(x*S+4,y*S+4,S-8,S-8)}}
+  for(const o of G.toys||[]){shadow(o.x,o.y,.34,.4);spr('toy_block',o.x,o.y,{img:o.id%3?tint('toy'+o.id%3,'toy_block',(h,s,l)=>[(h+[0,130,210][o.id%3])%360,s,l]):null})}
+  if(G.npc){const n=G.npc,f=FOLK[n.k],bob=calm?0:Math.sin(now/400)*.05;shadow(n.x,n.y,.3,.3);spr(f[0],n.x,n.y+(n.k==='agatha'?bob-.08:0),{...breathe(now,7,1),a:n.k==='agatha'?.88:1,flip:G.p.x<n.x});
+    if(!n.done){g.fillStyle='#fff4d8';g.strokeStyle='#1a1024';g.lineWidth=3;g.beginPath();g.arc(n.x*S+50,n.y*S+2,12,0,7);g.fill();g.stroke();g.fillStyle='#1a1024';g.font='600 20px "Pixelify Sans",monospace';g.textAlign='center';g.fillText('?',n.x*S+50,n.y*S+9);g.textAlign='left'}
+    else spr('heart',n.x+.35,n.y-.6,{s:.7})}
+  for(const o of G.boxes||[]){if(r.box!=='candle')shadow(o.x,o.y,.32,.34);if(r.box==='candle'){if(o.lit){const q=g.createRadialGradient(o.x*S+32,o.y*S+20,4,o.x*S+32,o.y*S+20,110);q.addColorStop(0,'#ffc46a55');q.addColorStop(1,'#ffc46a00');g.fillStyle=q;g.fillRect(o.x*S-90,o.y*S-90,244,244)}spr('candle',o.x,o.y,{img:o.lit?null:tint('unlit','candle',(h,s,l)=>[h,s*.15,l*.6])})}else spr(r.box||'barrel',o.x,o.y)}
   // a torch-lit room: darker towards the edges
   const P=pos[1]||G.p,l=g.createRadialGradient(P.x*S+32,P.y*S+32,120,P.x*S+32,P.y*S+32,620);l.addColorStop(0,'#ffb75e2e');l.addColorStop(.45,'#ff9a4a14');l.addColorStop(1,'#1e0b1e8c');
   for(const [x,y,n] of [[2,0,'banner'],[8,0,'banner'],[0,5,'candle'],[10,5,'candle']])spr(n,x,y);
@@ -366,9 +425,9 @@ function draw(now=performance.now()){
     if(aim==='item'&&(G.active==='letter'||G.active==='turnip')){const v=victim(G);if(v){ln(G.p,v);ring(v,'#ffd27a')}}
     if(aim==='item'&&G.active==='globe')targets(G,G.p,9).forEach(v=>ring(v,'#9fe3ff'));
     if(aim==='nip'){const q=nipSpot(G);if(q){if(!G.cat.away)ln(G.cat,q.e);ring(q.e,'#ffd27a');if(!FOES[q.e.k].boss){const n={x:q.e.x+q.dx*(q.into?1.4:1),y:q.e.y+q.dy*(q.into?1.4:1)};g.save();g.translate(n.x*S+32,n.y*S+32);g.rotate(Math.atan2(q.dy,q.dx));g.fillStyle=q.into?'#ff7a3c':'#ffd27a';g.strokeStyle='#1a1024';g.lineWidth=4;g.beginPath();g.moveTo(20,0);g.lineTo(-8,-18);g.lineTo(-8,18);g.closePath();g.stroke();g.fill();g.restore()}}}}
-  for(const o of G.items){const y=o.y+(calm?0:Math.sin(now/300+o.x)*.03),big=o.k==='trinket'||/page|diary/.test(o.k);
+  for(const o of G.items){const y=o.y+(calm?0:Math.sin(now/300+o.x)*.03),big=o.k==='trinket'||/page|diary|book/.test(o.k);
     if(big){g.fillStyle=o.k==='hex_page'?'rgba(255,84,112,.3)':'rgba(255,221,130,.32)';g.beginPath();g.arc(o.x*S+32,o.y*S+38,26+(calm?0:3*Math.sin(now/350)),0,7);g.fill()}
-    if(o.k==='trinket')spr(T[o.t][0],o.x,y);else if(o.k==='charm_page')spr('spellbook',o.x,y,{img:tint('pg+','spellbook',(h,s,l)=>h>250&&h<330?[42,.85,Math.min(.85,l+.22)]:null)});else if(o.k==='hex_page')spr('cursed_book',o.x,y,{img:tint('pg-','cursed_book',(h,s,l)=>h>250&&h<330?[350,.8,l]:null)});else spr(o.k==='diary'?'grimoire':o.k==='snack'?SNACK[G.room]||'healing':o.k,o.x,y)}
+    if(o.k==='trinket')spr(T[o.t][0],o.x,y);else if(o.k==='charm_page')spr('spellbook',o.x,y,{img:tint('pg+','spellbook',(h,s,l)=>h>250&&h<330?[42,.85,Math.min(.85,l+.22)]:null)});else if(o.k==='hex_page')spr('cursed_book',o.x,y,{img:tint('pg-','cursed_book',(h,s,l)=>h>250&&h<330?[350,.8,l]:null)});else if(o.k==='late_book')spr('spellbook',o.x,y,{img:LATE()});else spr(o.k==='diary'?'grimoire':o.k==='snack'?SNACK[G.room]||'healing':o.k,o.x,y)}
   for(let y=1;y<10;y++)for(let x=1;x<10;x++)if(G.haz[y][x]==='lava'){g.fillStyle=`rgba(255,170,40,${calm?.18:.14+.1*Math.sin(now/400+x*2+y)})`;g.fillRect(x*S,y*S,S,S)}
   for(const o of G.bombs)spr(rlook().bomb||'bomb',x0(o,now),o.y,{s:o.lit&&!calm?1.05+.1*Math.sin(now/60):1});
   const all=[...G.foes,{...G.p,me:1},...(G.cat.away?[]:[{...G.cat,cat:1}])];
@@ -381,14 +440,15 @@ function draw(now=performance.now()){
     if(!e.down&&!e.asleep)shadow(x,air,e.cat?.26:FOES[e.k]&&FOES[e.k].boss?.46:FOES[e.k]&&FOES[e.k].small?.22:.3,.32-hop*.8);
     const br=breathe(now,e.id,FOES[e.k]&&FOES[e.k].still);
     const hurtNow=flash[e.id]&&now-flash[e.id]<170; if(hurtNow)g.filter='brightness(2.2)';
-    if(e.me){const n=flash[1]&&now-flash[1]<320?'elis_hurt':busy==='cast'?'elis_cast_s':busy==='broom'?'elis_broom':'elis_walk';if(G.shield){g.strokeStyle='#8fe0ff';g.lineWidth=3;g.beginPath();g.arc(x*S+32,y*S+36,36,0,7);g.stroke()}spr(n,x,y,{...br,flip:e.face<0,img:witchLook(n)})}
+    if(e.me){const n=flash[1]&&now-flash[1]<320?'elis_hurt':busy==='cast'?'elis_cast_s':busy==='broom'?'elis_broom':'elis_walk';if(G.shield){g.strokeStyle='#8fe0ff';g.lineWidth=3;g.beginPath();g.arc(x*S+32,y*S+36,36,0,7);g.stroke()}spr(n,x,y,{...br,flip:e.face<0,img:witchLook(n)});if(G.book)spr('spellbook',x+.3,y-.55,{s:.6,img:LATE()})}
     else if(e.cat){const n=leap>now?'cat_leap':e.plan==='sleep'?'cat_sleeping':e.plan==='hide'?'cat_angry':'cat_walk';spr(n,x,y,{...(e.plan==='sleep'?breathe(now,e.id,1):{}),img:catLook(n),flip:e.face<0});
       if(e.plan==='sleep'){g.fillStyle='#fff';g.font='600 20px "Pixelify Sans",monospace';g.fillText(L.zzz,x*S+34,y*S+20)}
       else if(e.plan!=='follow')spr(e.plan==='hunt'?'sword':'shield',x+.28,y-.42,{s:.8});
       if(e.fed)spr('fish',x-.3,y-.45,{s:.7})}
     else if(e.down)spr('skeleton_bones',x,y);
     else if(e.asleep){spr('mimic_book',x,y,{s:.8});if(G.passive==='glasses')spr('skull',x+.3,y-.45,{s:.8})}
-    else{const n=frame(e);spr(n,x,y,{...br,flip:e.k==='mirror_witch'?G.p.x>e.x:G.p.x<e.x,s:e.k==='dust_puff'?.7:1,img:e.k==='mirror_witch'?tint('mirror','elis_walk',(h,s,l)=>[205,.45,Math.min(.92,l*.6+.4)]):null});
+    else{const n=frame(e);spr(n,x,y,{...br,flip:e.k==='mirror_witch'?G.p.x>e.x:G.p.x<e.x,s:e.k==='dust_puff'?.7:1,img:e.k==='mirror_witch'?tint('mirror','elis_walk',(h,s,l)=>[205,.45,Math.min(.92,l*.6+.4)]):e.k==='gold_mouse'?tint('goldm','mouse',(h,s,l)=>[46,.95,Math.min(.92,l*1.1+.12)]):null});
+      if(e.k==='gold_mouse'){spr('sparkle',x+.3+(calm?0:.05*Math.sin(now/150)),y-.4,{s:.55,a:.8});g.fillStyle='#ffd76a';g.font='600 18px "Pixelify Sans",monospace';g.fillText(10-(e.run||0)+'',x*S+4,y*S+10)}
       if(e.shy&&e.k==='towel_ghost'){g.fillStyle='#ffd1e0';g.font='600 18px "Pixelify Sans",monospace';g.fillText(L.eep,x*S+38,y*S+10)}
       if(e.loot){spr('gold_coins',x+.3,y-.5,{s:.6});g.fillStyle='#ffd76a';g.font='600 18px "Pixelify Sans",monospace';g.fillText(6-(e.run||0)+'',x*S+4,y*S+10)}
       if(e.ally)spr('heart',x,y-.75+(calm?0:.05*Math.sin(now/200)),{s:1});
@@ -400,7 +460,7 @@ function draw(now=performance.now()){
   // the candle cave is dark, except near you, near Whiskers and near lit candles; danger stays visible
   if(DARK()){const d=document.createElement('canvas');d.width=d.height=704;const q=d.getContext('2d');q.fillStyle='rgba(10,4,16,.8)';q.fillRect(0,0,704,704);q.globalCompositeOperation='destination-out';
     const hole=(x,y,r)=>{const z=q.createRadialGradient(x*S+32,y*S+32,r*.35,x*S+32,y*S+32,r);z.addColorStop(0,'#000');z.addColorStop(1,'#0000');q.fillStyle=z;q.fillRect(0,0,704,704)};
-    hole(P.x,P.y,190);if(!G.cat.away)hole((pos[2]||G.cat).x,(pos[2]||G.cat).y,90);for(const o of G.boxes||[])hole(o.x,o.y,o.lit?170:46);if(G.stairs)hole(G.stairs.x,G.stairs.y,50);g.drawImage(d,0,0);
+    hole(P.x,P.y,190);if(!G.cat.away)hole((pos[2]||G.cat).x,(pos[2]||G.cat).y,90);for(const o of G.boxes||[])hole(o.x,o.y,o.lit?170:46);if(G.stairs)hole(G.stairs.x,G.stairs.y,50);if(G.npc)hole(G.npc.x,G.npc.y,70);g.drawImage(d,0,0);
     for(const m of G.marks){g.strokeStyle='#ff8d7a';g.lineWidth=3;g.strokeRect(m.x*S+5,m.y*S+5,S-10,S-10)}}
   if(G.room==='moon'){g.fillStyle='rgba(60,80,160,.16)';g.fillRect(0,0,704,704)}
   // a big health bar for the boss, on the top wall
@@ -413,9 +473,10 @@ function draw(now=performance.now()){
     if(f.n!==undefined){const nt=f.c==='name';g.font=`600 ${nt?Math.min(50,1150/f.n.length):30}px "Pixelify Sans",monospace`;g.textAlign='center';if(nt)g.globalAlpha=Math.min(1,3*(1-t));const X=f.x*S+32,Y=f.y*S+16-(nt?0:t*30);g.lineWidth=6;g.strokeStyle='#1a1024';g.strokeText(f.n,X,Y);g.fillStyle=f.c==='me'?'#ff7d7d':f.c==='heal'?'#a9ec67':'#fff0c9';g.fillText(f.n,X,Y);g.textAlign='left';g.globalAlpha=1}
     else{let x=f.x,y=f.y;if(f.from){x=f.from[0]+(f.x-f.from[0])*Math.min(1,t*1.6);y=f.from[1]+(f.y-f.from[1])*Math.min(1,t*1.6)}spr(f.k,x,y-.2,{a:1-t*t,s:1+t*.5,img:f.img})}}
 }
+const LATE=()=>tint('late','spellbook',(h,s,l)=>h>250&&h<330?[150,.55,l]:null);
 const SNACK={mushrooms:'healing',bakery:'teapot',moon:'sparkle',cats:'fish'};
 const frame=e=>{const k=sk(e.k);if(e.k==='pot_crab')return e.flip?'pot_crab_act':k;if(e.k==='snapdragon'&&F.snapdragon_act)return Math.abs(G.p.x-e.x)+Math.abs(G.p.y-e.y)<=2?'snapdragon_act':k; // jaws open as a warning one step before it can bite
-  return (e.act||e.shy||e.loot)&&F[k+'_act']?k+'_act':k};
+  return (e.act||e.shy||e.loot||e.curl)&&F[k+'_act']?k+'_act':k};
 let leap=0;
 const x0=(o,now)=>o.lit&&!calm?o.x+.03*Math.sin(now/25):o.x;
 const loop=n=>{draw(n);requestAnimationFrame(loop)};
@@ -596,7 +657,7 @@ function record(){
   if(G.state==='play'&&--chatIn<=0&&!l.length){const a=G.hp<=G.max*.35&&Math.random()<.7?LOWCHAT:CHAT;hist.unshift([`<span class="chat">${a[Math.floor(Math.random()*a.length)]}</span>`]);quiet=0;chatIn=9+Math.floor(Math.random()*9)}
   tut(); // the first descent's basics come before everything else
   const on=k=>G.haz.some(l=>l.includes(k))?k:'';
-  const k=[...G.log.map(e=>e[0]),...(tip?[]:[G.bombs.length?'bomb':'',(G.boxes||[]).length&&roomOf(G).rule!=='dark'?'box':'',on('lava'),on('water'),on('jam')]),G.cat.away?'':G.cat.plan].find(k=>TIP[k]&&!meta.tips[k]);if(k&&!(tip&&tip.k.startsWith('t_'))){meta.tips[k]=1;tip={k,n:6}}
+  const k=[...G.log.map(e=>e[0]),...(tip?[]:[G.bombs.length?'bomb':'',(G.boxes||[]).length&&roomOf(G).rule!=='dark'?'box':'',on('lava'),on('water'),on('jam'),on('soap'),on('chute'),G.haz.some(l=>l.some(z=>typeof z==='string'&&z.startsWith('belt')))?'belt':'',(G.toys||[]).length?'toy':'',G.npc?G.npc.k:'',G.foes.some(e=>e.k==='hedgehog')?'hedgehog':'']),G.cat.away?'':G.cat.plan].find(k=>TIP[k]&&!meta.tips[k]);if(k&&!(tip&&tip.k.startsWith('t_'))){meta.tips[k]=1;tip={k,n:6}}
 }
 function go(a){
   if(screen||!G||G.state!=='play')return;
@@ -633,8 +694,24 @@ ORDER.forEach(k=>{const el=$('#s-'+k);el.onclick=()=>go(k);el.onpointerenter=()=
 $('#help').onclick=()=>A.help();
 const LOOK=L.LOOK;$('#look').textContent=LOOK;
 cv.addEventListener('pointerleave',()=>$('#look').textContent=LOOK);
-cv.addEventListener('pointermove',e=>{if(!G||e.pointerType==='touch')return;const r=cv.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*W),y=Math.floor((e.clientY-r.top)/r.height*H),f=foeAt(G,x,y),b=G.foes.find(o=>o.down&&o.x===x&&o.y===y),it=G.items.find(o=>o.x===x&&o.y===y),m=G.marks.find(o=>o.x===x&&o.y===y);
-  $('#look').innerHTML=f?f.ally?L.lookAlly(f):f.asleep?L.lookBook:L.lookFoe(f):b?L.lookBones(b.down):catAt(G,x,y)?L.lookCat:bombAt(G,x,y)?bombAt(G,x,y).lit?L.lookLit:L.lookBomb:x===G.p.x&&y===G.p.y?`<b>${L.you}</b> ${broomText()}`:m?L.lookDanger(m):it?it.k==='trinket'?`<b>${T[it.t][1]}.</b> ${T[it.t][2]}.`:`<b>${ITEM[it.k]}</b>`:G.haz[y]&&G.haz[y][x]==='lava'?L.lookLava:G.haz[y]&&G.haz[y][x]==='water'?L.lookWater:x===G.stairs.x&&y===G.stairs.y?G.boss&&G.foes.length?L.lookLocked:L.lookStairs:LOOK});
+let hov=null;
+// what the tile under the mouse is, in words
+function lookAt(x,y){const f=foeAt(G,x,y),b=G.foes.find(o=>o.down&&o.x===x&&o.y===y),it=G.items.find(o=>o.x===x&&o.y===y),m=G.marks.find(o=>o.x===x&&o.y===y),z=G.haz[y]&&G.haz[y][x],v=isW(x,y)?1:G.block[y][x],bx=boxAt(G,x,y),bo=bombAt(G,x,y);
+  if(f)return f.ally?L.lookAlly(f):f.asleep?L.lookBook:f.curl?L.lookCurl(f):L.lookFoe(f);
+  if(b)return L.lookBones(b.down);if(catAt(G,x,y))return L.lookCat;if(npcAt(G,x,y))return L.lookNpc(G.npc);
+  if(bo)return bo.lit?L.lookLit:L.lookBomb;
+  if(x===G.p.x&&y===G.p.y)return `<b>${L.you}</b> ${broomText()}`+(G.book?' '+L.carryBook:'');
+  if(m)return L.lookDanger(m);
+  if(it)return it.k==='trinket'?`<b>${T[it.t][1]}.</b> ${T[it.t][2]}.`:`<b>${ITEM[it.k]}</b>`;
+  if(toyAt(G,x,y))return L.lookToy;if(bx)return DARK()?bx.lit?L.lookLitCandle:L.lookCandle:L.lookBox;
+  if(x===G.stairs.x&&y===G.stairs.y)return G.boss&&G.foes.length?L.lookLocked:L.lookStairs;
+  if(v===1)return L.lookWall;if(v>1)return L.lookProp;
+  if(z==='lava')return G.room==='bakery'?L.lookTray:L.lookLava;if(z==='water')return L.lookWater;if(z==='jam')return L.lookJam;if(z==='soap')return L.lookSoap;if(z==='chute')return L.lookChute;
+  if(beltAt(G,x,y)>=0)return L.lookBelt(beltAt(G,x,y));
+  return L.lookFloor}
+cv.addEventListener('pointermove',e=>{if(!G||e.pointerType==='touch')return;const r=cv.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*W),y=Math.floor((e.clientY-r.top)/r.height*H);
+  hov=x>=0&&y>=0&&x<W&&y<H?{x,y}:null;$('#look').innerHTML=hov&&G.state!=='idle'?lookAt(x,y):LOOK});
+cv.addEventListener('pointerleave',()=>{hov=null;$('#look').innerHTML=LOOK});
 $('#snd').onclick=()=>{sound=(sound+2)%3;music();save();hud()};
 $('#lang').onclick=()=>{save();try{localStorage.setItem('ww-lang',PLL?'en':'pl')}catch(e){}location.reload()};
 function start(){const b=meta.best;G=newRun(meta);meta.best=b;G.state='idle'}

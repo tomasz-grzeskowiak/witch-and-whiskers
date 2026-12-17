@@ -23,7 +23,7 @@ for (let seed = 1; seed <= 400; seed++) {
   for (let f = 1; f <= 9; f++) {
     if (f > 1) E.descend(G);
     ok(G.floor === f, 'floor count');
-    const d = E.field(G, G.p.x, G.p.y, true);
+    const d = E.reach(G); // on foot, counting soap slides and laundry chutes
     ok(d[G.stairs.y][G.stairs.x] < 99, `stairs reachable on floor ${f} (seed ${seed}, ${G.room})`);
     for (const o of G.boxes) ok(E.DIRS.some(([a, c]) => d[o.y + c][o.x + a] < 99), 'every jar can be reached');
     for (const e of G.foes) ok(d[e.y][e.x] < 99 || E.FOES[e.k].boss, 'monsters stand where they can be reached');
@@ -47,7 +47,7 @@ ok(seenRooms.size === 21, `all rooms come up across seeds (${seenRooms.size})`);
 {
   const G = E.newRun(E.newMeta(), seeded(3)); const old = E.pack(G); old.v = 3; delete old.rooms; delete old.room; old.foes = [{ id: 9, k: 'shadow_witch', x: 5, y: 4, hp: 50, max: 120, tm: 0 }]; old.floor = 9;
   const U = E.upgrade(E.unpack(G.meta, JSON.parse(JSON.stringify(old)), seeded(4)));
-  ok(U.v === 5 && U.daily === '' && U.rooms.length === 10 && U.foes[0].k === 'grimble' && U.room === 'heart', 'old save upgraded to rooms');
+  ok(U.v === 6 && U.daily === '' && Array.isArray(U.toys) && U.rooms.length === 10 && U.foes[0].k === 'grimble' && U.room === 'heart', 'old save upgraded to rooms');
 }
 // the Daily Cellar: the same for everybody on one day, whatever they did before and whatever they own
 {
@@ -77,6 +77,38 @@ ok(seenRooms.size === 21, `all rooms come up across seeds (${seenRooms.size})`);
   ok(end({ hearth: 2, hell: 1 }, 3) === 'wise', 'both: The Wise Witch');
   ok(end({ hearth: 2, hell: 1 }, 9) === 'family', 'both and all pages: A Family of Witches');
   ok(end({}, 9) === 'little', 'no magic at all counts as gentle');
+}
+// the room mechanics: soap, chutes, belts, toy blocks, the hedgehog and the friends who live in rooms
+{
+  const room = (k, seed) => { const G = E.newRun(E.newMeta(), seeded(seed)); G.rooms[2] = k; G.state = 'play'; E.descend(G); return G; };
+  const clear = G => { G.foes = []; G.items = []; G.toys = []; G.npc = null; G.boxes = []; G.bombs = []; G.block = G.block.map(r => r.map(() => 0)); G.haz = G.haz.map(r => r.map(() => 0)); G.cat.away = 1; G.marks = []; };
+  for (let seed = 1; seed <= 150; seed++) {
+    const S = room('socks', seed); ok(S.haz.flat().filter(z => z === 'chute').length === 2, `two laundry chutes (seed ${seed})`);
+    const Li = room('library', seed); ok(Li.npc && Li.npc.k === 'owl' && Li.items.some(o => o.k === 'late_book') && E.linked(Li), `the owl and her book, out of the way (seed ${seed})`);
+    const C = room('candles', seed); ok(C.npc && C.npc.k === 'agatha' && C.npc.need <= C.boxes.length && E.linked(C), `Great-Grandma Agatha, out of the way (seed ${seed})`);
+    const P = room('playroom', seed); ok(E.linked(P), `toy blocks leave the floor in one piece (seed ${seed})`);
+    const B = room('bakery', seed); ok(B.haz.flat().some(z => typeof z === 'string' && z.startsWith('belt')), `the bakery has belts (seed ${seed})`);
+  }
+  // soap: the witch slides to the far side
+  let G = room('bath', 2); clear(G); G.p.x = 2; G.p.y = 5; G.haz[5][3] = G.haz[5][4] = G.haz[5][5] = 'soap'; E.act(G, [1, 0]);
+  ok(G.p.x === 6 && G.p.y === 5, `soap carries you across (${G.p.x},${G.p.y})`);
+  // chutes: in one, out of the other
+  G = room('socks', 2); clear(G); G.p.x = 2; G.p.y = 8; G.haz[8][3] = 'chute'; G.haz[2][7] = 'chute'; E.act(G, [1, 0]);
+  ok(G.p.x === 7 && G.p.y === 2, 'a chute drops you out of the other one');
+  // toy blocks: pushed into lava they fill it, into a monster they bonk it
+  G = room('playroom', 2); clear(G); G.p.x = 2; G.p.y = 5; G.toys = [{ id: 90, x: 3, y: 5 }]; G.haz[5][4] = 'lava'; E.act(G, [1, 0]);
+  ok(!G.toys.length && G.haz[5][4] === 0, 'a toy block pushed into lava makes a floor');
+  G.toys = [{ id: 91, x: 3, y: 5 }]; E.act(G, [1, 0]); ok(G.toys.length === 1 && G.toys[0].x === 4, 'a toy block slides one tile');
+  G.foes = [{ id: 92, k: 'giant_rat', x: 5, y: 5, hp: 9, max: 9, tm: 0, stun: 5 }]; E.act(G, [1, 0]); E.act(G, [1, 0]); ok(!G.toys.length && G.foes[0].hp === 6, 'a toy block bonks a monster for 3');
+  // the hedgehog: nothing hurts it while it is curled up
+  G = room('garden', 2); clear(G); G.p.x = 2; G.p.y = 5; G.foes = [{ id: 93, k: 'hedgehog', x: 3, y: 5, hp: 4, max: 4, tm: 0, curl: true }];
+  G.foes[0].stun = 1; E.act(G, [1, 0]); ok(G.foes[0].hp === 4, 'a curled hedgehog takes no damage');
+  // belts: a monster rides into the hot tray
+  G = room('bakery', 2); clear(G); G.p.x = 2; G.p.y = 8; G.haz[4][4] = 'belt1'; G.haz[4][5] = 'lava'; G.foes = [{ id: 94, k: 'mouse', x: 4, y: 4, hp: 1, max: 1, tm: 0, stun: 3 }];
+  E.act(G, 'wait'); ok(!G.foes.length, 'a belt carries a monster into a hot tray');
+  // the owl: bring her book and she gives you a page
+  G = room('library', 3); const owl = G.npc; G.book = 1; G.p.x = owl.x - 1; G.p.y = owl.y; G.foes = []; const before = Object.keys(G.boons).length + G.meta.coins;
+  E.talk(G); ok(owl.done && !G.book && Object.keys(G.boons).length + G.meta.coins > before, 'the owl rewards her overdue book');
 }
 console.log(fails ? `${fails} checks failed` : 'all room checks passed');
 process.exit(fails ? 1 : 0);

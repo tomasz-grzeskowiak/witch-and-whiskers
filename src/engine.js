@@ -24,6 +24,8 @@ const FOES = {
   snapdragon: { hp: 5, dmg: 2, c: 3, from: 3, still: 1 }, // bites anything next to it
   mirror_witch: { hp: 4, dmg: 2, c: 3, from: 2 }, // copies your steps, mirrored
   kevin: { hp: 2, dmg: 1, c: 0, from: 1, slow: 1, small: 1 },
+  hedgehog: { hp: 4, dmg: 1, c: 2, from: 1 }, // only in the garden: curls up every other turn, and nothing hurts it while it is curled
+  gold_mouse: { hp: 2, dmg: 0, c: 12, from: 1, small: 1 }, // rare, on any explore floor: runs away and slips into a hole after 10 turns
   // bosses: health for floor 3, more on deeper floors (BOSSUP)
   slime_king: { hp: 39, dmg: 2, c: 10, boss: 1, big: 1, slow: 1 },
   spider_queen: { hp: 38, dmg: 2, c: 12, boss: 1, big: 1 },
@@ -36,21 +38,22 @@ const LAST = 9;
 // The cellar rearranges itself: each expedition picks 5 of the 15 rooms to explore and 3 of the 4 boss rooms.
 // t: x = explore, b = boss, f = final. lava, water, jam = patches; boxes = jars and baskets to break (pop = chance a monster jumps out);
 // heal = snacks lying around; rule = what is special about the room.
+// soap = slippery patches, belts = conveyor belts, chutes = a pair of laundry chutes, toys = blocks you push, npc = a friend who lives there.
 const ROOMS = {
   kitchen: { t: 'home' },
   pantry: { t: 'x', foes: ['mouse', 'grumpy_jam', 'green_slime', 'small_bat', 'giant_rat'], jam: 3, boxes: 4, pop: .25 },
-  socks: { t: 'x', foes: ['sock_goblin', 'dust_bunny', 'mouse', 'red_spider', 'giant_rat'], water: 1, boxes: 3, pop: .15 },
-  playroom: { t: 'x', foes: ['dust_bunny', 'small_bat', 'mimic_book', 'skeleton', 'sock_goblin'], lava: 1, boxes: 3, pop: .3 },
+  socks: { t: 'x', foes: ['sock_goblin', 'dust_bunny', 'mouse', 'red_spider', 'giant_rat'], water: 1, boxes: 3, pop: .15, chutes: 1 },
+  playroom: { t: 'x', foes: ['dust_bunny', 'small_bat', 'mimic_book', 'skeleton', 'sock_goblin'], lava: 1, boxes: 2, pop: .3, toys: 5 },
   mushrooms: { t: 'x', foes: ['green_mushroom', 'green_slime', 'red_spider', 'snapdragon', 'armored_spider'], water: 1, heal: 2 },
-  garden: { t: 'x', foes: ['snapdragon', 'green_mushroom', 'red_spider', 'small_bat', 'giant_rat'], water: 2, lava: 1 },
-  bath: { t: 'x', foes: ['towel_ghost', 'pot_crab', 'green_slime', 'small_bat', 'armored_spider'], water: 3 },
-  library: { t: 'x', foes: ['mimic_book', 'small_bat', 'will_o_wisp', 'skeleton', 'towel_ghost'], boxes: 2, pop: .35 },
+  garden: { t: 'x', foes: ['hedgehog', 'snapdragon', 'hedgehog', 'green_mushroom', 'red_spider', 'small_bat'], water: 2, lava: 1 },
+  bath: { t: 'x', foes: ['towel_ghost', 'pot_crab', 'green_slime', 'small_bat', 'armored_spider'], water: 2, soap: 3 },
+  library: { t: 'x', foes: ['mimic_book', 'small_bat', 'will_o_wisp', 'skeleton', 'towel_ghost'], boxes: 2, pop: .35, npc: 'owl' },
   clocks: { t: 'x', foes: ['mouse', 'will_o_wisp', 'skeleton', 'pot_crab', 'dust_bunny'], lava: 1, rule: 'clock' },
   mirrors: { t: 'x', foes: ['mirror_witch', 'small_bat', 'will_o_wisp', 'armored_spider'], water: 1 },
   lab: { t: 'x', foes: ['green_slime', 'pot_crab', 'will_o_wisp', 'grumpy_jam', 'giant_rat'], lava: 1, bombs: 3, boxes: 2, pop: .2 },
-  bakery: { t: 'x', foes: ['angry_teapot', 'dust_bunny', 'mouse', 'giant_rat', 'grumpy_jam'], lava: 2, heal: 2 },
+  bakery: { t: 'x', foes: ['angry_teapot', 'dust_bunny', 'mouse', 'giant_rat', 'grumpy_jam'], lava: 2, heal: 2, belts: 2 },
   weather: { t: 'x', foes: ['will_o_wisp', 'small_bat', 'towel_ghost', 'armored_spider', 'red_spider'], water: 2, rule: 'storm' },
-  candles: { t: 'x', foes: ['will_o_wisp', 'skeleton', 'mimic_book', 'towel_ghost', 'mouse'], boxes: 4, rule: 'dark' },
+  candles: { t: 'x', foes: ['will_o_wisp', 'skeleton', 'mimic_book', 'towel_ghost', 'mouse'], boxes: 5, rule: 'dark', npc: 'agatha' },
   moon: { t: 'x', foes: ['small_bat', 'will_o_wisp', 'armored_spider', 'towel_ghost', 'mouse'], heal: 3, rule: 'moon' },
   cats: { t: 'x', foes: ['mouse', 'mouse', 'small_bat'], heal: 1, rule: 'cats' },
   sticky: { t: 'b', boss: 'slime_king', jam: 5 },
@@ -103,7 +106,7 @@ function newRun(meta, rnd = Math.random, daily = '') {
   const G = {
     meta, rnd, pk, floor: 0, hp: max, max, dmg: 2 + pk('broom'), catDmg: 1 + pk('claws'),
     pot: 1 + pk('flask'), earned: 0, boons: {}, cd: { fire: 0, swap: 0, nip: 0, item: 0 }, passive: '', active: '', past: [], find: null, kills: 0, hits: 0,
-    ev: [], log: [], state: 'play', v: 5, daily, shield: 0, rage: 0, swings: 0, id: 3, turn: 0, met: [], event: null,
+    ev: [], log: [], state: 'play', v: 6, daily, shield: 0, rage: 0, swings: 0, id: 3, turn: 0, met: [], event: null,
   };
   if (daily) { G.seed = dayHash(daily); G.rnd = seeded(G.seed); }
   G.rooms = planRooms(G);
@@ -132,11 +135,40 @@ const wall = (G, x, y) => x < 1 || y < 1 || x > W - 2 || y > H - 2 || G.block[y]
 const bombAt = (G, x, y) => G.bombs.find(o => o.x === x && o.y === y);
 const boxAt = (G, x, y) => (G.boxes || []).find(o => o.x === x && o.y === y);
 const lava = (G, x, y) => G.haz[y][x] === 'lava', water = (G, x, y) => G.haz[y][x] === 'water', jam = (G, x, y) => G.haz[y][x] === 'jam';
-// Nobody walks through walls, lava, water, bombs or jars. The right footwear helps the witch.
-const solid = (G, x, y) => wall(G, x, y) || lava(G, x, y) || !!bombAt(G, x, y) || !!boxAt(G, x, y);
+const soap = (G, x, y) => G.haz[y][x] === 'soap', chute = (G, x, y) => G.haz[y][x] === 'chute';
+// a conveyor belt tile is 'belt' and the number of its direction in DIRS; -1 when there is none
+const beltAt = (G, x, y) => { const z = G.haz[y] && G.haz[y][x]; return typeof z === 'string' && z.startsWith('belt') ? +z[4] : -1; };
+const toyAt = (G, x, y) => (G.toys || []).find(o => o.x === x && o.y === y);
+const npcAt = (G, x, y) => !!G.npc && G.npc.x === x && G.npc.y === y;
+// the other end of a laundry chute
+const exitOf = (G, x, y) => { for (let j = 1; j < 10; j++) for (let i = 1; i < 10; i++) if ((i !== x || j !== y) && chute(G, i, j)) return [i, j]; return null; };
+// Nobody walks through walls, lava, water, bombs, jars, toy blocks or the friends who live in a room. The right footwear helps the witch.
+const solid = (G, x, y) => wall(G, x, y) || lava(G, x, y) || !!bombAt(G, x, y) || !!boxAt(G, x, y) || !!toyAt(G, x, y) || npcAt(G, x, y);
 const foeAt = (G, x, y) => G.foes.find(e => !e.down && e.x === x && e.y === y);
 const catAt = (G, x, y) => !G.cat.away && G.cat.x === x && G.cat.y === y;
 const open = (G, x, y) => !solid(G, x, y) && !water(G, x, y) && !foeAt(G, x, y) && !catAt(G, x, y) && !(G.p.x === x && G.p.y === y);
+// where the witch herself may stand
+const canStep = (G, x, y) => !wall(G, x, y) && !boxAt(G, x, y) && !bombAt(G, x, y) && !toyAt(G, x, y) && !npcAt(G, x, y) && !foeAt(G, x, y) && !catAt(G, x, y) && !(lava(G, x, y) && !has(G, 'slippers')) && !(water(G, x, y) && !has(G, 'boots'));
+// Where the witch can get to on foot, counting soap slides and laundry chutes (in moves; 99 = never)
+function reach(G) {
+  const d = Array.from({ length: H }, () => Array(W).fill(99)), ok = (x, y) => !solid(G, x, y) && !water(G, x, y); d[G.p.y][G.p.x] = 0;
+  for (let q = [[G.p.x, G.p.y]], i = 0; i < q.length; i++) {
+    const [x0, y0] = q[i];
+    for (const [a, c] of DIRS) {
+      let x = x0 + a, y = y0 + c; if (!ok(x, y)) continue;
+      while (soap(G, x, y) && ok(x + a, y + c)) { x += a; y += c; }
+      if (chute(G, x, y)) { const o = exitOf(G, x, y); if (o) [x, y] = o; }
+      if (d[y][x] === 99) { d[y][x] = d[y0][x0] + 1; q.push([x, y]); }
+    }
+  }
+  return d;
+}
+// The whole floor hangs together: the stairs, every free tile (soap and chutes are only passed through) and every jar can be reached
+function linked(G) {
+  const d = reach(G); if (d[G.stairs.y][G.stairs.x] >= 99) return false;
+  for (let y = 1; y < 10; y++) for (let x = 1; x < 10; x++) if (!solid(G, x, y) && !water(G, x, y) && !soap(G, x, y) && !chute(G, x, y) && d[y][x] === 99) return false;
+  return G.boxes.every(o => DIRS.some(([a, c]) => d[o.y + c] && d[o.y + c][o.x + a] < 99));
+}
 
 // Distance from every tile to (tx, ty), walking around walls
 function field(G, tx, ty, dry) {
@@ -166,6 +198,7 @@ function addFoe(G, k, x, y, hp) {
   // weak monsters deep down, and bosses on floor 7, hit 1 harder
   if ((D.boss && G.floor >= 7 && k !== 'grimble') || (!D.boss && D.dmg && G.floor >= 6 && D.from <= 3)) e.plus = 1;
   if (k === 'pot_crab') e.pot = 2;
+  if (k === 'gold_mouse') e.run = 0;
   if (D.boss) e.tm = 0;
   G.meta.seen = G.meta.seen || {}; G.meta.seen[k] = 1;
   G.foes.push(e); return e;
@@ -182,7 +215,7 @@ function build(G) {
   const R = roomOf(G); G.room = G.rooms[G.floor]; G.boss = R.t !== 'x';
   const n = G.boss ? 5 : 9 + ri(G, 5), first = G.floor === 1;
   for (;;) {
-    G.block = Array.from({ length: H }, () => Array(W).fill(0)); G.haz = Array.from({ length: H }, () => Array(W).fill(0)); G.bombs = []; G.boxes = [];
+    G.block = Array.from({ length: H }, () => Array(W).fill(0)); G.haz = Array.from({ length: H }, () => Array(W).fill(0)); G.bombs = []; G.boxes = []; G.toys = []; G.npc = null;
     G.p = { id: 1, x: 2 + ri(G, 7), y: 9, face: 1 };
     G.stairs = { x: 1 + ri(G, 9), y: 1 };
     for (let i = 0; i < n; i++) {
@@ -194,20 +227,25 @@ function build(G) {
     for (let i = first ? Math.min(1, R.lava || 0) : (R.lava || 0) + (G.floor >= 5 && R.lava ? 1 : 0); i > 0; i--) patch('lava', 2 + ri(G, 3));
     for (let i = R.water || 0; i > 0; i--) patch('water', 2 + ri(G, 2));
     for (let i = R.jam || 0; i > 0; i--) patch('jam', 2 + ri(G, 3));
+    for (let i = R.soap || 0; i > 0; i--) patch('soap', 3 + ri(G, 3));
+    // conveyor belts run left or right, four tiles long
+    for (let i = R.belts || 0; i > 0; i--) { const d = ri(G, 2) ? 1 : 3, y = 3 + ri(G, 5); for (let x = 2 + ri(G, 4), k = 0; k < 4; k++, x++) if (!wall(G, x, y) && !G.haz[y][x]) G.haz[y][x] = 'belt' + d; }
+    // two laundry chutes: one in the top half, one in the bottom half
+    if (R.chutes) for (let k = 0; k < 2; k++) for (let t = 0; t < 30; t++) { const x = 1 + ri(G, 9), y = k ? 2 + ri(G, 3) : 6 + ri(G, 3); if (!wall(G, x, y) && !G.haz[y][x] && !(x === G.p.x && y === G.p.y)) { G.haz[y][x] = 'chute'; break; } }
     const free = (x, y) => !solid(G, x, y) && !water(G, x, y) && !(x === G.p.x && y === G.p.y);
     for (let i = first ? 0 : R.bombs ?? (G.boss ? 2 : ri(G, 3)); i > 0; i--) { const x = 1 + ri(G, 9), y = 3 + ri(G, 5); if (free(x, y)) G.bombs.push({ id: G.id++, x, y, lit: 0 }); }
-    for (let i = R.boxes || 0; i > 0; i--) { const x = 1 + ri(G, 9), y = 2 + ri(G, 7); if (free(x, y) && !jam(G, x, y)) G.boxes.push({ id: G.id++, x, y }); }
-    const d = field(G, G.p.x, G.p.y, true); let ok = d[1][G.stairs.x] < 99;
-    for (let y = 1; y < 10; y++) for (let x = 1; x < 10; x++) if (!solid(G, x, y) && !water(G, x, y) && d[y][x] === 99) ok = false;
-    // every jar must be reachable too, or its loot could never be taken
-    for (const o of G.boxes) if (!DIRS.some(([a, c]) => d[o.y + c] && d[o.y + c][o.x + a] < 99)) ok = false;
+    for (let i = R.boxes || 0; i > 0; i--) { const x = 1 + ri(G, 9), y = 2 + ri(G, 7); if (free(x, y) && !G.haz[y][x]) G.boxes.push({ id: G.id++, x, y }); }
+    for (let i = R.toys || 0; i > 0; i--) { const x = 1 + ri(G, 9), y = 3 + ri(G, 5); if (free(x, y) && !G.haz[y][x]) G.toys.push({ id: G.id++, x, y }); }
+    // every jar must be reachable too, or its loot could never be taken; chutes come in pairs
+    let ok = linked(G);
+    if (R.chutes && G.haz.flat().filter(z => z === 'chute').length !== 2) ok = false;
     if (G.boss && (solid(G, 5, 4) || water(G, 5, 4))) ok = false;
     if (ok) break;
   }
   const near = [[-1, 0], [1, 0], [0, -1]].map(([a, c]) => [G.p.x + a, G.p.y + c]).find(([x, y]) => !solid(G, x, y) && !water(G, x, y));
   G.cat = { id: 2, x: near[0], y: near[1], plan: 'follow', nap: 0, away: 0, fed: 0, face: 1 };
-  const d = field(G, G.p.x, G.p.y, true), free = [];
-  for (let y = 1; y < 10; y++) for (let x = 1; x < 10; x++) if (d[y][x] >= 4 && d[y][x] < 99 && !(x === G.stairs.x && y === 1) && !water(G, x, y)) free.push([x, y]);
+  const d = reach(G), free = [];
+  for (let y = 1; y < 10; y++) for (let x = 1; x < 10; x++) if (d[y][x] >= 4 && d[y][x] < 99 && !(x === G.stairs.x && y === 1) && !water(G, x, y) && !chute(G, x, y) && beltAt(G, x, y) < 0) free.push([x, y]);
   const spot = () => free.splice(ri(G, free.length), 1)[0];
   const it = k => { const s = spot(); if (s) G.items.push({ k, x: s[0], y: s[1] }); };
   if (G.boss) {
@@ -216,10 +254,14 @@ function build(G) {
     if (G.lull) { e.stun = 3; G.lull = 0; say(G, 'lull'); }
     it('fish');
   } else {
+    // a friend who lives in the room stands somewhere out of the way
+    if (R.npc) for (let t = 0; t < 30 && free.length && !G.npc; t++) { const [x, y] = spot(); G.npc = { k: R.npc, x, y, done: 0, need: Math.min(3, G.boxes.length) }; if (!linked(G)) G.npc = null; }
+    if (G.npc && G.npc.k === 'owl') it('late_book');
     let pool = R.foes.filter(k => FOES[k].from <= G.floor + 1);
     if (pool.length < 2) pool = pool.concat(['mouse', 'green_slime', 'small_bat']);
     const m = R.rule === 'cats' ? 3 : 4 + Math.floor(G.floor / 2);
     for (let i = 0; i < m && free.length; i++) addFoe(G, pick(G, pool), ...spot());
+    if (G.floor > 1 && R.rule !== 'cats' && G.rnd() < .2 && free.length) { addFoe(G, 'gold_mouse', ...spot()); say(G, 'goldmouse'); }
     it('gold_coins'); if (G.rnd() < .6) it('wooden_chest'); if (G.rnd() < .5 || R.rule === 'cats') it('fish'); if (G.rnd() < .35) it('health_potion');
     if (G.floor > 1 && G.rnd() < .4) it(G.rnd() < .5 ? 'charm_page' : 'hex_page');
     if (G.rnd() < .5) { it('trinket'); if (G.items.at(-1).k === 'trinket') G.items.at(-1).t = newTrinket(G); }
@@ -248,6 +290,7 @@ function gain(G, n) { G.earned += n; G.meta.coins += n; }
 // src = what dealt the damage, for the log
 function hit(G, e, n, src) {
   if (e.down) return;
+  if (e.curl && !['bomb', 'storm', 'burn', 'lava'].includes(src)) { say(G, 'prickly'); G.ev.push({ t: 'num', x: e.x, y: e.y, n: 0, c: 'heal' }); return; }
   if (e.asleep) e.asleep = false;
   e.angry = 1;
   const full = n; if (e.k === 'armored_spider') n = Math.max(1, n - 1);
@@ -263,7 +306,7 @@ function kill(G, e, src) {
   if (src === 'cat' && b(G, 'loyal') > 1 && G.cat.fed) heal(G, 1);
   if (e.burn && b(G, 'hell') > 1) for (const o of G.foes) if (o !== e && !o.down && !o.asleep && cheb(o, e) <= 1) { o.burn = 4; say(G, 'spread', o.k); }
   if (src === 'cat') { G.meta.bond = (G.meta.bond || 0) + 1; const t = role(G, 'thief'); if (t) gain(G, Math.min(2, t)); }
-  G.foes = G.foes.filter(o => o !== e); G.kills++; G.ev.push({ t: 'puff', x: e.x, y: e.y }); say(G, src === 'lava' ? 'melt' : 'kill', [e.k, FOES[e.k].c]);
+  G.foes = G.foes.filter(o => o !== e); G.kills++; G.ev.push({ t: 'puff', x: e.x, y: e.y }); say(G, src === 'lava' ? 'melt' : e.k === 'gold_mouse' ? 'goldcaught' : 'kill', [e.k, FOES[e.k].c]);
   gain(G, FOES[e.k].c);
   if (e.loot) { gain(G, e.loot); say(G, 'sockback', e.loot); }
   if (e.k === 'dust_bunny' && src !== 'lava') {
@@ -317,20 +360,22 @@ function kick(G, x, y, who) {
 function push(G, e, dx, dy) {
   if (FOES[e.k].boss || e.down) return;
   if (e.k === 'pot_crab' && !e.flip) { e.flip = 3; e.stun = 3; e.pot = 0; say(G, 'flip'); }
-  for (let i = 0; i < 2; i++) {
+  // two tiles, and on across soap
+  for (let i = 0; i < 2 || (i < 10 && soap(G, e.x, e.y)); i++) {
     const x = e.x + dx, y = e.y + dy;
-    if (wall(G, x, y) || boxAt(G, x, y) || foeAt(G, x, y) || catAt(G, x, y) || (G.p.x === x && G.p.y === y)) return;
+    if (wall(G, x, y) || boxAt(G, x, y) || toyAt(G, x, y) || npcAt(G, x, y) || foeAt(G, x, y) || catAt(G, x, y) || (G.p.x === x && G.p.y === y)) return;
     const o = bombAt(G, x, y); if (o) { light(G, o, 1); return; }
     e.x = x; e.y = y;
     if (lava(G, x, y)) { kill(G, e, 'lava'); return; }
     if (water(G, x, y)) { e.stun = 2; e.burn = 0; say(G, 'soak', e.k); return; }
     if (jam(G, x, y)) { e.stun = Math.max(e.stun || 0, 2); say(G, 'stuck', e.k); return; }
+    if (chute(G, x, y)) { const o = exitOf(G, x, y); if (o && open(G, o[0], o[1])) { [e.x, e.y] = o; e.jump = 1; say(G, 'chutefoe', e.k); } return; }
   }
 }
 // Where a push would end: 3 lava, 2 water, 1 bomb, 0 nothing special
 function pushInto(G, e, dx, dy) {
   if (FOES[e.k].boss) return 0;
-  for (let i = 1; i < 3; i++) { const x = e.x + dx * i, y = e.y + dy * i; if (wall(G, x, y) || boxAt(G, x, y) || foeAt(G, x, y) || (G.p.x === x && G.p.y === y)) return 0; if (bombAt(G, x, y)) return 1; if (lava(G, x, y)) return 3; if (water(G, x, y) || jam(G, x, y)) return 2; }
+  for (let i = 1; i < 3 || (i < 11 && soap(G, e.x + dx * (i - 1), e.y + dy * (i - 1))); i++) { const x = e.x + dx * i, y = e.y + dy * i; if (wall(G, x, y) || boxAt(G, x, y) || toyAt(G, x, y) || npcAt(G, x, y) || foeAt(G, x, y) || (G.p.x === x && G.p.y === y)) return 0; if (bombAt(G, x, y)) return 1; if (lava(G, x, y)) return 3; if (water(G, x, y) || jam(G, x, y)) return 2; }
   return 0;
 }
 // A lit bomb explodes after the witch's next move
@@ -346,7 +391,7 @@ function explode(G, o) {
 }
 
 const flameRange = G => has(G, 'glasses') ? 6 : 4;
-const targets = (G, from, r) => G.foes.filter(e => !e.down && !e.ally && !e.asleep && cheb(e, from) <= r && sight(G, from, e)).sort((a, c) => man(a, from) - man(c, from));
+const targets = (G, from, r) => G.foes.filter(e => !e.down && !e.ally && !e.asleep && !e.curl && cheb(e, from) <= r && sight(G, from, e)).sort((a, c) => man(a, from) - man(c, from));
 // Trick swap: the nearest monster you can see, up to 4 tiles away
 const tradeTarget = G => b(G, 'trade') ? targets(G, G.p, 4)[0] : null;
 // The love letter and the turnip wand work on the nearest ordinary monster
@@ -410,6 +455,9 @@ function doAct(G, a) {
       if (!smash(G, bx)) return false;
       G.ev.push({ t: 'bump', id: 1, dx: a[0], dy: a[1] }); world(G); return true;
     }
+    const ty = toyAt(G, x, y);
+    if (ty) { G.ev.push({ t: 'bump', id: 1, dx: a[0], dy: a[1] }); shove(G, ty, a[0], a[1]); if (G.state === 'play') world(G); return true; }
+    if (npcAt(G, x, y)) { G.ev.push({ t: 'bump', id: 1, dx: a[0], dy: a[1] }); talk(G); if (G.state === 'play') world(G); return true; }
     if (wall(G, x, y) || (lava(G, x, y) && !has(G, 'slippers')) || (water(G, x, y) && !has(G, 'boots'))) return false;
     const e = foeAt(G, x, y);
     if (e && e.ally) { [e.x, e.y, p.x, p.y] = [p.x, p.y, e.x, e.y]; }
@@ -420,10 +468,15 @@ function doAct(G, a) {
       if (third && !boss && G.foes.includes(e) && !e.down) { e.stun = 2; say(G, 'stun', e.k); }
     } else {
       if (catAt(G, x, y)) { G.cat.x = p.x; G.cat.y = p.y; G.cat.nap = 0; }
-      p.x = x; p.y = y; kick(G, x, y); G.lm = a;
-      const i = G.items.findIndex(o => o.x === x && o.y === y);
+      p.x = x; p.y = y; G.lm = a;
+      // soap carries you on to the far side (something lying on it stops you); a chute drops you out of the other one
+      let slid = 0; while (soap(G, p.x, p.y) && !G.items.some(o => o.x === p.x && o.y === p.y) && canStep(G, p.x + a[0], p.y + a[1])) { p.x += a[0]; p.y += a[1]; slid = 1; }
+      if (slid) say(G, 'slide');
+      if (chute(G, p.x, p.y)) { const o = exitOf(G, p.x, p.y); if (o && open(G, o[0], o[1])) { G.ev.push({ t: 'fx', k: 'sparkle', x: p.x, y: p.y }); [p.x, p.y] = o; G.ev.push({ t: 'fx', k: 'sparkle', x: p.x, y: p.y }); say(G, 'chute'); } }
+      kick(G, p.x, p.y);
+      const i = G.items.findIndex(o => o.x === p.x && o.y === p.y);
       if (i >= 0) take(G, G.items.splice(i, 1)[0]);
-      if (x === G.stairs.x && y === G.stairs.y) {
+      if (p.x === G.stairs.x && p.y === G.stairs.y) {
         if (G.boss && G.foes.length) say(G, 'locked'); else { G.state = 'boon'; return true; }
       }
     }
@@ -458,6 +511,7 @@ function doAct(G, a) {
 }
 function take(G, o) {
   if (o.k === 'turnip') { heal(G, 2); say(G, 'eat'); }
+  if (o.k === 'late_book') { G.book = 1; say(G, 'latebook'); }
   if (o.k === 'snack') { heal(G, 2); say(G, 'snack', G.room); }
   if (o.k === 'charm_page' || o.k === 'hex_page') {
     const l = (o.k === 'charm_page' ? CHARMS : HEXES).filter(k => b(G, k) < BOONS[k] && !b(G, RIVAL[k]));
@@ -469,6 +523,31 @@ function take(G, o) {
   if (o.k === 'wooden_chest') { const n = 5 + G.floor; gain(G, n); say(G, 'chest', n); }
   if (o.k === 'health_potion') { G.pot++; say(G, 'potion'); }
   if (o.k === 'fish') { Object.assign(G.cat, { fed: 15, nap: 0, away: 0 }); if (!catOk(G)) catBack(G); say(G, 'fish'); }
+}
+// Toy blocks: walk into one to push it a tile. It fills a hole of lava or water, bonks a monster, or topples over if it cannot move.
+function shove(G, o, dx, dy) {
+  const x = o.x + dx, y = o.y + dy, e = foeAt(G, x, y), gone = () => { G.toys = G.toys.filter(q => q !== o); G.ev.push({ t: 'puff', x: o.x, y: o.y }); };
+  if (e && !e.ally) { gone(); say(G, 'bonk', e.k); const s = e.curl; hit(G, e, 3, 'toy'); if (!s && G.foes.includes(e) && !e.down && !FOES[e.k].boss) e.stun = Math.max(e.stun || 0, 1); return; }
+  if (!wall(G, x, y) && (lava(G, x, y) || water(G, x, y))) { G.haz[y][x] = 0; o.x = x; o.y = y; gone(); say(G, 'bridge'); return; }
+  if (solid(G, x, y) || e || catAt(G, x, y) || chute(G, x, y) || G.items.some(i => i.x === x && i.y === y) || (x === G.stairs.x && y === G.stairs.y)) { gone(); say(G, 'topple'); return; }
+  o.x = x; o.y = y;
+}
+// Friends who live in some rooms. You talk to them by walking into them; each helps once.
+function talk(G) {
+  const n = G.npc;
+  if (n.done) { say(G, n.k + 'bye'); return; }
+  if (n.k === 'owl') {
+    if (!G.book) { say(G, 'owlask'); return; }
+    G.book = 0; n.done = 1; say(G, 'owlthanks');
+    const c = tally(G, CHARMS), h = tally(G, HEXES);
+    take(G, { k: c > h || (c === h && G.rnd() < .5) ? 'charm_page' : 'hex_page' });
+  }
+  if (n.k === 'agatha') {
+    const lit = G.boxes.filter(o => o.lit).length;
+    if (lit < n.need) { say(G, 'agathaask', n.need - lit); return; }
+    n.done = 1; say(G, 'agathathanks');
+    take(G, { k: 'trinket', t: newTrinket(G, WEAR), x: G.p.x, y: G.p.y });
+  }
 }
 function wear(G, t) { G[slotOf(t)] = t; if (USE[t]) { G.cd.item = 0; G.past = []; } if (t === 'cosy') G.shield = 1; }
 // After the "swap it?" question or a diary page: the turn goes on
@@ -505,6 +584,8 @@ function world(G) {
   }
   for (const o of [...G.bombs]) if (G.state === 'play' && now.some(m => m.g === 'b' + o.id)) explode(G, o);
   if (G.state !== 'play') return;
+  for (const e of G.foes) { e.ox = e.x; e.oy = e.y; }
+  G.cat.ox = G.cat.x; G.cat.oy = G.cat.y;
   catTurn(G);
   for (const e of [...G.foes]) { if (G.state !== 'play') return; if (G.foes.includes(e) && foeTurn(G, e)) web = true; }
   if (G.state !== 'play') return;
@@ -523,6 +604,20 @@ function roomTurn(G) {
     const g = 'storm' + G.turn;
     for (let i = 0; i < 3 && l.length; i++) { const [x, y] = l.splice(ri(G, l.length), 1)[0]; G.marks.push({ x, y, g: g + i, who: 'storm', dmg: 2, k: 'sparkle' }); }
     say(G, 'storm');
+  }
+  // the bakery's belts carry whoever stands still on them one tile along: monsters into the hot trays too.
+  // Whoever walks this turn is not carried, so a belt never stops the witch from crossing it.
+  if (R.belts) {
+    const way = q => DIRS[beltAt(G, q.x, q.y)];
+    for (const e of G.foes.filter(e => !e.down && !FOES[e.k].boss && e.x === e.ox && e.y === e.oy && beltAt(G, e.x, e.y) >= 0)) {
+      const [a, c] = way(e), x = e.x + a, y = e.y + c;
+      if (wall(G, x, y)) continue;
+      if (lava(G, x, y)) { e.x = x; e.y = y; kill(G, e, 'lava'); continue; }
+      if (!solid(G, x, y) && !foeAt(G, x, y) && !catAt(G, x, y) && !(G.p.x === x && G.p.y === y)) { e.x = x; e.y = y; if (water(G, x, y)) { e.stun = 2; say(G, 'soak', e.k); } }
+    }
+    const p = G.p;
+    if (!G.lm && beltAt(G, p.x, p.y) >= 0) { const [a, c] = way(p), x = p.x + a, y = p.y + c; if (canStep(G, x, y) && !G.items.some(i => i.x === x && i.y === y) && !(x === G.stairs.x && y === G.stairs.y)) { p.x = x; p.y = y; kick(G, x, y); } }
+    const k = G.cat; if (!k.away && k.x === k.ox && k.y === k.oy && beltAt(G, k.x, k.y) >= 0) { const [a, c] = way(k), x = k.x + a, y = k.y + c; if (open(G, x, y)) { k.x = x; k.y = y; } }
   }
   if (R.rule === 'clock' && G.turn % 6 === 0) {
     for (const e of G.foes) if (!e.down) e.stun = Math.max(e.stun || 0, 1);
@@ -583,6 +678,12 @@ function foeTurn(G, e) {
   }
   if (has(G, 'cheese') && !e.angry && (e.k === 'mouse' || e.k === 'giant_rat')) return false;
   if (e.asleep) { if (cheb(e, p) <= 1) { e.asleep = false; say(G, 'mimic'); } return false; }
+  // a hedgehog spends every other turn curled up in a prickly ball
+  if (e.k === 'hedgehog') { e.curl = !e.curl; if (e.curl) return false; }
+  if (e.k === 'gold_mouse') {
+    if ((e.run = (e.run || 0) + 1) >= 10) { G.foes = G.foes.filter(o => o !== e); G.ev.push({ t: 'puff', x: e.x, y: e.y }); say(G, 'goldaway'); return false; }
+    flee(G, e); if (man(e, p) <= 2) flee(G, e); return false;
+  }
   e.tm++;
   // a charge that was announced last turn: bosses dash along the red line, wisps just fire
   if (e.charge) { const [a, q] = e.charge; e.charge = null; if (D.boss) while (open(G, e.x + a, e.y + q)) { e.x += a; e.y += q; } return false; }
@@ -719,6 +820,8 @@ function upgrade(G) {
   }
   // version 5: the Daily Cellar. Every run from before is an ordinary one.
   if (G.v === 4) { G.v = 5; G.daily = ''; }
+  // version 6: toy blocks, friends in rooms and the overdue book
+  if (G.v === 5) { G.v = 6; G.toys = G.toys || []; G.npc = G.npc || null; G.book = 0; }
   return G;
 }
 function takeBoon(G, k) { G.boons[k] = b(G, k) + 1; if (k === 'heart') { G.max += 3; G.hp += 3; } }
@@ -770,4 +873,4 @@ function settle(G, i) {
 }
 const perkCost = (meta, k) => PERKS[k][meta.perks[k] || 0];
 function buy(meta, k) { const c = perkCost(meta, k); if (c === undefined || meta.coins < c) return false; meta.coins -= c; meta.perks[k] = (meta.perks[k] || 0) + 1; return true; }
-if (typeof module !== 'undefined') module.exports = { seeded, dayHash, DAILY_HP, newMeta, newRun, act, offer, takeBoon, buy, perkCost, PERKS, BOONS, descend, canCast, field, foeAt, solid, water, FOES, meet, settle, canTake, pack, unpack, ROLES, BOND, bondLevel, ending, CHARMS, HEXES, upgrade, goOn, USE, WEAR, DIRS, man, cheb, ROOMS, planRooms, STRANGERS, boxAt, DIARY, LAST };
+if (typeof module !== 'undefined') module.exports = { seeded, dayHash, DAILY_HP, newMeta, newRun, act, offer, takeBoon, buy, perkCost, PERKS, BOONS, descend, canCast, field, foeAt, solid, water, FOES, meet, settle, canTake, pack, unpack, ROLES, BOND, bondLevel, ending, CHARMS, HEXES, upgrade, goOn, USE, WEAR, DIRS, man, cheb, ROOMS, planRooms, STRANGERS, boxAt, DIARY, LAST, toyAt, beltAt, soap, chute, linked, reach, talk };

@@ -25,7 +25,8 @@ Why was Grimble in a jar? Who made him? And why is the cellar so much bigger tha
 
 | | |
 |---|---|
-| **A cellar that is never the same** | Every attempt builds 9 floors from 20 themed rooms: 5 of 15 rooms to explore, 3 of 4 boss rooms on floors 3, 5 and 7, and Grimble's room on floor 9. Each room has its own colours, monsters and tricks: lightning every fourth turn, clocks that stop time, a cave lit only by the candles you light, mirrors that copy your steps |
+| **A cellar that is never the same** | Every attempt builds 9 floors from 20 themed rooms: 5 of 15 rooms to explore, 3 of 4 boss rooms on floors 3, 5 and 7, and Grimble's room on floor 9. Each room has its own colours, monsters and tricks: lightning every fourth turn, clocks that stop time, a cave lit only by the candles you light, mirrors that copy your steps, slippery soap, laundry chutes, conveyor belts, toy blocks to push |
+| **Friends and rare finds** | Mrs. Hoot the librarian wants her overdue book back, Great-Grandma Agatha knits you something once you light her candles, hedgehogs curl up in the garden, and now and then a golden mouse runs for its hole |
 | **Household monsters** | Grumpy Jam, Sock Goblin, Dust Bunny, Towel Ghost, Angry Teapot and Pot Crab, next to bats, spiders, skeletons and hungry books. Each one plays differently: the goblin steals your coins and runs, the crab has to be flipped, the dust bunny splits in two |
 | **Bosses who talk back** | King Jellybelly, Queen Silka, King Rattlebones and Professor Patchwork, a teddy bear sewn together from failed experiments. Grimble borrows a trick from every boss you met on the way |
 | **A cat with a mind of his own** | Whiskers hunts, naps, gets scared and sulks by himself. Swap places with him, or throw Catnip and he knocks monsters into lava, water or jam. Choose his character as your bond grows |
@@ -75,7 +76,7 @@ Progress is saved in your browser after every move.
 - **Rules and drawing are separate.** `src/engine.js` holds only the rules and runs in Node as well as in the browser. Every event goes through one function, `say()`, and the texts live in `src/ui.js`.
 - **Seeded generation.** The route through the cellar and every floor come from the attempt's seed, so the same seed always gives the same game. `tests/check_rooms.js` builds 400 routes and checks that no room repeats, that bosses and Grimble are on the right floors, and that the stairs, every monster and every breakable jar can be reached.
 - **Balance by bot.** `tools/bot.js` plays 150 players' worth of attempts in a few seconds. With the current numbers, half of them win after 3 defeats or fewer, which is the target: hard enough to need the cat's nine lives, never stuck.
-- **Pixel art pipeline.** `tools/sprites.py` cuts AI-generated sprite sheets into clean 32 x 32 and 48 x 48 sprites (background removal, loose speck cleanup, downscale, 20-colour palette); `tools/drawn.py` and `tools/drawn_classic.py` draw Grimble, Professor Patchwork, the snapdragon and the classic monsters in code; `tools/build.py` packs everything into one atlas and one HTML file.
+- **Pixel art pipeline.** `tools/sprites.py` cuts AI-generated sprite sheets into clean 32 x 32 and 48 x 48 sprites (background removal, loose speck cleanup, downscale, 20-colour palette); `tools/drawn.py`, `tools/drawn_classic.py` and `tools/drawn_rooms.py` draw Grimble, Professor Patchwork, the snapdragon, the classic monsters, the hedgehog, the owl and the toy block in code; `tools/build.py` packs everything into one atlas and one HTML file.
 - **A daily challenge without a server.** The Daily Cellar seeds the route and every floor from the date, so everybody in the world plays the same cellar without any backend.
 - **Saves that never break.** Old saves are upgraded step by step when the game changes (the save format is on version 5), and progress is never deleted.
 - **Published by GitHub Actions.** Every push to `main` runs the room checks and publishes `dist/` on GitHub Pages.
@@ -93,7 +94,7 @@ assets/           atlas.png + atlas.json (the sprites the game uses), kitchen.we
 assets/sprites/   the same sprites as separate files, for editing
 assets/raw/       the original sprite sheets and kitchen picture
 tools/sprites.py  cuts the sheets in assets/raw into sprites and the kitchen picture
-tools/drawn.py    draws Grimble, Professor Patchwork, the snapdragon and (with drawn_classic.py) the classic monsters in code
+tools/drawn.py    draws Grimble, Professor Patchwork, the snapdragon and (with drawn_classic.py and drawn_rooms.py) the classic monsters, the hedgehog, the owl and the toy block in code
 tools/build.py    puts everything into dist/index.html
 tools/bot.js      a bot that plays many games, to check the balance
 tools/screenshots.py  retakes the README screenshots with headless Chrome

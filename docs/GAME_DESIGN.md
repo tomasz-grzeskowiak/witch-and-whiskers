@@ -106,25 +106,25 @@ The board is 9 x 9 tiles inside a wall. Stairs down are on the top row. On floor
 
 ### The cellar: 9 floors from 20 rooms
 
-Every attempt builds a new route from a seed: floor 0 is the kitchen, floors 1, 2, 4, 6 and 8 are five different explore rooms out of fifteen, floors 3, 5 and 7 are three different boss rooms out of four, and floor 9 is always the Heart Beneath the House. No room repeats in one attempt. The same seed always gives the same route. Every floor is checked: the stairs, every monster and every breakable thing can be reached.
+Every attempt builds a new route from a seed: floor 0 is the kitchen, floors 1, 2, 4, 6 and 8 are five different explore rooms out of fifteen, floors 3, 5 and 7 are three different boss rooms out of four, and floor 9 is always the Heart Beneath the House. No room repeats in one attempt. The same seed always gives the same route. Every floor is checked: the stairs, every monster and every breakable thing can be reached on foot, counting soap slides and laundry chutes, and a friend who lives in a room never blocks the way.
 
 Each room has its own tiles, colours, props, monsters and hazards. Monster health grows with the floor, not the room, so a room is never too hard just because it came early.
 
 | Room | Monsters | Special |
 |---|---|---|
 | Nana's Jam Pantry | mouse, grumpy jam, slime, bat, rat | Jam on the floor; breakable jam jars |
-| The Lost Socks Department | sock goblin, dust bunny, mouse, spider, rat | Water; laundry baskets |
-| The Forgotten Playroom | dust bunny, bat, hungry book, skeleton, sock goblin | Toy boxes, often with a monster inside |
+| The Lost Socks Department | sock goblin, dust bunny, mouse, spider, rat | Two joined laundry chutes (one in the top half, one in the bottom): step into one and you come out of the other, monsters knocked in too. Water; laundry baskets |
+| The Forgotten Playroom | dust bunny, bat, hungry book, skeleton, sock goblin | Letter blocks you push by walking into them: a block fills lava or water, bonks a monster for 3 (and stuns it a turn), and topples over if it cannot move. Toy boxes, often with a monster inside |
 | Nana's Mushroom Nursery | mushroom, slime, spider, snapdragon, armoured spider | Glowing mushrooms heal |
-| The Hungry Garden | snapdragon, mushroom, spider, bat, rat | Water and compost |
-| The Frog Bathhouse | towel ghost, pot crab, slime, bat, armoured spider | Lots of water |
-| The Overdue Library | hungry book, bat, wisp, skeleton, towel ghost | Book piles that break open |
+| The Hungry Garden | hedgehog (only here), snapdragon, mushroom, spider, bat | Hedgehogs; water and compost |
+| The Frog Bathhouse | towel ghost, pot crab, slime, bat, armoured spider | Soap: step on it and you slide to the far side, unless something lying there stops you. Monsters knocked onto it slide on. Water |
+| The Overdue Library | hungry book, bat, wisp, skeleton, towel ghost | Mrs. Hoot the owl and her overdue book. Book piles that break open |
 | The Clockwork Closet | mouse, wisp, skeleton, pot crab, dust bunny | Every 6th turn the clocks strike: all monsters stop for a turn and your spells recharge 1 faster |
 | The Hall of Silly Reflections | mirror witch, bat, wisp, armoured spider | The mirror witch copies your steps, mirrored |
 | Mama's Old Potion Laboratory | slime, pot crab, wisp, grumpy jam, rat | Bombs and potion crates |
-| The Unfinished Bakery | angry teapot, dust bunny, mouse, rat, grumpy jam | Hot trays (lava); cupcakes heal |
+| The Unfinished Bakery | angry teapot, dust bunny, mouse, rat, grumpy jam | Two conveyor belts: whoever stands still on one at the end of a turn is carried one tile along it, monsters into the hot trays too. Walking across is never stopped. Hot trays (lava); cupcakes heal |
 | The Weather Cupboard | wisp, bat, towel ghost, armoured spider, spider | Every 4th turn lightning strikes 3 red tiles near you, monsters included |
-| The Cave of a Thousand Candles | wisp, skeleton, hungry book, towel ghost, mouse | Dark: you see only near you, Whiskers and lit candles. Walk into a candle to light it and find something |
+| The Cave of a Thousand Candles | wisp, skeleton, hungry book, towel ghost, mouse | Dark: you see only near you, Whiskers and lit candles. Walk into a candle to light it and find something. Great-Grandma Agatha knits in a corner |
 | The Moon's Bedroom | bat, wisp, armoured spider, towel ghost, mouse | Moonbeams heal |
 | The Secret Kingdom of Cats | mice and a bat | Easy. Fish, +5 bond |
 | The Sticky Kingdom | King Jellybelly | Boss room, jam everywhere |
@@ -134,6 +134,19 @@ Each room has its own tiles, colours, props, monsters and hazards. Monster healt
 | The Heart Beneath the House | Grimble | Final room, always floor 9 |
 
 Old saves from before the rooms existed are upgraded: they get a route, and an old Shadow fight becomes a Grimble fight.
+
+### Friends who live in a room
+
+Two rooms have somebody friendly in them. They stand still, block one tile, and you talk to them by walking into them (that takes a turn). Each helps once; a question mark over the head means she still has something for you, a heart means she has helped.
+
+| Friend | Room | What she wants | What she gives |
+|---|---|---|---|
+| Mrs. Hoot, the librarian (an owl) | The Overdue Library | Her overdue book, which lies somewhere on the floor. You carry it over your head | A magic page: a charm if you have more charms than hexes, a hex if more hexes, a coin toss if even |
+| Great-Grandma Agatha (a ghost) | The Cave of a Thousand Candles | Three lit candles (fewer if the room has fewer) | Something to wear, knitted on the spot |
+
+### Reading the board
+
+Walls are darker than the floor and raised: a light top edge, a dark front and a shadow on the floor below. Furniture, jars and toy blocks stand on a shadow. Under the mouse, a tile gets a light frame when you could stand there, and the line under the board says what the tile is: floor, wall, furniture, soap, a chute, a belt and its direction, and so on.
 
 ## Whiskers
 
@@ -256,6 +269,8 @@ Health of ordinary monsters grows by 38% of the base for every floor beyond thei
 | Skeleton | 4 | 2 | 3 | 4 | Gets up once after it falls. Step on the bones to scatter them. |
 | Pot Crab | 4 | 2 | 3 | 3 | Its pot blocks 2 of the first two hits. Knock it back to flip it: stuck for 3 turns and takes 2 more. |
 | Snapdragon | 5 | 2 | 3 | 3 | Cannot walk, bites anything next to it, cats included. |
+| Hedgehog | 4 | 1 | 2 | 1 | Only in the garden. Curls up every other turn; while curled nothing hurts it except bombs, lightning and fire already burning, and Flame does not aim at it. Catnip still knocks it back. |
+| Golden mouse | 2 | 0 | 12 | 1 | Rare: one floor in five from floor 2, any explore room but the cats' kingdom. Never fights, runs from you and goes home after 10 turns. |
 | Hungry book | 5 | 3 | 4 | 5 | Looks like a normal book until you come close. |
 | Will-o'-wisp | 3 | 2 | 3 | 6 | Shoots in a straight line. |
 | Armoured spider | 7 | 2 | 4 | 6 | Its armour takes 1 off every hit. |

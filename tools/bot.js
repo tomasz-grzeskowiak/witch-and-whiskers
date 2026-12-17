@@ -5,6 +5,12 @@
 // One player keeps dying and buying upgrades until the first win.
 const PLAYERS=+process.argv[5]||150;
 const E=require("../src/engine.js");let s=+process.argv[3]||1;const R=()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+// The bot keeps off soap, chutes and belts when it can: it plans walks tile by tile and they would carry it off
+function fld(G,tx,ty){const slip=(x,y)=>E.soap(G,x,y)||E.chute(G,x,y)||E.beltAt(G,x,y)>=0,d=Array.from({length:11},()=>Array(11).fill(99));d[ty][tx]=0;
+ for(let q=[[tx,ty]],i=0;i<q.length;i++){const[x,y]=q[i];for(const[a,c]of E.DIRS){const u=x+a,v=y+c;if(!E.solid(G,u,v)&&!E.water(G,u,v)&&!slip(u,v)&&d[v][u]===99){d[v][u]=d[y][x]+1;q.push([u,v])}}}
+ if(d[G.p.y][G.p.x]<99||E.DIRS.some(([a,c])=>d[G.p.y+c]&&d[G.p.y+c][G.p.x+a]<99))return d;
+ // only a chute or soap leads there: wander now and then, so the bot does not walk in circles
+ G.lost=1;return E.field(G,tx,ty,true)}
 function move(G){const p=G.p,adj=E.DIRS.filter(([a,c])=>E.foeAt(G,p.x+a,p.y+c)&&!E.foeAt(G,p.x+a,p.y+c).ally);
  const bad=(x,y)=>G.marks.some(m=>m.x===x&&m.y===y);
  if(G.hp<=Math.max(4,G.max*.35)&&E.canCast(G,'pot')&&!bad(p.x,p.y))return'pot';
@@ -15,7 +21,11 @@ function move(G){const p=G.p,adj=E.DIRS.filter(([a,c])=>E.foeAt(G,p.x+a,p.y+c)&&
  const f=G.foes.filter(e=>!e.down&&!e.ally).sort((a,c)=>d0[a.y][a.x]-d0[c.y][c.x])[0];
  if(f&&d0[f.y][f.x]===2&&!E.FOES[f.k].still&&R()<.7)return'wait';
  t=(G.boss&&f)?f:(f&&G.hp>G.max*.6&&!f.asleep)?f:it||G.stairs;
- const d=E.field(G,t.x,t.y,true);const o=E.DIRS.filter(([a,c])=>!E.solid(G,p.x+a,p.y+c)&&!E.water(G,p.x+a,p.y+c)&&!bad(p.x+a,p.y+c)).sort((a,c)=>d[p.y+a[1]][p.x+a[0]]-d[p.y+c[1]][p.x+c[0]]);
+ G.lost=0;let d=fld(G,t.x,t.y);
+ // only a laundry chute leads there: walk into the nearest one; failing that, wander now and then
+ if(G.lost){const ch=[];for(let y=1;y<10;y++)for(let x=1;x<10;x++)if(E.chute(G,x,y)&&d0[y][x]<99&&(x!==p.x||y!==p.y))ch.push({x,y});ch.sort((a,c)=>d0[a.y][a.x]-d0[c.y][c.x]);
+  if(ch.length&&R()<.8)d=E.field(G,ch[0].x,ch[0].y,true);else if(R()<.3){const w=E.DIRS.filter(([a,c])=>!E.solid(G,p.x+a,p.y+c)&&!E.water(G,p.x+a,p.y+c));if(w.length)return w[Math.floor(R()*w.length)]}}
+ const o=E.DIRS.filter(([a,c])=>!E.solid(G,p.x+a,p.y+c)&&!E.water(G,p.x+a,p.y+c)&&!bad(p.x+a,p.y+c)).sort((a,c)=>d[p.y+a[1]][p.x+a[0]]-d[p.y+c[1]][p.x+c[0]]);
  return o[0]||'wait';}
 if(process.env.DAILY){const fl=[],T=[];let w=0;
  for(let i=0;i<PLAYERS;i++){const m=E.newMeta();let G=E.newRun(m,R,'2026-01-'+(i+1));let n=0;

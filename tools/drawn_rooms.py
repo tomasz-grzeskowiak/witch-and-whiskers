@@ -5,6 +5,8 @@ owl.png                          Mrs. Hoot, the librarian (round glasses on a ch
 toy_block.png                    a wooden letter block from the playroom
 grimble_cat.png                  Grimble as a little purple cat, after the secret ending (Whiskers sitting, recoloured)
 grimble_jar.png                  Grimble back in his jam jar, after the Mighty Witch ending (the jar, purple, with his eyes)
+bone.png                         Daffy's lost bone, lying on the floor until somebody brings it back to him
+dog_bed.png                      Daffy's bed in the kitchen, next to Whiskers' basket
 
     python tools/drawn.py    # draws these too (after tools/sprites.py); then python tools/build.py --atlas
 """
@@ -171,7 +173,33 @@ def grimble_jar():
     return c
 
 
-ALL = {"grimble_jar": grimble_jar, "hedgehog": hedgehog, "hedgehog_act": hedgehog_curled, "owl": owl, "toy_block": toy_block, "grimble_cat": grimble_cat}
+def bone():
+    """A cartoon bone, well chewed: two round knobs at each end of a short shaft, lying on the floor."""
+    c = Canvas(32)
+    shape = c.line(9, 23, 23, 21, 2.6)
+    for x, y in ((6.5, 21.2), (7.5, 25.4), (25.5, 18.8), (24.5, 23)):
+        shape |= c.ellipse(x, y, 2.9, 2.7)
+    c.shade(shape, ["#fffaf0", "#f0e2c4", "#d6c29a"], 12, 19, 10)
+    c.fill(c.line(10, 21.4, 21, 19.8, .8), "#ffffff")                                   # a shine along the top
+    c.fill(c.ellipse(16, 23.2, .9, .6) | c.ellipse(19, 22.6, .7, .5), "#c8b088")        # little tooth marks
+    c.outline("#3a2414")
+    return c
+
+
+def dog_bed():
+    """A round dog bed: a soft blue rim, a cream cushion and a paw print on the front. Daffy sleeps in it."""
+    c = Canvas(32)
+    rim = c.ellipse(16, 23.5, 15, 7.5)
+    c.shade(rim, ["#7ab0e0", "#4f86c0", "#33609a"], 12, 19, 14)
+    c.shade(c.ellipse(16, 22, 11.5, 4.6), ["#f6e4bc", "#e8cf9c", "#d4b47e"], 16, 20, 14)
+    c.fill(c.line(5, 26.5, 27, 26.5, .9) & rim, "#a8d0f0")                               # the stitching along the front
+    for x, y, r in ((16, 28.4, 1.3), (14, 26.9, .6), (15.4, 26.4, .6), (16.8, 26.4, .6), (18.2, 26.9, .6)):
+        c.fill(c.ellipse(x, y, r * 1.1, r * .8), "#e8f4ff")                              # paw print
+    c.outline("#1f2a44")
+    return c
+
+
+ALL = {"bone": bone, "dog_bed": dog_bed, "grimble_jar": grimble_jar, "hedgehog": hedgehog, "hedgehog_act": hedgehog_curled, "owl": owl, "toy_block": toy_block, "grimble_cat": grimble_cat}
 
 
 def save_all():

@@ -23,6 +23,7 @@ RAW, OUT = ROOT / "assets" / "raw", ROOT / "assets" / "sprites"
 # name of each cell, left to right, top to bottom; None = skip.
 # size = canvas, fit = the box the drawn part is scaled into (bottom centre of the canvas)
 B, P, M, I = (32, (26, 28)), (48, (44, 46)), (32, (26, 24)), (32, (24, 24))
+D = (32, (24, 23))     # the dog: a little smaller than Whiskers stands tall
 SHEETS = {
     "sheet-01-characters.png": [
         ("elis_broom", B), ("elis_walk", B), ("elis_hurt", B), ("elis_tea", B),
@@ -49,10 +50,21 @@ SHEETS = {
         ("mama", P), ("mama_brew", P), ("mama_laugh", P), ("mama_book", P),
         ("nana", P), ("nana_jar", P), ("nana_stir", P), ("nana_think", P),
     ],
+    # Daffy (Daffinek in Polish), the little mutt: what he does, then how he feels
+    "sheet-06-dog-actions.webp": [
+        ("dog_sniff", D), ("dog_dig", (32, (27, 22))), ("dog_chest", (32, (28, 22))), ("dog_key", (32, (28, 22))),
+        ("dog_bark", D), ("dog_wow", D), ("dog_scarf", (32, (28, 22))), ("dog_shield", (32, (28, 30))),
+        ("dog_potion", D), ("dog_stars", (32, (26, 28))), ("dog_butterfly", D), ("dog_cat", (32, (28, 22))),
+    ],
+    "sheet-07-dog-moods.webp": [
+        ("dog_sit", D), ("dog_walk", D), ("dog_run", (32, (27, 20))), ("dog_sleep", (32, (26, 18))),
+        ("dog_wag", D), ("dog_bow", D), ("dog_bone", D), ("dog_lick", D),
+        ("dog_cheer", D), ("dog_shy", D), ("dog_hat", (32, (26, 28))), ("dog_star", D),
+    ],
 }
 # small sprites for the board, made from the big portraits
 SMALL = {"elis": "elis_front", "elis_cast": "elis_cast_s", "mama": "mama_small", "nana": "nana_small"}
-KEEP_BITS = {"elis_cast", "nana_think", "teapot", "angry_teapot_act", "grumpy_jam_act", "dust_bunny_act", "elis_tea", "bard_act"}
+KEEP_BITS = {"dog_stars", "dog_shield", "dog_dig", "elis_cast", "nana_think", "teapot", "angry_teapot_act", "grumpy_jam_act", "dust_bunny_act", "elis_tea", "bard_act"}
 
 
 def background(a):

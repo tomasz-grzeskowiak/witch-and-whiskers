@@ -31,6 +31,7 @@ The magical cellar is so large because Mama, at nine, made it bigger. Twice.
 | Whiskers | Black cat, bright eyes | Moves by himself, has nine lives, has opinions. In Polish he is Wąsik |
 | Mama Witch (Beatrice) | Short dark brown hair, brown eyes, emerald, cream and brown clothes | Strict but loving. Sells what protects: more health, more potions |
 | Nana Witch (Annabelle) | Red hair, blue eyes, copper and burgundy clothes | Playful, a little chaotic. Sells what hits harder: her broom, a quicker Flame. Tells stories. Secretly made Grimble |
+| Daffy | A little golden mutt with floppy ears | Lost in the cellar, too shy to ask for his bone back. Once rescued he lives in the kitchen and now and then runs down to help. Never fights, never replaces Whiskers. In Polish he is Daffinek |
 | Grimble | Purple, round, floating on smoke; big curled horns with purple fire on the points, angry glowing eyes, a grin full of fangs | The thief and the last boss. Lonely rather than evil. In Polish he is Grymas |
 | Bartholomew the Mostly Wise | Wizard | Gives away magic things |
 | Pim | Travelling merchant | Sells potions, fish and skills |
@@ -145,6 +146,24 @@ Two rooms have somebody friendly in them. They stand still, block one tile, and 
 |---|---|---|---|
 | Mrs. Hoot, the librarian (an owl) | The Overdue Library | Her overdue book, which lies somewhere on the floor. You carry it over your head | A magic page: a charm if you have more charms than hexes, a hex if more hexes, a coin toss if even |
 | Great-Grandma Agatha (a ghost) | The Cave of a Thousand Candles | Three lit candles (fewer if the room has fewer) | Something to wear, knitted on the spot |
+
+### Daffy, the little lost dog
+
+Until somebody brings him home, Daffy (in Polish Daffinek) can be sitting on any ordinary floor from floor 2 on, with a question mark over his head: a 30% chance on each such floor that has no other friend, never in the cats' room and never in the Daily Cellar. His bone lies somewhere on the same floor. Pick it up (you carry it over your head, like Mrs. Hoot's book) and walk into him: he grabs it and runs up the stairs. If you leave the floor without giving it back, the bone stays behind and Daffy turns up lost again some other time.
+
+From then on (`meta.dog`):
+
+- He sleeps in his own bed next to Whiskers' basket in the kitchen. Click the bed to pet him; he shows a different mood each time (wagging, licking your nose, cuddling Whiskers, wearing your hat, a butterfly on his nose...).
+- On about one ordinary floor in four he runs down for three turns. Never on a boss floor (he is scared of bosses) and never in the Daily Cellar. He turns up on a free tile next to the witch and does one good thing, chosen at random from what makes sense:
+
+| Help | What happens |
+|---|---|
+| Digs | A chest appears on his tile |
+| Brings a potion | +1 potion in the bag |
+| Shields | The next hit on the witch is blocked (only when she has no shield yet) |
+| Barks | The nearest awake monster within 4 tiles (never a boss) stands still for 3 turns. Only when a monster is near, and then twice as likely |
+
+He never fights, nothing can hurt him, nobody can steer him, and he goes home by himself. Whiskers stays the witch's partner. On the win screen Daffy cheers with the family (after the Mighty Witch he looks shy).
 
 ### Reading the board
 
@@ -319,6 +338,7 @@ The kitchen is floor 0, a permanent home. It is the painted kitchen picture with
 | The trophy shelf | Things brought home from bosses; they also appear in the picture |
 | The fireplace | Family stories, unlocked by Grimoire pages |
 | The kitchen table | Notice board: deepest floor, rescues, wins, rooms seen, pages, endings found |
+| Daffy's bed | Only after Daffy is rescued: pet him, and he shows a different mood each time |
 | The cellar door | Start an attempt |
 
 Coins, upgrades, the Grimoire, trophies, the bestiary and the bond are permanent. Every defeat adds 1 max health, up to +9. Elisabeth starts with 9 health. When Whiskers runs out of lives, a new moon rises and he has nine again, so nobody gets stuck.

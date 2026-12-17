@@ -27,13 +27,15 @@ The magical cellar is so large because Mama, at nine, made it bigger. Twice.
 
 | Who | Look | Role |
 |---|---|---|
-| Elisabeth (Ellie) | Young, dark blonde hair, brown eyes, purple witch outfit and big hat | The player. Curious, brave, a bit impulsive |
-| Whiskers | Black cat, bright eyes | Moves by himself, has nine lives, has opinions |
-| Mama Witch (Beatrice) | Short dark brown hair, brown eyes, emerald, cream and brown clothes | Strict but loving. Teaches protective magic in the kitchen |
-| Nana Witch (Annabelle) | Red hair, blue eyes, copper and burgundy clothes | Playful, a little chaotic. Teaches ancient magic, tells stories. Secretly made Grimble |
-| Grimble | Small, purple, glowing eyes, mischievous grin | The thief and the last boss. Lonely rather than evil |
+| The Little Witch (Elisabeth) | Young, dark blonde hair, brown eyes, purple witch outfit and big hat | The player. Curious, brave, a bit impulsive |
+| Whiskers | Black cat, bright eyes | Moves by himself, has nine lives, has opinions. In Polish he is Wąsik |
+| Mama Witch (Beatrice) | Short dark brown hair, brown eyes, emerald, cream and brown clothes | Strict but loving. Sells what protects: more health, more potions |
+| Nana Witch (Annabelle) | Red hair, blue eyes, copper and burgundy clothes | Playful, a little chaotic. Sells what hits harder: her broom, a quicker Flame. Tells stories. Secretly made Grimble |
+| Grimble | Purple, round, floating on smoke; big curled horns with purple fire on the points, angry glowing eyes, a grin full of fangs | The thief and the last boss. Lonely rather than evil. In Polish he is Grymas |
 | Bartholomew the Mostly Wise | Wizard | Gives away magic things |
 | Pim | Travelling merchant | Sells potions, fish and skills |
+
+The game calls the family by these titles: the Little Witch, Mama Witch and Nana Witch (in Polish Mała Wiedźma, Mama Wiedźma and Nana Wiedźma; short Mama and Nana). Their own names come up rarely: in the intro, on the Grimoire pages, and when Mama is cross.
 | Gerald | A polite ghost | Health or skills |
 | Ms. Quill | A raven who takes notes | Weakens the next boss |
 | A lost knight | Tiny knight, huge armour | A spare helmet, or directions to the next rooms (slightly wrong) |
@@ -66,7 +68,7 @@ The three bosses on floors 3, 5 and 7 are picked from four. Each one has its own
 | Queen Silka | The Silken Palace | Throws webs at the red tiles every 4 turns | A slightly sticky curtain at the window |
 | King Rattlebones | The Royal Lost and Found | Charges along the red line; calls two skeletons once when hurt. Wears Nana's slippers | Nana's slippers |
 | Professor Patchwork | The Room of Very Bad Ideas | Three phases: bursts of red tiles, then calls toys, then charges | A small, singed teddy on a chair |
-| Grimble | The Heart Beneath the House (always floor 9) | Blinks around, burns red tiles, calls wisps below half health, and borrows a trick from every boss met in this attempt | After The Wise Witch or the family ending: Grimble at the table. After the others: Grimble in a purple jar on the jam shelf |
+| Grimble | The Heart Beneath the House (always floor 9) | Blinks around, burns red tiles, calls wisps below half health, and borrows a trick from every boss met in this attempt | In the kitchen afterwards, the warmest ending reached so far decides where he is: a purple kitten by Whiskers' basket, Grimble on a chair at the table, Grimble in the cellar doorway as its Keeper, or (after the Mighty Witch only) back in his jar on the jam shelf |
 
 Boss health grows with depth: the same boss has 1.3 times the health on floor 5 and 1.8 times on floor 7. On floor 7 bosses also hit 1 harder. A big health bar with the boss's name sits on the top wall during the fight. With the bot, a boss floor takes about 32 to 38 turns.
 
@@ -80,10 +82,10 @@ The ending depends on the charms (gentle magic) and hexes (mighty magic) picked 
 
 | Ending | When | In short |
 |---|---|---|
-| The Little Witch | Mostly charms, or neither | Elisabeth sits with Grimble until he calms down and helps him into a nicer jar, with air holes and a window |
-| The Mighty Witch | Mostly hexes | She seals Grimble in a jar of solid light. Mama and Nana exchange a look |
-| The Wise Witch | Both sides: the smaller one is at least 30% of all levels | A leash made of starlight instead of a jar. Grimble becomes a friend, and a lot of work |
-| A Family of Witches (secret) | The Wise Witch with all nine Grimoire pages | Elisabeth calls for help. Three witches, one spell: not a jar, not a leash, a place at the table. Nana sings all eleven verses |
+| The Kind Witch | Mostly charms, or neither | Elisabeth sits with Grimble until he calms down and takes him upstairs. Nana sets another place: Grimble is a friend now and sits at the table |
+| The Mighty Witch | Mostly hexes | She beats him and puts him back into his old jam jar, which goes back on the top shelf where it stood for fifty years. Nobody is very happy about it |
+| The Wise Witch | Both sides: the smaller one is at least 30% of all levels | Grimble gets a job: Keeper of the Cellar. He rearranges the rooms every night (which is why the cellar is never the same) and comes up for tea on Sundays |
+| A Life to Give (secret) | The Wise Witch with all nine Grimoire pages | Grimble is made of magic only and starts to fade. Whiskers gives him one of his nine lives, and he becomes a small purple kitten: Whiskers' younger brother |
 
 ## The Daily Cellar
 
@@ -309,10 +311,10 @@ The kitchen is floor 0, a permanent home. It is the painted kitchen picture with
 
 | Station | What it does |
 |---|---|
-| Mama | Upgrades: hat, moonlight, wider choice. A new remark each visit |
-| Nana | Upgrades: broom, jam-jar potions, stories. Remarks about the bosses you met |
+| Mama Witch | Defensive upgrades: sturdy hat (+2 health a level), healing potions (+1 starting potion). A new remark each visit |
+| Nana Witch | Offensive upgrades: iron-bound broom (+1 broom damage), moonlight (Flame recharges faster). Remarks about the bosses you met |
 | Whiskers' basket | Lives left, pet Whiskers (+1 bond once a day), choose his character, cat upgrades |
-| The Family Grimoire | Read the pages found so far |
+| The Family Grimoire | Read the pages found so far. Upgrades for learning: wider choice (4 skills to pick from), learned by heart (start with a random skill) |
 | The bookshelf | Bestiary of every monster met |
 | The trophy shelf | Things brought home from bosses; they also appear in the picture |
 | The fireplace | Family stories, unlocked by Grimoire pages |

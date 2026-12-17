@@ -3,6 +3,8 @@
 hedgehog.png, hedgehog_act.png   the garden's hedgehog, walking and curled up in a prickly ball (with an apple on its spines)
 owl.png                          Mrs. Hoot, the librarian (round glasses on a chain, a date stamp)
 toy_block.png                    a wooden letter block from the playroom
+grimble_cat.png                  Grimble as a little purple cat, after the secret ending (Whiskers sitting, recoloured)
+grimble_jar.png                  Grimble back in his jam jar, after the Mighty Witch ending (the jar, purple, with his eyes)
 
     python tools/drawn.py    # draws these too (after tools/sprites.py); then python tools/build.py --atlas
 """
@@ -119,7 +121,57 @@ def toy_block():
     return c
 
 
-ALL = {"hedgehog": hedgehog, "hedgehog_act": hedgehog_curled, "owl": owl, "toy_block": toy_block}
+def grimble_cat():
+    """Whiskers sitting, his black fur turned Grimble's purple and his eyes made to glow. Made from the cut sprite, so run sprites.py first."""
+    import colorsys
+    from PIL import Image
+    from drawn import OUT
+    src = np.array(Image.open(OUT / "cat_sitting.png").convert("RGBA"))
+    c = Canvas(src.shape[0])
+    for y in range(src.shape[0]):
+        for x in range(src.shape[1]):
+            r, g, b, a = src[y, x]
+            if not a:
+                continue
+            h, l, s = colorsys.rgb_to_hls(r / 255, g / 255, b / 255)
+            if s > .35 and l > .3 and 60 < h * 360 < 180:       # green eyes become Grimble's glowing yellow
+                r2, g2, b2 = colorsys.hls_to_rgb(48 / 360, min(.75, l + .15), .95)
+            elif s > .35 and l > .3:                            # pink ears and nose stay pink
+                r2, g2, b2 = r / 255, g / 255, b / 255
+            else:                                               # the fur: Grimble's indigo purple, lighter than Whiskers
+                r2, g2, b2 = colorsys.hls_to_rgb(255 / 360, min(.7, l * 1.3 + .16), .45)
+            c.px[y, x] = [int(r2 * 255), int(g2 * 255), int(b2 * 255), a]
+    return c
+
+
+def grimble_jar():
+    """The jam jar with Grimble inside: the jam turned purple and two glowing eyes looking out. Made from the cut sprite."""
+    import colorsys
+    from PIL import Image
+    from drawn import OUT
+    src = np.array(Image.open(OUT / "jam_jar.png").convert("RGBA"))
+    c = Canvas(src.shape[0])
+    for y in range(src.shape[0]):
+        for x in range(src.shape[1]):
+            r, g, b, a = src[y, x]
+            if not a:
+                continue
+            h, l, s = colorsys.rgb_to_hls(r / 255, g / 255, b / 255)
+            if s > .2 and y >= 15:                              # the glass and the jam, not the cloth lid
+                r2, g2, b2 = colorsys.hls_to_rgb(255 / 360, min(.8, l + .06), .55)
+                c.px[y, x] = [int(r2 * 255), int(g2 * 255), int(b2 * 255), a]
+            else:
+                c.px[y, x] = [r, g, b, a]
+    # two big eyes pressed to the glass, like Grimble's own: yellow ring, dark pupil, a white glint
+    for ex in (11.5, 18.5):
+        c.fill(c.ellipse(ex, 21, 2.6, 2.8), "#f2c84b")
+        c.fill(c.ellipse(ex + .3, 21.6, 1.3, 1.6), "#1d1430")
+        c.px[19, int(ex) - 1] = [255, 255, 255, 255]
+    c.fill(c.ellipse(15, 26, 1.6, .6), "#ffc4d2")    # a small, unhappy mouth
+    return c
+
+
+ALL = {"grimble_jar": grimble_jar, "hedgehog": hedgehog, "hedgehog_act": hedgehog_curled, "owl": owl, "toy_block": toy_block, "grimble_cat": grimble_cat}
 
 
 def save_all():

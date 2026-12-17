@@ -144,7 +144,7 @@ ${li('sack','<b>Jars and baskets.</b> Walk into them to break them: coins, potio
 ${li('bomb','<b>Bomb.</b> Walk into it to knock it up to 3 tiles away and light it. It explodes after your next move: 5 damage to monsters, 3 to you.')}
 ${li('toy_block','<b>Toy blocks.</b> In the playroom. Walk into one to push it: it fills lava and water and bonks monsters for 3.')}
 ${li('socks','<b>Soap, chutes and belts.</b> Soap makes you slide to the far side, a laundry chute drops you out of the other one, and a belt carries whoever stands still on it.')}
-${li('owl','<b>Friends.</b> Mrs. Hoot in the library and Great-Grandma Agatha in the candle cave each help you once. Walk into them to talk.')}
+${li('owl','<b>Friends.</b> Mrs. Hoot in the library and Great-Grandma Agatha in the candle cave each help you once, and somewhere a little lost dog is missing his bone. Walk into them to talk.')}
 ${li('socks','<b>Something to wear.</b> One slot. It always works: socks against webs, boots for water, slippers for lava and more.')}
 ${li('watch','<b>Something to use (5).</b> One slot. Turn back time, send a monster a love letter, drink cocoa. Recharges slowly.')}
 ${li('spellbook','<b>Magic pages.</b> Gold pages teach a charm, red pages teach a hex.')}
@@ -336,6 +336,26 @@ owlthanks:()=>'“Only sixty years late. Hoo.” Mrs. Hoot stamps the book and h
 agathaask:n=>`“Too dark to knit, dear,” says Great-Grandma Agatha. “Light ${n===1?'one more candle':n+' more candles'} for me?”`,
 agathathanks:()=>'“Much better.” Great-Grandma Agatha’s needles click, and she hands you something she has just knitted.',agathabye:()=>'“Off you go, dear. Wrap up warm.”'});
 Object.assign(POP,{slide:['Whee!','p'],chute:['Whoosh!','p'],bonk:['Bonk!','p'],bridge:['Plop!','p'],prickly:['Prickly!','p'],latebook:['A book!','p'],owlthanks:['Hoo!','p'],agathathanks:['Knitted!','p']});
+// Daffy, the little lost mutt: his bone, his thanks, and his visits once he lives in the kitchen
+FOLK.dog=['dog_shy','Daffy, a little lost mutt'];ITEM.bone='Daffy’s bone. Carry it back to him.';
+Object.assign(SAY,{dogbone:()=>'You pick up a well-chewed bone. It must be Daffy’s.',
+dogask:()=>'“Woof?” A little mutt looks up at you with big sad eyes. The tag on his collar says DAFFY. He has lost his bone somewhere on this floor.',
+dogthanks:()=>'Daffy grabs his bone, wags so hard that he falls over, and runs off up the stairs. From now on he lives in the kitchen, next to Whiskers.',
+dogvisit:([k,f])=>k==='bark'?`Daffy runs down from the kitchen and barks at ${the(f)}. It is so startled that it stands still for 3 turns.`:{dig:'Daffy scampers down from the kitchen, digs like mad and turns up a chest!',
+  potion:'Daffy trots down from the kitchen with a potion in his mouth. A bit soggy. It still works.',shield:'Daffy runs down from the kitchen and sits in front of you like a little shield. The next hit bounces off.'}[k],
+dogbye:()=>'Daffy licks your hand and runs back home.'});
+Object.assign(POP,{dogbone:['A bone!','p'],dogthanks:['Woof!','p'],dogvisit:['Woof!','p']});
+Object.assign(TIP,{dog:'A little lost dog sits here, too shy to ask for help. His bone is lying somewhere on this floor: pick it up and walk into him.',
+dogvisit:'Now and then Daffy runs down to help for a moment. He never fights, nothing can hurt him, and he goes home by himself.'});
+Object.assign(L,{lookDog:'<b>Daffy, a little lost mutt.</b> His bone is somewhere on this floor. Pick it up and walk into him.',lookVisit:'<b>Daffy.</b> Just visiting. He runs home in a moment.',carryBone:'You are carrying Daffy’s bone.',
+dogT:'Daffy',dogSub:'Daffy lives in the kitchen now, in his own bed next to Whiskers. Now and then he runs down to the cellar to help you for a moment.',petDog:'Pet Daffy'});
+// what Daffy is up to when you pet him in the kitchen
+const DOGPETS=[['dog_wag','Daffy wags so hard that the whole back half of him wags too.'],['dog_lick','Daffy licks your nose. Then your ear. Then, to be fair, the other ear.'],
+['dog_cat','Daffy cuddles up to Whiskers. Whiskers pretends to be asleep, and does not move away.'],['dog_butterfly','A butterfly has landed on Daffy’s nose. He is holding very, very still.'],
+['dog_hat','Daffy has borrowed your hat. He thinks it makes him a witch. Nobody has the heart to tell him.'],['dog_star','Daffy brings you a star he found in the cellar. Nobody knows how it got there.'],
+['dog_bow','Daffy bows down with his tail in the air. That means: play with me! Right now!'],['dog_bone','Daffy is chewing his bone, very carefully, so that it lasts for ever.'],
+['dog_scarf','Daffy has found Mama’s scarf. He has decided it is his now.'],['dog_cheer','Daffy jumps up and down. You are home! You are home! You are home!']];
+let dogMood=-1;
 Object.assign(TIP,{soap:'Soap is slippery: step on it and you slide to the far side, unless something lying there stops you. Monsters knocked onto it slide too.',
 chute:'The two laundry chutes are joined: step into one and you come out of the other. Monsters knocked into one go too.',
 belt:'Conveyor belts carry whoever stands still on them one tile every turn, the way the arrows point. Walking across is fine. Monsters ride too, even into the hot trays.',
@@ -352,7 +372,7 @@ const TUT=['t_move','t_cat','t_spell','t_stairs'];
 const tut=()=>{meta.tips=meta.tips||{};if(tip||!G||G.floor!==1||(meta.deaths||meta.wins)&&!meta.tips.t_move)return;const k=TUT.find(q=>!meta.tips[q]);if(k&&G.turn>=7*TUT.indexOf(k)){meta.tips[k]=1;tip={k,n:7}}};
 
 // ---- sound
-let ac; const SND={step:[150,.03,.03,'square'],hit:[220,.07,.07,'square'],me:[90,.16,.12,'sawtooth'],fire:[520,.18,.06,'triangle'],gold:[880,.1,.06,'triangle'],win:[660,.4,.08,'triangle'],cat:[640,.12,.05,'triangle']};
+let ac; const SND={step:[150,.03,.03,'square'],hit:[220,.07,.07,'square'],me:[90,.16,.12,'sawtooth'],fire:[520,.18,.06,'triangle'],gold:[880,.1,.06,'triangle'],win:[660,.4,.08,'triangle'],cat:[640,.12,.05,'triangle'],dog:[420,.08,.06,'square']};
 // A small music box. Each number is a note of the scale, 0 is a rest.
 const SCALE=[0,261.6,293.7,329.6,349.2,392,440,493.9,523.3,587.3,659.3,698.5,784],TUNE=[5,0,8,10,0,8,9,0,6,8,0,0, 5,0,8,10,0,12,11,0,9,10,0,0, 10,0,9,8,0,6,5,0,6,8,0,5, 4,0,6,8,0,6,5,0,3,1,0,0],BASS=[1,4,1,5,6,5,4,1];
 let beat=0,box=null;
@@ -406,6 +426,7 @@ function draw(now=performance.now()){
   // the tile under the mouse gets a frame when you could stand there
   if(hov&&!screen&&!aim&&!isW(hov.x,hov.y)){const {x,y}=hov;if(!boxAt(G,x,y)&&!bombAt(G,x,y)&&!toyAt(G,x,y)&&!npcAt(G,x,y)&&!(lava(G,x,y)&&!has(G,'slippers'))&&!(water(G,x,y)&&!has(G,'boots'))){g.strokeStyle='rgba(255,244,216,.75)';g.lineWidth=3;g.strokeRect(x*S+4,y*S+4,S-8,S-8)}}
   for(const o of G.toys||[]){shadow(o.x,o.y,.34,.4);spr('toy_block',o.x,o.y,{img:o.id%3?tint('toy'+o.id%3,'toy_block',(h,s,l)=>[(h+[0,130,210][o.id%3])%360,s,l]):null})}
+  if(G.visit&&G.visit.k){const v=G.visit,n=v.t<=1?'dog_run':{dig:'dog_dig',potion:'dog_potion',shield:'dog_shield',bark:'dog_bark'}[v.k],to=n==='dog_run'?G.stairs:v.k==='bark'?null:G.p;shadow(v.x,v.y,.24,.3);spr(n,v.x,v.y,{...breathe(now,77,1),flip:to?to.x<v.x:false})}
   if(G.npc){const n=G.npc,f=FOLK[n.k],bob=calm?0:Math.sin(now/400)*.05;shadow(n.x,n.y,.3,.3);spr(f[0],n.x,n.y+(n.k==='agatha'?bob-.08:0),{...breathe(now,7,1),a:n.k==='agatha'?.88:1,flip:G.p.x<n.x});
     if(!n.done){g.fillStyle='#fff4d8';g.strokeStyle='#1a1024';g.lineWidth=3;g.beginPath();g.arc(n.x*S+50,n.y*S+2,12,0,7);g.fill();g.stroke();g.fillStyle='#1a1024';g.font='600 20px "Pixelify Sans",monospace';g.textAlign='center';g.fillText('?',n.x*S+50,n.y*S+9);g.textAlign='left'}
     else spr('heart',n.x+.35,n.y-.6,{s:.7})}
@@ -441,7 +462,7 @@ function draw(now=performance.now()){
     if(!e.down&&!e.asleep)shadow(x,air,e.cat?.26:FOES[e.k]&&FOES[e.k].boss?.46:FOES[e.k]&&FOES[e.k].small?.22:.3,.32-hop*.8);
     const br=breathe(now,e.id,FOES[e.k]&&FOES[e.k].still);
     const hurtNow=flash[e.id]&&now-flash[e.id]<170; if(hurtNow)g.filter='brightness(2.2)';
-    if(e.me){const n=flash[1]&&now-flash[1]<320?'elis_hurt':busy==='cast'?'elis_cast_s':busy==='broom'?'elis_broom':'elis_walk';if(G.shield){g.strokeStyle='#8fe0ff';g.lineWidth=3;g.beginPath();g.arc(x*S+32,y*S+36,36,0,7);g.stroke()}spr(n,x,y,{...br,flip:e.face<0,img:witchLook(n)});if(G.book)spr('spellbook',x+.3,y-.55,{s:.6,img:LATE()})}
+    if(e.me){const n=flash[1]&&now-flash[1]<320?'elis_hurt':busy==='cast'?'elis_cast_s':busy==='broom'?'elis_broom':'elis_walk';if(G.shield){g.strokeStyle='#8fe0ff';g.lineWidth=3;g.beginPath();g.arc(x*S+32,y*S+36,36,0,7);g.stroke()}spr(n,x,y,{...br,flip:e.face<0,img:witchLook(n)});if(G.book)spr('spellbook',x+.3,y-.55,{s:.6,img:LATE()});if(G.bone)spr('bone',x+.3,y-.5,{s:.6})}
     else if(e.cat){const n=leap>now?'cat_leap':e.plan==='sleep'?'cat_sleeping':e.plan==='hide'?'cat_angry':'cat_walk';spr(n,x,y,{...(e.plan==='sleep'?breathe(now,e.id,1):{}),img:catLook(n),flip:e.face<0});
       if(e.plan==='sleep'){g.fillStyle='#fff';g.font='600 20px "Pixelify Sans",monospace';g.fillText(L.zzz,x*S+34,y*S+20)}
       else if(e.plan!=='follow')spr(e.plan==='hunt'?'sword':'shield',x+.28,y-.42,{s:.8});
@@ -461,7 +482,7 @@ function draw(now=performance.now()){
   // the candle cave is dark, except near you, near Whiskers and near lit candles; danger stays visible
   if(DARK()){const d=document.createElement('canvas');d.width=d.height=704;const q=d.getContext('2d');q.fillStyle='rgba(10,4,16,.8)';q.fillRect(0,0,704,704);q.globalCompositeOperation='destination-out';
     const hole=(x,y,r)=>{const z=q.createRadialGradient(x*S+32,y*S+32,r*.35,x*S+32,y*S+32,r);z.addColorStop(0,'#000');z.addColorStop(1,'#0000');q.fillStyle=z;q.fillRect(0,0,704,704)};
-    hole(P.x,P.y,190);if(!G.cat.away)hole((pos[2]||G.cat).x,(pos[2]||G.cat).y,90);for(const o of G.boxes||[])hole(o.x,o.y,o.lit?170:46);if(G.stairs)hole(G.stairs.x,G.stairs.y,50);if(G.npc)hole(G.npc.x,G.npc.y,70);g.drawImage(d,0,0);
+    hole(P.x,P.y,190);if(!G.cat.away)hole((pos[2]||G.cat).x,(pos[2]||G.cat).y,90);for(const o of G.boxes||[])hole(o.x,o.y,o.lit?170:46);if(G.stairs)hole(G.stairs.x,G.stairs.y,50);if(G.npc)hole(G.npc.x,G.npc.y,70);if(G.visit&&G.visit.k)hole(G.visit.x,G.visit.y,60);g.drawImage(d,0,0);
     for(const m of G.marks){g.strokeStyle='#ff8d7a';g.lineWidth=3;g.strokeRect(m.x*S+5,m.y*S+5,S-10,S-10)}}
   if(G.room==='moon'){g.fillStyle='rgba(60,80,160,.16)';g.fillRect(0,0,704,704)}
   // a big health bar for the boss, on the top wall
@@ -472,7 +493,7 @@ function draw(now=performance.now()){
   fx=fx.filter(f=>now-f.s<f.d);
   for(const f of fx){const t=Math.max(0,(now-f.s)/f.d);if(now<f.s)continue;
     if(f.n!==undefined){const nt=f.c==='name';g.font=`600 ${nt?Math.min(50,1150/f.n.length):30}px "Pixelify Sans",monospace`;g.textAlign='center';if(nt)g.globalAlpha=Math.min(1,3*(1-t));const X=f.x*S+32,Y=f.y*S+16-(nt?0:t*30);g.lineWidth=6;g.strokeStyle='#1a1024';g.strokeText(f.n,X,Y);g.fillStyle=f.c==='me'?'#ff7d7d':f.c==='heal'?'#a9ec67':'#fff0c9';g.fillText(f.n,X,Y);g.textAlign='left';g.globalAlpha=1}
-    else{let x=f.x,y=f.y;if(f.from){x=f.from[0]+(f.x-f.from[0])*Math.min(1,t*1.6);y=f.from[1]+(f.y-f.from[1])*Math.min(1,t*1.6)}spr(f.k,x,y-.2,{a:1-t*t,s:1+t*.5,img:f.img})}}
+    else{let x=f.x,y=f.y;if(f.from){x=f.from[0]+(f.x-f.from[0])*Math.min(1,t*1.6);y=f.from[1]+(f.y-f.from[1])*Math.min(1,t*1.6)}spr(f.k,x,y-.2,{a:1-t*t,s:1+t*.5,img:f.img,flip:f.flip})}}
 }
 const LATE=()=>tint('late','spellbook',(h,s,l)=>h>250&&h<330?[150,.55,l]:null);
 const SNACK={mushrooms:'healing',bakery:'teapot',moon:'sparkle',cats:'fish'};
@@ -529,17 +550,18 @@ const gstate=()=>{const e=meta.ends||{};return e.family?'family':e.little?'littl
 // After the Mighty Witch only, he is back in his jar on the top shelf
 const GJAR=[620,112,1.3];
 function kpic(withFamily){
-  const key=[withFamily,G&&G.state==='dead',...Object.keys(meta.trophies||{}),meta.wins,gstate()].join('|');if(kit[key])return kit[key];
+  const key=[withFamily,G&&G.state==='dead',...Object.keys(meta.trophies||{}),meta.wins,gstate(),meta.dog].join('|');if(kit[key])return kit[key];
   const c=document.createElement('canvas');c.width=836;c.height=470;const q=c.getContext('2d');q.imageSmoothingEnabled=false;q.drawImage(KIMG,0,0);
   const d=([n,x,y,s])=>{const f=F[n];q.drawImage(img,f.x,f.y,f.w,f.h,Math.round(x-f.w*s/2),Math.round(y-f.h*s),f.w*s,f.h*s)};
   for(const k in TROPHIES)if((meta.trophies||{})[k]&&k!=='grimble')d(TROPHIES[k]);
   if(meta.wins)d(gstate()==='mighty'?['grimble_jar',...GJAR]:GRIM[gstate()]);
+  if(meta.dog){d(['dog_bed',254,452,2]);d(['dog_sleep',254,440,1.7])}
   if(withFamily){d(KPOS.nana);d(KPOS.mama);d(G&&G.state==='dead'?['elis_hurt',330,462,2.6]:KPOS.elis)}
   d(meta.lives<4?['cat_sulk',100,378,2]:KPOS.cat);
   return kit[key]=c.toDataURL()}
 // clickable spots on the picture, in percent: left, top, width, height
-const SPOTS={door:['The cellar door',83,27,14,30],mama:['Mama Witch',71,49,12,22],nana:['Nana Witch',18,52,12,22],basket:['Whiskers\' basket',4,71,18,22],grimoire:['The Family Grimoire',74,80,14,16],shelf:['The bookshelf',0,21,8,32],trophies:['The trophy shelf',67,3,16,19],fire:['The fireplace',32,21,16,24],table:['The kitchen table',38,52,24,24]};
-const kitchen=(spots=true)=>`<div class="kitchen"><img alt="${L.kitchenAlt}" src="${kpic(spots)}">${spots?Object.entries(SPOTS).map(([k,[t,x,y,w,h]])=>`<button class="hs" data-a="st" data-k="${k}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%" aria-label="${t}"><span>${t}</span></button>`).join(''):''}</div>`;
+const SPOTS={door:['The cellar door',83,27,14,30],mama:['Mama Witch',71,49,12,22],nana:['Nana Witch',18,52,12,22],basket:['Whiskers\' basket',4,71,18,22],grimoire:['The Family Grimoire',74,80,14,16],shelf:['The bookshelf',0,21,8,32],trophies:['The trophy shelf',67,3,16,19],fire:['The fireplace',32,21,16,24],table:['The kitchen table',38,52,24,24],dog:['Daffy\'s bed',26,85,9,14]};
+const kitchen=(spots=true)=>`<div class="kitchen"><img alt="${L.kitchenAlt}" src="${kpic(spots)}">${spots?Object.entries(SPOTS).filter(([k])=>k!=='dog'||meta.dog).map(([k,[t,x,y,w,h]])=>`<button class="hs" data-a="st" data-k="${k}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%" aria-label="${t}"><span>${t}</span></button>`).join(''):''}</div>`;
 // ---- screens
 let screen=null, hist=[], tip=null;
 function show(fn){screen=fn;ov.innerHTML=fn();ov.classList.add('on');ov.scrollTop=0;const b=ov.querySelector('.go')||ov.querySelector('button:not(.hs)')||ov.querySelector('button');b&&b.focus({preventScroll:true})}
@@ -565,6 +587,7 @@ const station=k=>{
   if(k==='nana'){const t=Object.keys(meta.trophies||{}).filter(q=>NANAT[q]);return head('nana',L.nanaT,t.length?NANAT[t[(meta.deaths+meta.wins)%t.length]]:pickLine(NANA))+`<p class="soft">${L.nanaInfo}</p>`+perks(['broom','moon'])+back}
   if(k==='basket')return head(meta.lives<4?'cat_sulk':'cat_sleeping',L.catName,L.livesBox(meta.lives,meta.nights))+`<div class="row">${btn('pet',L.pet,'')}</div><p class="soft" id="petline"></p>`+bondBox()+perks(['claws','treats'])+back;
   if(k==='grimoire')return grimoire();
+  if(k==='dog'){const m=DOGPETS[dogMood];return head(m?m[0]:'dog_wag',L.dogT,L.dogSub)+`<div class="row">${btn('petdog',L.petDog,'')}</div><p class="soft" id="petline">${m?m[1]:''}</p>`+back}
   if(k==='shelf'){const s=Object.keys(NAMES).filter(q=>q!=='storm'&&FOES[q]);return `<h2>${L.bestiary}</h2><p class="soft">${L.bestiaryInfo(s.filter(q=>(meta.seen||{})[q]).length,s.length)}</p><div class="cards two">${s.map(q=>(meta.seen||{})[q]?`<div class="card">${ic(sk(q),40)}<span><b>${nm(q)}</b>${NAMES[q][1]}</span></div>`:`<div class="card no"><i class="hole" style="width:32px;height:32px;margin:4px"></i><span><b>???</b>${L.notMet}</span></div>`).join('')}</div>`+back}
   if(k==='trophies')return `<h2>${L.trophyT}</h2><p class="soft">${L.trophyInfo}</p><div class="cards">${Object.entries(TROPHIES).map(([q,t])=>(meta.trophies||{})[q]&&(q!=='grimble'||meta.wins)?`<div class="card">${ic(q!=='grimble'?t[0]:gstate()==='mighty'?'grimble_jar':GRIM[gstate()][0],44)}<span><b>${nm(q)}</b>${q!=='grimble'?t[4]:gstate()==='mighty'?L.grimJar:GRIM[gstate()][4]}</span></div>`:`<div class="card no"><i class="hole" style="width:36px;height:36px;margin:4px"></i><span><b>${L.emptySpot}</b>${q==='grimble'?L.forEnd:L.forBoss}</span></div>`).join('')}</div>`+back;
   if(k==='fire'){const n=meta.pages||0;return head('nana_think',L.fireT,L.fireSub)+`<div class="book">${STORIES.filter(s=>s[0]<=n).map(s=>`<article><b>${s[1]}</b><p>${s[2]}</p></article>`).join('')}</div>${STORIES.some(s=>s[0]>n)?`<p class="soft">${L.moreStories}</p>`:''}`+back}
@@ -588,7 +611,7 @@ const shareText=r=>L.share(r);
 const dailyIntro=()=>`${cast([['grimoire',3],['elis_walk',3],['cat_walk',3]])}${L.dailyIntro()}<div class="row">${btn('dstart',L.dailyGo)}${btn('hub',L.notToday,'')}</div>`;
 const dailyBox=()=>{const r=meta.daily;return `<div class="daily"><p class="route" aria-label="${L.route}">${routeOf(r)}</p><p>${L.dailyLine(r,meta.streak)}</p><textarea readonly rows="5" aria-label="${L.resultAria}">${shareText(r)}</textarea><div class="row">${btn('copy',L.copy,'')}</div><p class="soft" id="copied">${L.midnight}</p></div>`};
 const dailyEnd=()=>`${cast([[meta.daily.won?'grimble_small':'cat_sleeping',3]])}<h2>${meta.daily.won?L.dailyDoneT:L.dailyT}</h2>${meta.daily.won?'':`<p>${L.dailyCarry}</p>`}${dailyBox()}${btn('hub',L.backKitchen)}`;
-const hub=()=>`${kitchen(true)}<h2>${G&&G.state==='dead'?L.homeAgain:L.kitchenT}</h2>${G&&G.state==='dead'?`<p>${DEATH[meta.deaths%DEATH.length]}</p><p class="soft">${L.deadInfo(Math.min(9,meta.deaths))}</p>`:`<p>${L.hubInfo}</p>`}<div class="row stations">${Object.entries(SPOTS).filter(([k])=>k!=='door').map(([k,[t]])=>btn('st',t,'',k)).join('')}</div><div class="row">${btn('run',L.openDoor)}${btn('daily',dailyDone()?L.dailyResult:L.dailyT,'daily')}</div>`;
+const hub=()=>`${kitchen(true)}<h2>${G&&G.state==='dead'?L.homeAgain:L.kitchenT}</h2>${G&&G.state==='dead'?`<p>${DEATH[meta.deaths%DEATH.length]}</p><p class="soft">${L.deadInfo(Math.min(9,meta.deaths))}</p>`:`<p>${L.hubInfo}</p>`}<div class="row stations">${Object.entries(SPOTS).filter(([k])=>k!=='door'&&(k!=='dog'||meta.dog)).map(([k,[t]])=>btn('st',t,'',k)).join('')}</div><div class="row">${btn('run',L.openDoor)}${btn('daily',dailyDone()?L.dailyResult:L.dailyT,'daily')}</div>`;
 const grimoire=()=>{const n=meta.pages||0;return `<h2>${L.grimoireT}</h2>${n?'':`<p>${L.noPages}</p>`}<div class="book">${PAGES.slice(0,n).map(p=>`<article><b>${p[0]}</b><p>${p[1]}</p></article>`).join('')}</div>${n&&n<DIARY?`<p class="soft">${L.missing(DIARY-n)}</p>`:''}<p class="soft">${L.grimLearn}</p>${perks(['choice','memory'])}${btn('hub',L.closeBook)}`};
 const diary=grimoire;
 const pageFound=()=>{const p=PAGES[meta.pages-1];return `${ic('grimoire',64)}<h2>${L.pageT}</h2><div class="book"><article><b>${p[0]}</b><p>${p[1]}</p></article></div><p class="soft">${L.pageN(meta.pages,DIARY)}</p>${btn('left',meta.pages===DIARY?L.lookCatBtn:L.keepSafe)}`};
@@ -636,7 +659,7 @@ family:['A Life to Give',['With all nine pages, the Grimoire tells the whole sto
   '“A witch\'s cat has nine lives so that he can give them away,” Nana whispers. “Only to someone he has chosen.” Upstairs, the kettle goes on and the whole family squeezes round the table, a new little cat in the middle. Whiskers has a younger brother now. He pretends not to care, and washes the kitten\'s ears every evening.']]};
 // who stands on the last screen of each ending
 const ENDCAST={little:['mama','nana','grimble_small'],mighty:['grimble_jar'],wise:['grimble_small'],family:['mama','nana','grimble_cat']};
-const win=()=>{const e=ending(G),n=Object.keys(ENDN).filter(k=>(meta.ends||{})[k]).length,W=witchLook('elis_walk');return `<div class="cast">${bigW(W)}${ENDCAST[e].map(n=>ic(n,n==='mama'||n==='nana'?100:64)).join('')}${ic('cat_walk',56)}</div><h2>${END[e][0]}</h2>${END[e][1].map(t=>`<p>${t}</p>`).join('')}<p class="soft">${L.winStats(tally(G,CHARMS),tally(G,HEXES),meta.deaths,n,e,meta.pages||0)}</p>${G.daily&&meta.daily?dailyBox():''}${btn('hub',L.backKitchen)}`};
+const win=()=>{const e=ending(G),n=Object.keys(ENDN).filter(k=>(meta.ends||{})[k]).length,W=witchLook('elis_walk');return `<div class="cast">${bigW(W)}${ENDCAST[e].map(n=>ic(n,n==='mama'||n==='nana'?100:64)).join('')}${ic('cat_walk',56)}${meta.dog?ic(e==='mighty'?'dog_shy':'dog_cheer',52):''}</div><h2>${END[e][0]}</h2>${END[e][1].map(t=>`<p>${t}</p>`).join('')}<p class="soft">${L.winStats(tally(G,CHARMS),tally(G,HEXES),meta.deaths,n,e,meta.pages||0)}</p>${G.daily&&meta.daily?dailyBox():''}${btn('hub',L.backKitchen)}`};
 const bigW=W=>icL(W,'elis_walk',112);
 const wipe=()=>`<h2>${L.wipeT}</h2><p>${L.wipeInfo}</p><div class="row">${btn('title',L.noBack)}${btn('wiped',L.yesErase,'')}</div>`;
 /*PL*/
@@ -651,7 +674,7 @@ const A={help:()=>{if(screen===how)return;after=screen;show(how)},close:()=>{con
   copy:()=>{const t=ov.querySelector('.daily textarea'),c=$('#copied'),done=()=>{if(c)c.textContent=L.copied};if(navigator.clipboard)navigator.clipboard.writeText(t.value).then(done,()=>{t.select();document.execCommand('copy');done()});else{t.select();document.execCommand('copy');done()}},
   run:()=>{pending=pendingR=null;for(const k in pos)delete pos[k];fx=[];meta.tips=meta.tips||{};hist=[];tip=null;G=newRun(meta);for(let i=0;i<(meta.perks.memory||0);i++)takeBoon(G,offer(G)[0]);tut();hide();hud();save()},
   buy:k=>{if(buy(meta,k)){beep('gold');save()}redraw();hud();const b=ov.querySelector(`[data-a=buy][data-k=${k}]`);b&&b.focus({preventScroll:true})},
-  st:k=>{beep('step');show(()=>station(k))},pet:()=>{beep('cat');const p=$('#petline');if(p)p.textContent=PETS[Math.floor(Math.random()*PETS.length)];meta.bond=(meta.bond||0)+(meta.petted===new Date().toDateString()?0:1);meta.petted=new Date().toDateString();save()},
+  st:k=>{beep('step');show(()=>station(k))},petdog:()=>{beep('dog');dogMood=(Math.max(dogMood,0)+1+Math.floor(Math.random()*(DOGPETS.length-1)))%DOGPETS.length;redraw()},pet:()=>{beep('cat');const p=$('#petline');if(p)p.textContent=PETS[Math.floor(Math.random()*PETS.length)];meta.bond=(meta.bond||0)+(meta.petted===new Date().toDateString()?0:1);meta.petted=new Date().toDateString();save()},
   calm:()=>{calm=!calm;save();redraw()},
   boon:k=>{takeBoon(G,k);beep('gold');next()},
   event:k=>{const o=G.event.o[+k];if(!canTake(G,o))return;const end=settle(G,+k);beep(o.a==='rest'?'win':'gold');if(end)down();else{save();hud();ov.innerHTML=event();const f=ov.querySelector('.go');f&&f.focus({preventScroll:true})}},
@@ -669,6 +692,7 @@ ov.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.da
 let chatIn=7, quiet=0;
 function record(){
   const l=G.log.map(([k,o])=>SAY[k](o)),now=performance.now();if(l.length)hist.unshift(l);hist.length=Math.min(hist.length,6);
+  if(G.log.some(([k])=>k==='dogvisit'||k==='dogthanks'))setTimeout(()=>beep('dog'),140);
   const row={p:0,c:0};G.log.forEach(([k])=>{const q=POP[k];if(q){const o=q[1]==='c'?G.cat:G.p;fx.push({x:o.x,y:o.y-.5-.5*row[q[1]]++,n:q[0],s:now,d:1300})}});
   quiet=!l.length;if(tip&&--tip.n<=0)tip=null;
   if(G.state==='play'&&--chatIn<=0&&!l.length){const a=G.hp<=G.max*.35&&Math.random()<.7?LOWCHAT:CHAT;hist.unshift([`<span class="chat">${a[Math.floor(Math.random()*a.length)]}</span>`]);quiet=0;chatIn=9+Math.floor(Math.random()*9)}
@@ -715,9 +739,9 @@ let hov=null;
 // what the tile under the mouse is, in words
 function lookAt(x,y){const f=foeAt(G,x,y),b=G.foes.find(o=>o.down&&o.x===x&&o.y===y),it=G.items.find(o=>o.x===x&&o.y===y),m=G.marks.find(o=>o.x===x&&o.y===y),z=G.haz[y]&&G.haz[y][x],v=isW(x,y)?1:G.block[y][x],bx=boxAt(G,x,y),bo=bombAt(G,x,y);
   if(f)return f.ally?L.lookAlly(f):f.asleep?L.lookBook:f.curl?L.lookCurl(f):L.lookFoe(f);
-  if(b)return L.lookBones(b.down);if(catAt(G,x,y))return L.lookCat;if(npcAt(G,x,y))return L.lookNpc(G.npc);
+  if(b)return L.lookBones(b.down);if(catAt(G,x,y))return L.lookCat;if(npcAt(G,x,y))return G.npc.k==='dog'?L.lookDog:L.lookNpc(G.npc);if(G.visit&&G.visit.k&&G.visit.x===x&&G.visit.y===y)return L.lookVisit;
   if(bo)return bo.lit?L.lookLit:L.lookBomb;
-  if(x===G.p.x&&y===G.p.y)return `<b>${L.you}</b> ${broomText()}`+(G.book?' '+L.carryBook:'');
+  if(x===G.p.x&&y===G.p.y)return `<b>${L.you}</b> ${broomText()}`+(G.book?' '+L.carryBook:'')+(G.bone?' '+L.carryBone:'');
   if(m)return L.lookDanger(m);
   if(it)return it.k==='trinket'?`<b>${T[it.t][1]}.</b> ${T[it.t][2]}.`:`<b>${ITEM[it.k]}</b>`;
   if(toyAt(G,x,y))return L.lookToy;if(bx)return DARK()?bx.lit?L.lookLitCandle:L.lookCandle:L.lookBox;

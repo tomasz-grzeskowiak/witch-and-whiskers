@@ -170,7 +170,7 @@ GRIM.family[4]='Mały fioletowy kot o świecących oczach, zwinięty obok koszyk
 GRIM.little[4]='Grymas, na krześle, na którym nikt inny nie siada. Pod odpowiednim nadzorem.';
 GRIM.wise[4]='Grymas, Strażnik Piwnicy, przy drzwiach do piwnicy z niedzielnym raportem. To głównie o myszach.';
 for(const k in TRPL)TROPHIES[k][4]=TRPL[k];
-const SPPL={door:'Drzwi do piwnicy',mama:'Mama Wiedźma',nana:'Nana Wiedźma',basket:'Koszyk Wąsika',grimoire:'Rodzinna Księga',shelf:'Regał z książkami',trophies:'Półka z trofeami',fire:'Kominek',table:'Kuchenny stół'};
+const SPPL={dog:'Legowisko Daffinka',door:'Drzwi do piwnicy',mama:'Mama Wiedźma',nana:'Nana Wiedźma',basket:'Koszyk Wąsika',grimoire:'Rodzinna Księga',shelf:'Regał z książkami',trophies:'Półka z trofeami',fire:'Kominek',table:'Kuchenny stół'};
 for(const k in SPPL)SPOTS[k][0]=SPPL[k];
 Object.assign(RL,{hunter:['sword','Łowca',['Nigdy się nie boi: atakuje też duże potwory i bossów.','Nigdy się nie boi, atakuje nawet bossów i widzi zdobycz z daleka.','Nigdy się nie boi, atakuje nawet bossów, widzi dalej i drapie o 1 mocniej.']],
   thief:['gold_pouch','Złodziej',['Kradnie 1 dodatkową monetę z każdego pokonanego potwora i 2 na każdym nowym piętrze.','Kradnie 2 dodatkowe monety z każdego pokonanego potwora i 4 na każdym nowym piętrze.','Kradnie 2 dodatkowe monety z każdego pokonanego potwora, 6 na każdym nowym piętrze, a czasem eliksir.']],
@@ -303,7 +303,7 @@ ${li('sack','<b>Słoiki i kosze.</b> Wejdź w nie, żeby je rozbić: monety, eli
 ${li('bomb','<b>Bomba.</b> Wejdź w nią, żeby odbić ją do 3 pól dalej i zapalić. Wybucha po twoim następnym ruchu: 5 obrażeń dla potworów, 3 dla ciebie.')}
 ${li('toy_block','<b>Klocki.</b> W pokoju zabaw. Wejdź w klocek, żeby go pchnąć: zasypuje lawę i wodę, a potwora trafia za 3.')}
 ${li('socks','<b>Mydło, zsypy i taśmy.</b> Na mydle ślizgasz się na drugą stronę, zsyp na pranie wyrzuca cię drugim zsypem, a taśma przesuwa każdego, kto na niej stoi w miejscu.')}
-${li('owl','<b>Przyjaciele.</b> Pani Huhu w bibliotece i prababcia Agata w jaskini świec pomogą ci raz. Wejdź w nie, żeby porozmawiać.')}
+${li('owl','<b>Przyjaciele.</b> Pani Huhu w bibliotece i prababcia Agata w jaskini świec pomogą ci raz, a gdzieś mały zagubiony piesek szuka swojej kości. Wejdź w nie, żeby porozmawiać.')}
 ${li('socks','<b>Coś do noszenia.</b> Jedno miejsce. Działa zawsze: skarpety na sieci, kalosze na wodę, kapcie na lawę i więcej.')}
 ${li('watch','<b>Coś do użycia (5).</b> Jedno miejsce. Cofnij czas, wyślij potworowi list miłosny, wypij kakao. Ładuje się powoli.')}
 ${li('spellbook','<b>Magiczne strony.</b> Złote strony uczą uroku, czerwone klątwy.')}
@@ -339,6 +339,24 @@ Object.assign(SAY,{slide:()=>'Hop! Ślizgasz się po mydle.',chute:()=>'Szuuu! W
   agathathanks:()=>'„Od razu lepiej.” Druty prababci Agaty stukają i po chwili podaje ci coś, co właśnie zrobiła.',agathabye:()=>'„Leć już, kochanie. Ubierz się ciepło.”'});
 Object.assign(PF,{candle:['świecę','świece','świec']});
 Object.assign(POP,{slide:['Hop!','p'],chute:['Szuuu!','p'],bonk:['Bum!','p'],bridge:['Plum!','p'],prickly:['Kolce!','p'],latebook:['Książka!','p'],owlthanks:['Huhu!','p'],agathathanks:['Gotowe!','p']});
+// Daffinek (Daffinka, Daffinkowi, Daffinkiem, Daffinku)
+FOLK.dog=['dog_shy','Daffinek, zagubiony kundelek'];ITEM.bone='Kość Daffinka. Zanieś mu ją.';
+Object.assign(SAY,{dogbone:()=>'Podnosisz porządnie obgryzioną kość. To na pewno kość Daffinka.',
+  dogask:()=>'„Hau?” Mały kundelek patrzy na ciebie wielkimi, smutnymi oczami. Na obroży ma napisane DAFFINEK. Zgubił gdzieś na tym piętrze swoją kość.',
+  dogthanks:()=>'Daffinek łapie kość, merda tak mocno, że aż się przewraca, i pędzi po schodach na górę. Od teraz mieszka w kuchni, obok Wąsika.',
+  dogvisit:([k,f])=>k==='bark'?`Daffinek zbiega z kuchni i obszczekuje ${pa(f)}. ${pN(f)} ze zdziwienia przez 3 tury nie może się ruszyć.`:{dig:'Daffinek zbiega z kuchni, kopie jak szalony i wygrzebuje skrzynię!',
+    potion:'Daffinek przybiega z kuchni z eliksirem w pyszczku. Trochę obśliniony, ale działa.',shield:'Daffinek zbiega z kuchni i siada przed tobą jak mała tarcza. Następny cios się odbije.'}[k],
+  dogbye:()=>'Daffinek liże cię po ręce i biegnie z powrotem do domu.'});
+Object.assign(POP,{dogbone:['Kość!','p'],dogthanks:['Hau!','p'],dogvisit:['Hau!','p']});
+Object.assign(TIP,{dog:'Siedzi tu mały zagubiony piesek, zbyt nieśmiały, żeby poprosić o pomoc. Jego kość leży gdzieś na tym piętrze: podnieś ją i wejdź w niego.',
+  dogvisit:'Co jakiś czas Daffinek zbiega na chwilę z pomocą. Nigdy nie walczy, nic nie może mu się stać, a do domu wraca sam.'});
+Object.assign(L,{lookDog:'<b>Daffinek, zagubiony kundelek.</b> Jego kość jest gdzieś na tym piętrze. Podnieś ją i wejdź w niego.',lookVisit:'<b>Daffinek.</b> Wpadł tylko na chwilę. Zaraz pobiegnie do domu.',carryBone:'Niesiesz kość Daffinka.',
+  dogT:'Daffinek',dogSub:'Daffinek mieszka teraz w kuchni, we własnym legowisku obok Wąsika. Co jakiś czas zbiega do piwnicy, żeby na chwilę ci pomóc.',petDog:'Pogłaszcz Daffinka'});
+['Daffinek merda tak mocno, że merda mu się cała tylna połowa.','Daffinek liże cię w nos. Potem w ucho. Potem, żeby było sprawiedliwie, w drugie ucho.',
+ 'Daffinek przytula się do Wąsika. Wąsik udaje, że śpi, i wcale się nie odsuwa.','Na nosie Daffinka usiadł motyl. Daffinek stoi bardzo, bardzo nieruchomo.',
+ 'Daffinek pożyczył twój kapelusz. Myśli, że teraz jest wiedźmą. Nikt nie ma serca mu powiedzieć.','Daffinek przynosi ci gwiazdkę znalezioną w piwnicy. Nikt nie wie, skąd się tam wzięła.',
+ 'Daffinek kładzie się na przednich łapach, a ogon zadziera do góry. To znaczy: pobaw się ze mną! Ale już!','Daffinek obgryza swoją kość, bardzo ostrożnie, żeby starczyła na zawsze.',
+ 'Daffinek znalazł szalik Mamy. Uznał, że teraz jest jego.','Daffinek skacze w górę i w dół. Jesteś w domu! Jesteś w domu! Jesteś w domu!'].forEach((t,i)=>DOGPETS[i][1]=t);
 Object.assign(TIP,{soap:'Mydło jest śliskie: wejdź na nie, a prześlizgniesz się na drugą stronę, chyba że coś na nim leży. Potwory odrzucone na mydło też się ślizgają.',
   chute:'Dwa zsypy na pranie są połączone: wejdź do jednego, a wyjdziesz drugim. Odrzucone do zsypu potwory też.',
   belt:'Taśmy co turę przesuwają o jedno pole, w stronę strzałek, każdego, kto na nich stoi w miejscu. Przejść po nich można bez problemu. Potwory też jadą, nawet na gorące blachy.',

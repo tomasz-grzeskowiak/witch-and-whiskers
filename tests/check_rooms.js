@@ -47,7 +47,7 @@ ok(seenRooms.size === 21, `all rooms come up across seeds (${seenRooms.size})`);
 {
   const G = E.newRun(E.newMeta(), seeded(3)); const old = E.pack(G); old.v = 3; delete old.rooms; delete old.room; old.foes = [{ id: 9, k: 'shadow_witch', x: 5, y: 4, hp: 50, max: 120, tm: 0 }]; old.floor = 9;
   const U = E.upgrade(E.unpack(G.meta, JSON.parse(JSON.stringify(old)), seeded(4)));
-  ok(U.v === 6 && U.daily === '' && Array.isArray(U.toys) && U.rooms.length === 10 && U.foes[0].k === 'grimble' && U.room === 'heart', 'old save upgraded to rooms');
+  ok(U.v === 7 && U.bone === 0 && U.visit === null && U.daily === '' && Array.isArray(U.toys) && U.rooms.length === 10 && U.foes[0].k === 'grimble' && U.room === 'heart', 'old save upgraded to rooms');
 }
 // the Daily Cellar: the same for everybody on one day, whatever they did before and whatever they own
 {
@@ -109,6 +109,43 @@ ok(seenRooms.size === 21, `all rooms come up across seeds (${seenRooms.size})`);
   // the owl: bring her book and she gives you a page
   G = room('library', 3); const owl = G.npc; G.book = 1; G.p.x = owl.x - 1; G.p.y = owl.y; G.foes = []; const before = Object.keys(G.boons).length + G.meta.coins;
   E.talk(G); ok(owl.done && !G.book && Object.keys(G.boons).length + G.meta.coins > before, 'the owl rewards her overdue book');
+}
+// Daffy: lost on an ordinary floor, with his bone somewhere on it. Bring it back and he lives in the kitchen from then on.
+{
+  let seen = 0, found = null;
+  for (let seed = 1; seed <= 150; seed++) {
+    const G = E.newRun(E.newMeta(), seeded(seed));
+    while (G.floor < 8) { E.descend(G); if (G.npc && G.npc.k === 'dog') { seen++; ok(!G.boss && G.floor > 1 && G.items.some(o => o.k === 'bone') && E.linked(G), `Daffy and his bone, out of the way (seed ${seed})`); found = found || G; break; } }
+  }
+  ok(seen > 40, `Daffy turns up in many runs (${seen} of 150)`);
+  const G = found, dog = G.npc; G.foes = []; G.log = [];
+  E.talk(G); ok(G.npc === dog && G.log.some(([k]) => k === 'dogask') && !G.meta.dog, 'without his bone Daffy only sighs');
+  const x = G.p.x + 1, y = G.p.y; G.block[y][x] = 0; G.haz[y][x] = 0; G.bombs = []; G.boxes = []; G.toys = []; G.cat.away = 1; if (dog.x === x && dog.y === y) dog.x = 9 - dog.x + 1;
+  G.items = [{ k: 'bone', x, y }]; E.act(G, [1, 0]); ok(G.bone === 1, 'the witch picks up the bone');
+  E.talk(G); ok(G.meta.dog === 1 && G.npc === null && !G.bone, 'Daffy takes his bone and runs home');
+  for (let i = 0; i < 20; i++) { E.descend(G); ok(!(G.npc && G.npc.k === 'dog'), 'once home, Daffy is never lost again'); if (G.floor >= 8) break; }
+  // the Daily Cellar has no Daffy, lost or visiting
+  const m = E.newMeta(); m.dog = 1; const D = E.newRun(m, seeded(5), '2026-12-16');
+  while (D.floor < 8) { E.descend(D); ok(!(D.npc && D.npc.k === 'dog') && !D.visit, 'no Daffy in the Daily Cellar'); }
+  // his visits: roughly one ordinary floor in four, never a boss floor
+  let visits = 0, floors = 0;
+  for (let seed = 1; seed <= 100; seed++) { const m2 = E.newMeta(); m2.dog = 1; const V = E.newRun(m2, seeded(seed)); while (V.floor < 8) { E.descend(V); if (!V.boss) floors++; if (V.visit) { visits++; ok(!V.boss, 'Daffy keeps away from bosses'); } } }
+  ok(visits > floors * .15 && visits < floors * .35, `Daffy visits about one ordinary floor in four (${visits} of ${floors})`);
+  // each kind of help does what it says, and he goes home three turns later
+  const kinds = {};
+  for (let seed = 1; seed <= 60; seed++) {
+    const m3 = E.newMeta(); m3.dog = 1; const H = E.newRun(m3, seeded(seed)); E.descend(H);
+    H.foes = seed % 2 ? [] : [{ id: 95, k: 'giant_rat', x: H.p.x, y: H.p.y - 3, hp: 9, max: 9, tm: 0 }]; H.items = []; H.cat.away = 1; H.shield = 0; H.visit = { at: H.turn };
+    const pot = H.pot; E.act(H, 'wait'); const v = H.visit; if (!v || !v.k) { ok(false, `Daffy arrives (seed ${seed})`); continue; }
+    kinds[v.k] = 1; ok(E.man(v, H.p) === 1, `Daffy turns up right next to the witch (seed ${seed})`);
+    if (v.k === 'dig') ok(H.items.some(o => o.k === 'wooden_chest' && o.x === v.x && o.y === v.y), 'Daffy digs up a chest');
+    if (v.k === 'potion') ok(H.pot === pot + 1, 'Daffy brings a potion');
+    if (v.k === 'shield') ok(H.shield === 1, 'Daffy shields the witch from the next hit');
+    if (v.k === 'bark') ok(H.foes[0] && H.foes[0].stun >= 2, 'Daffy barks a monster still');
+    for (let i = 0; i < 3; i++) E.act(H, 'wait');
+    ok(H.visit === null, `Daffy runs home after three turns (seed ${seed})`);
+  }
+  ok(Object.keys(kinds).length === 4, `all four kinds of help happen (${Object.keys(kinds)})`);
 }
 console.log(fails ? `${fails} checks failed` : 'all room checks passed');
 process.exit(fails ? 1 : 0);

@@ -83,7 +83,7 @@ const PERKS = {
 };
 const CD = { fire: 5, swap: 4, nip: 8 };
 
-function newMeta() { return { coins: 0, perks: {}, deaths: 0, lives: 9, nights: 1, best: 0, wins: 0, bond: 0, cat: '', pages: 0, seen: {}, trophies: {}, rooms: {} }; }
+function newMeta() { return { coins: 0, perks: {}, deaths: 0, lives: 9, nights: 1, best: 0, wins: 0, bond: 0, cat: '', pages: 0, seen: {}, trophies: {}, rooms: {}, dog: 0 }; }
 
 // The bond grows with every floor and every kill the cat makes. It unlocks a character for the cat.
 const BOND = [12, 60, 160], ROLES = ['hunter', 'thief', 'lazy'];
@@ -106,7 +106,7 @@ function newRun(meta, rnd = Math.random, daily = '') {
   const G = {
     meta, rnd, pk, floor: 0, hp: max, max, dmg: 2 + pk('broom'), catDmg: 1 + pk('claws'),
     pot: 1 + pk('flask'), earned: 0, boons: {}, cd: { fire: 0, swap: 0, nip: 0, item: 0 }, passive: '', active: '', past: [], find: null, kills: 0, hits: 0,
-    ev: [], log: [], state: 'play', v: 6, daily, shield: 0, rage: 0, swings: 0, id: 3, turn: 0, met: [], event: null,
+    ev: [], log: [], state: 'play', v: 7, daily, shield: 0, bone: 0, visit: null, rage: 0, swings: 0, id: 3, turn: 0, met: [], event: null,
   };
   if (daily) { G.seed = dayHash(daily); G.rnd = seeded(G.seed); }
   G.rooms = planRooms(G);
@@ -211,7 +211,7 @@ function descend(G) {
   const keep = G.rnd; G.rnd = seeded(G.seed + 7919 * (G.floor + 1)); build(G); G.rnd = keep;
 }
 function build(G) {
-  G.floor++; G.marks = []; G.stun = 0; G.immune = 0; G.foes = []; G.items = []; G.lm = null;
+  G.floor++; G.marks = []; G.stun = 0; G.immune = 0; G.foes = []; G.items = []; G.lm = null; G.bone = 0; G.visit = null;
   const R = roomOf(G); G.room = G.rooms[G.floor]; G.boss = R.t !== 'x';
   const n = G.boss ? 5 : 9 + ri(G, 5), first = G.floor === 1;
   for (;;) {
@@ -257,6 +257,11 @@ function build(G) {
     // a friend who lives in the room stands somewhere out of the way
     if (R.npc) for (let t = 0; t < 30 && free.length && !G.npc; t++) { const [x, y] = spot(); G.npc = { k: R.npc, x, y, done: 0, need: Math.min(3, G.boxes.length) }; if (!linked(G)) G.npc = null; }
     if (G.npc && G.npc.k === 'owl') it('late_book');
+    // Daffy, a little lost dog, waits on one ordinary floor until somebody brings back his bone. Once he is home, he stays home.
+    if (!G.npc && !G.daily && !G.meta.dog && G.floor > 1 && R.rule !== 'cats' && G.rnd() < .3) for (let t = 0; t < 30 && free.length && !G.npc; t++) { const [x, y] = spot(); G.npc = { k: 'dog', x, y, done: 0 }; if (!linked(G)) G.npc = null; }
+    if (G.npc && G.npc.k === 'dog') it('bone');
+    // and once he lives in the kitchen, he now and then runs down to help for a moment
+    if (G.meta.dog && !G.daily && G.floor > 1 && G.rnd() < .25) G.visit = { at: G.turn + 3 + ri(G, 6) };
     let pool = R.foes.filter(k => FOES[k].from <= G.floor + 1);
     if (pool.length < 2) pool = pool.concat(['mouse', 'green_slime', 'small_bat']);
     const m = R.rule === 'cats' ? 3 : 4 + Math.floor(G.floor / 2);
@@ -512,6 +517,7 @@ function doAct(G, a) {
 function take(G, o) {
   if (o.k === 'turnip') { heal(G, 2); say(G, 'eat'); }
   if (o.k === 'late_book') { G.book = 1; say(G, 'latebook'); }
+  if (o.k === 'bone') { G.bone = 1; say(G, 'dogbone'); }
   if (o.k === 'snack') { heal(G, 2); say(G, 'snack', G.room); }
   if (o.k === 'charm_page' || o.k === 'hex_page') {
     const l = (o.k === 'charm_page' ? CHARMS : HEXES).filter(k => b(G, k) < BOONS[k] && !b(G, RIVAL[k]));
@@ -542,12 +548,38 @@ function talk(G) {
     const c = tally(G, CHARMS), h = tally(G, HEXES);
     take(G, { k: c > h || (c === h && G.rnd() < .5) ? 'charm_page' : 'hex_page' });
   }
+  // Daffy takes his bone and runs home to the kitchen, where he lives from now on
+  if (n.k === 'dog') {
+    if (!G.bone) { say(G, 'dogask'); return; }
+    G.bone = 0; G.meta.dog = 1; G.npc = null; say(G, 'dogthanks');
+    G.ev.push({ t: 'puff', x: n.x, y: n.y }, { t: 'fx', k: 'dog_run', x: G.stairs.x, y: G.stairs.y, from: [n.x, n.y], flip: G.stairs.x < n.x });
+    return;
+  }
   if (n.k === 'agatha') {
     const lit = G.boxes.filter(o => o.lit).length;
     if (lit < n.need) { say(G, 'agathaask', n.need - lit); return; }
     n.done = 1; say(G, 'agathathanks');
     take(G, { k: 'trinket', t: newTrinket(G, WEAR), x: G.p.x, y: G.p.y });
   }
+}
+// Daffy's visit: he turns up next to the witch, does one good thing and runs home three turns later.
+// He never fights and nobody can hurt him: he is only passing through.
+function dogTurn(G) {
+  const v = G.visit, p = G.p; if (!v) return;
+  if (v.k) { if (--v.t <= 0) { G.ev.push({ t: 'puff', x: v.x, y: v.y }); say(G, 'dogbye'); G.visit = null; } return; }
+  if (G.turn < v.at) return;
+  const near = DIRS.map(([a, c]) => [p.x + a, p.y + c]).filter(([x, y]) => open(G, x, y) && !G.haz[y][x] && !G.items.some(o => o.x === x && o.y === y) && !(x === G.stairs.x && y === G.stairs.y));
+  if (!near.length) { v.at = G.turn + 1; return; }
+  [v.x, v.y] = pick(G, near); v.t = 3;
+  const foe = G.foes.filter(e => !e.down && !e.ally && !e.asleep && !FOES[e.k].boss && cheb(e, p) <= 4).sort((a, c) => man(a, p) - man(c, p))[0];
+  const l = ['dig', 'potion']; if (!G.shield) l.push('shield'); if (foe) l.push('bark', 'bark');
+  v.k = pick(G, l);
+  if (v.k === 'dig') G.items.push({ k: 'wooden_chest', x: v.x, y: v.y });
+  if (v.k === 'potion') G.pot++;
+  if (v.k === 'shield') G.shield = 1;
+  if (v.k === 'bark') { foe.stun = Math.max(foe.stun || 0, 3); G.ev.push({ t: 'puff', x: foe.x, y: foe.y }); }
+  G.ev.push({ t: 'puff', x: v.x, y: v.y });
+  say(G, 'dogvisit', v.k === 'bark' ? [v.k, foe.k] : [v.k]);
 }
 function wear(G, t) { G[slotOf(t)] = t; if (USE[t]) { G.cd.item = 0; G.past = []; } if (t === 'cosy') G.shield = 1; }
 // After the "swap it?" question or a diary page: the turn goes on
@@ -590,6 +622,7 @@ function world(G) {
   for (const e of [...G.foes]) { if (G.state !== 'play') return; if (G.foes.includes(e) && foeTurn(G, e)) web = true; }
   if (G.state !== 'play') return;
   roomTurn(G);
+  dogTurn(G);
   planCat(G);
   if (web && has(G, 'socks')) { say(G, 'sockweb'); web = false; }
   if (web && !G.immune) { G.immune = 5; say(G, 'web'); G.webbed = true; world(G); }
@@ -822,6 +855,8 @@ function upgrade(G) {
   if (G.v === 4) { G.v = 5; G.daily = ''; }
   // version 6: toy blocks, friends in rooms and the overdue book
   if (G.v === 5) { G.v = 6; G.toys = G.toys || []; G.npc = G.npc || null; G.book = 0; }
+  // version 7: Daffy, his bone and his visits
+  if (G.v === 6) { G.v = 7; G.bone = 0; G.visit = null; }
   return G;
 }
 function takeBoon(G, k) { G.boons[k] = b(G, k) + 1; if (k === 'heart') { G.max += 3; G.hp += 3; } }
@@ -873,4 +908,4 @@ function settle(G, i) {
 }
 const perkCost = (meta, k) => PERKS[k][meta.perks[k] || 0];
 function buy(meta, k) { const c = perkCost(meta, k); if (c === undefined || meta.coins < c) return false; meta.coins -= c; meta.perks[k] = (meta.perks[k] || 0) + 1; return true; }
-if (typeof module !== 'undefined') module.exports = { seeded, dayHash, DAILY_HP, newMeta, newRun, act, offer, takeBoon, buy, perkCost, PERKS, BOONS, descend, canCast, field, foeAt, solid, water, FOES, meet, settle, canTake, pack, unpack, ROLES, BOND, bondLevel, ending, CHARMS, HEXES, upgrade, goOn, USE, WEAR, DIRS, man, cheb, ROOMS, planRooms, STRANGERS, boxAt, DIARY, LAST, toyAt, beltAt, soap, chute, linked, reach, talk };
+if (typeof module !== 'undefined') module.exports = { seeded, dayHash, DAILY_HP, newMeta, newRun, act, offer, takeBoon, buy, perkCost, PERKS, BOONS, descend, canCast, field, foeAt, solid, water, FOES, meet, settle, canTake, pack, unpack, ROLES, BOND, bondLevel, ending, CHARMS, HEXES, upgrade, goOn, USE, WEAR, DIRS, man, cheb, ROOMS, planRooms, STRANGERS, boxAt, DIARY, LAST, toyAt, beltAt, soap, chute, linked, reach, talk, dogTurn };

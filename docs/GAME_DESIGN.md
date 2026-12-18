@@ -61,7 +61,7 @@ Nine pages replace the old diary. Grimble dropped them in the cellar; they turn 
 
 ### Bosses and memories
 
-The three bosses on floors 3, 5 and 7 are picked from six. Each one has its own room, says something before the fight, leaves a trophy in the kitchen and, on the way, a piece of the story.
+The three bosses on floors 3, 5 and 7 are picked from seven. Each one has its own room, says something before the fight, leaves a trophy in the kitchen and, on the way, a piece of the story.
 
 | Boss | Room | Fight | Trophy in the kitchen |
 |---|---|---|---|
@@ -71,9 +71,21 @@ The three bosses on floors 3, 5 and 7 are picked from six. Each one has its own 
 | Professor Patchwork | The Room of Very Bad Ideas | Three phases: bursts of red tiles, then calls toys, then charges | A small, singed teddy on a chair |
 | Mother Fluff | Under the Big Bed | A dust ball with a bow who moves every other turn. Every 3 turns, when the witch is within 3 tiles, she sneezes dust on a 3 x 3 patch of red tiles in front of her. At two thirds and one third of her health two fluffballs (3 health) break off her and she gets smaller; each fluffball falls apart into two flufflings (1 health). Toy blocks in the room | Small and sleepy under the kitchen table |
 | Lady Earl Grey | The Tea Party That Never Ended | A porcelain teapot who moves every other turn. Every 3 turns she pours tea in four straight red lines from where she stands, without stopping. Once, below half health, she calls two teacups. Her knight Sir Kettle stands at her side from the start: his pot-lid shield takes 2 off every hit (to at least 1), he charges along a red line, and after a charge he is out of breath for 2 turns (no shield, every hit does 2 more). When he falls she pours every other turn | On the table, pouring the tea; Sir Kettle boils the water |
-| Grimble | The Heart Beneath the House (always floor 9) | Blinks around, burns red tiles, calls wisps below half health, and borrows a trick from every boss met in this attempt (a Kevin, webs, a charge, toys, Mother Fluff's sneeze or Lady Earl Grey's tea) | In the kitchen afterwards, the warmest ending reached so far decides where he is: a purple kitten by Whiskers' basket, Grimble on a chair at the table, Grimble in the cellar doorway as its Keeper, or (after the Mighty Witch only) back in his jar on the jam shelf |
+| Baron Von Wardrobe | The Lost Socks Department | A grand old wardrobe with a monocle who moves every other turn and uses a trick every other turn. Phase I (above 70% health): rolled socks along the four diagonals (3 tiles each) and a coat hanger along the straight line to the witch (1 more damage). Phase II (70 to 40%): also calls a sock goblin or a sock serpent, in turn (never more than 3 alive), and shoots his bottom drawer over the 3 x 2 tiles in front of him (1 damage, but it pins you like a web). Phase III (below 40%): laundry disaster instead of socks, 7 red tiles round the witch, always leaving one tile next to her clear. His laundry baskets can hide a goblin or a serpent; the two laundry chutes still work | The Legendary Missing Sock, in a miniature wardrobe on the chest |
+| Grimble | The Heart Beneath the House (always floor 9) | Blinks around, burns red tiles, calls wisps below half health, and borrows a trick from every boss met in this attempt (a Kevin, webs, a charge, toys, Mother Fluff's sneeze, Lady Earl Grey's tea or the Baron's socks) | In the kitchen afterwards, the warmest ending reached so far decides where he is: a purple kitten by Whiskers' basket, Grimble on a chair at the table, Grimble in the cellar doorway as its Keeper, or (after the Mighty Witch only) back in his jar on the jam shelf |
 
 Boss health grows with depth: the same boss has 1.3 times the health on floor 5 and 1.8 times on floor 7. On floor 7 bosses also hit 1 harder. A big health bar with the boss's name sits on the top wall during the fight. With the bot, a boss floor takes about 32 to 38 turns.
+
+### A miniboss: Lady Looking Glass
+
+When the Hall of Silly Reflections comes up on floor 2 or deeper, Lady Looking Glass, a very vain golden mirror, waits there instead of the room's usual monsters, with two will-o'-wisps and a heal-o'-wisp. She talks before the fight like a boss, and the stairs stay locked until she falls. She has less health than a boss (20, plus 17% for every floor below the second), gives no memory, and leaves a trophy: the Vain Mirror on the kitchen windowsill. When she falls her wisps fly away.
+
+- Blue reflection: while a will-o'-wisp lives, everything she does hurts 1 more (her glass turns blue).
+- Green reflection: every third turn the heal-o'-wisp mends the most hurt monster within 4 tiles, her first and by 3 (others by 2). It never attacks and keeps close to her.
+- Mirror shield: Flame, burning and Trick swap do half damage to her (at least 1). The broom and Whiskers hit her in full. Nothing is reflected back at the witch: a spell never costs the player health.
+- Shatter: every 3 turns, within 5 tiles, magic shards are marked in an X round the witch (her tile and the four diagonals); one step sideways gets her out.
+- Mirror swap: now and then she swaps the witch and Whiskers.
+- Vanity: about one turn in seven she only admires herself.
 
 After each of the three bosses, a memory, always in this order: a note from Grimble on a jam label ("GRIMBLE IS BORED. GRIMBLE WANTS TO PLAY."), Grimble's crayon drawing of three witches and a cat at the table with a small purple blob at the end ("ME TOO?"), and the label of the broken jar in Nana's young handwriting: "Sorry, little one. Jar for now." Together they say what the secret ending answers: Grimble is not wicked, he is lonely.
 
@@ -107,25 +119,24 @@ One expedition a day, the same for everybody: the route and every floor (rooms, 
 3. Whiskers acts.
 4. Monsters act and may mark new red tiles.
 
-The board is 9 x 9 tiles inside a wall. Stairs down are on the top row. On floors 3, 5, 7 and 9 they are locked until the boss falls. Going down heals 2.
+The board is 9 x 9 tiles inside a wall. Stairs down are on the top row. On floors 3, 5, 7 and 9 they are locked until the boss falls, and on a floor with Lady Looking Glass until she falls. Going down heals 2.
 
 ### The cellar: 9 floors from 22 rooms
 
-Every attempt builds a new route from a seed: floor 0 is the kitchen, floors 1, 2, 4, 6 and 8 are five different explore rooms out of fifteen, floors 3, 5 and 7 are three different boss rooms out of six, and floor 9 is always the Heart Beneath the House. No room repeats in one attempt. The same seed always gives the same route. Every floor is checked: the stairs, every monster and every breakable thing can be reached on foot, counting soap slides and laundry chutes, and a friend who lives in a room never blocks the way.
+Every attempt builds a new route from a seed: floor 0 is the kitchen, floors 1, 2, 4, 6 and 8 are five different explore rooms out of fourteen, floors 3, 5 and 7 are three different boss rooms out of seven, and floor 9 is always the Heart Beneath the House. No room repeats in one attempt. The same seed always gives the same route. Every floor is checked: the stairs, every monster and every breakable thing can be reached on foot, counting soap slides and laundry chutes, and a friend who lives in a room never blocks the way.
 
 Each room has its own tiles, colours, props, monsters and hazards. Monster health grows with the floor, not the room, so a room is never too hard just because it came early.
 
 | Room | Monsters | Special |
 |---|---|---|
 | Nana's Jam Pantry | mouse, grumpy jam, slime, bat, rat | Jam on the floor; breakable jam jars |
-| The Lost Socks Department | sock goblin, dust bunny, mouse, spider, rat | Two joined laundry chutes (one in the top half, one in the bottom): step into one and you come out of the other, monsters knocked in too. Water; laundry baskets |
 | The Forgotten Playroom | dust bunny, flying book, hungry book, skeleton, sock goblin | Letter blocks you push by walking into them: a block fills lava or water, bonks a monster for 3 (and stuns it a turn), and topples over if it cannot move. Toy boxes, often with a monster inside |
 | Nana's Mushroom Nursery | mushroom, slime, spider, snapdragon, armoured spider | Glowing mushrooms heal |
 | The Hungry Garden | hedgehog (only here), snapdragon, mushroom, spider, bat | Hedgehogs; water and compost |
-| The Frog Bathhouse | towel ghost, pot crab, slime, bat, armoured spider | Soap: step on it and you slide to the far side, unless something lying there stops you. Monsters knocked onto it slide on. Water |
+| The Frog Bathhouse | towel ghost, pot crab, sock serpent, bat, armoured spider | Soap: step on it and you slide to the far side, unless something lying there stops you. Monsters knocked onto it slide on. Water |
 | The Overdue Library | hungry book, flying book, wisp, skeleton, towel ghost | Mrs. Hoot the owl and her overdue book. Book piles that break open |
 | The Clockwork Closet | mouse, wisp, skeleton, pot crab, dust bunny | Every 6th turn the clocks strike: all monsters stop for a turn and your spells recharge 1 faster |
-| The Hall of Silly Reflections | mirror witch, bat, wisp, armoured spider | The mirror witch copies your steps, mirrored |
+| The Hall of Silly Reflections | mirror witch, bat, wisp, armoured spider | The mirror witch copies your steps, mirrored. From floor 2 on, Lady Looking Glass waits here with her wisps instead, and the stairs stay locked until she falls |
 | Mama's Old Potion Laboratory | slime, pot crab, wisp, grumpy jam, rat | Bombs and potion crates |
 | The Unfinished Bakery | angry teapot, dust bunny, mouse, rat, grumpy jam | Two conveyor belts: whoever stands still on one at the end of a turn is carried one tile along it, monsters into the hot trays too. Walking across is never stopped. Hot trays (lava); cupcakes heal |
 | The Weather Cupboard | storm cloud, wisp, bat, towel ghost, armoured spider | Every 4th turn lightning strikes 3 red tiles near you, monsters included |
@@ -138,9 +149,10 @@ Each room has its own tiles, colours, props, monsters and hazards. Monster healt
 | The Room of Very Bad Ideas | Professor Patchwork | Boss room with bombs |
 | Under the Big Bed | Mother Fluff | Boss room with toy blocks |
 | The Tea Party That Never Ended | Lady Earl Grey and Sir Kettle | Boss room |
+| The Lost Socks Department | Baron Von Wardrobe | Boss room. Two joined laundry chutes (one in the top half, one in the bottom): step into one and you come out of the other, monsters knocked in too. Water; laundry baskets that can hide a sock goblin or a sock serpent |
 | The Heart Beneath the House | Grimble | Final room, always floor 9 |
 
-Old saves from before the rooms existed are upgraded: they get a route, and an old Shadow fight becomes a Grimble fight.
+Old saves from before the rooms existed are upgraded: they get a route, and an old Shadow fight becomes a Grimble fight. A run saved before the Lost Socks Department became the Baron's room (save version 7) gets another explore room wherever it still had the socks ahead.
 
 ### Friends who live in a room
 
@@ -300,6 +312,7 @@ Health of ordinary monsters grows by 38% of the base for every floor beyond thei
 | Will-o'-wisp | 3 | 2 | 3 | 6 | Shoots in a straight line. |
 | Armoured spider | 7 | 2 | 4 | 6 | Its armour takes 1 off every hit. |
 | Flying book | 4 | 2 | 3 | 2 | Flies over lava and water, so knocking it there does nothing. Can be hit wherever it hovers. |
+| Sock serpent | 4 | 2 | 3 | 2 | Sewn from odd socks. Bites from two tiles away along a straight line if nothing is in between. A hit of 3 or more ties it in a knot: it loses a turn. In the bathhouse and with the Baron. |
 | Storm cloud | 3 | 2 | 3 | 3 | Flies. Every 3 turns, within 4 tiles, it marks the witch's tile and lightning strikes it next turn. Otherwise it drifts every other turn, keeping about two tiles away. |
 
 Bosses bring helpers that never appear on their own:
@@ -310,6 +323,8 @@ Bosses bring helpers that never appear on their own:
 | Teacup | 2 | 1 | 0 | Two of them, once, when Lady Earl Grey is half empty |
 | Fluffball | 3 | 1 | 1 | Falls apart into two flufflings |
 | Fluffling | 1 | 1 | 0 | Jumpy, like a mouse |
+| Heal-o'-wisp (with Lady Looking Glass) | 3 | 0 | 3 | Never attacks; every third turn mends the most hurt monster within 4 tiles, Lady Looking Glass first and by 3 |
+| Will-o'-wisp (two with Lady Looking Glass) | 3 | 2 | 3 | While one lives, she hurts 1 more |
 
 A room only sends monsters whose tier is at most one more than the floor.
 
@@ -321,6 +336,8 @@ A room only sends monsters whose tier is at most one more than the floor.
 | Professor Patchwork | 42 / 55 / 76 | 2 | 12 |
 | Mother Fluff | 40 / 52 / 72 | 2 | 12 |
 | Lady Earl Grey | 40 / 52 / 72 | 2 | 12 |
+| Baron Von Wardrobe | 44 / 57 / 79 | 2 | 12 |
+| Lady Looking Glass (miniboss, floors 2 / 4 / 6 / 8) | 20 / 27 / 34 / 40 | 2 | 10 |
 | Grimble (floor 9) | 115 | 3 | 30 |
 
 (The table of monster numbers is taken from `FOES` in `src/engine.js`; check there when they change.)
@@ -373,11 +390,11 @@ Coins, upgrades, the Grimoire, trophies, the bestiary and the bond are permanent
 
 ## Look and sound
 
-- 32 x 32 sprites (bosses and family portraits 48 x 48), drawn at double size without smoothing. Most come from AI-generated sheets cut by `tools/sprites.py` (the newest: Sir Kettle, Lady Earl Grey, Mother Fluff, the storm cloud and the flying book); Grimble, Professor Patchwork, the snapdragon (two frames: its jaws open when Elisabeth is two steps away or closer, a warning before it can bite) and the ten classic monsters (each with a face and one cosy detail, such as the skeleton's knitted scarf) are drawn in code by `tools/drawn.py` and `tools/drawn_classic.py`
+- 32 x 32 sprites (bosses and family portraits 48 x 48), drawn at double size without smoothing. Most come from AI-generated sheets cut by `tools/sprites.py` (the newest: Lady Looking Glass, the heal-o'-wisp, the sock serpent and Baron Von Wardrobe; before them Sir Kettle, Lady Earl Grey, Mother Fluff, the storm cloud and the flying book); Grimble, Professor Patchwork, the snapdragon (two frames: its jaws open when Elisabeth is two steps away or closer, a warning before it can bite) and the ten classic monsters (each with a face and one cosy detail, such as the skeleton's knitted scarf) are drawn in code by `tools/drawn.py` and `tools/drawn_classic.py`
 - Each room tints the tiles and props in its own colours; the candle cave is dark, the moon's bedroom bluish
 - The kitchen is a painted picture, embedded as a small WebP
 - Every creature on the board stands on a soft shadow, breathes (a slow squash and stretch) and hops from tile to tile; Reduce motion turns this off
-- A boss has a big health bar with its name on the top wall
+- A boss or miniboss has a big health bar with its name on the top wall
 - How to make more sprites in the same style: [ART.md](ART.md)
 - Warm plum, orange and candlelight; Pixelify Sans for titles, Atkinson Hyperlegible for text
 - A small music box tune made in code, with a button for music, sounds only or silence

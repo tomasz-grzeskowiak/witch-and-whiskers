@@ -27,10 +27,10 @@ Why was Grimble in a jar? Who made him? And why is the cellar so much bigger tha
 
 | | |
 |---|---|
-| **A cellar that is never the same** | Every attempt builds 9 floors from 22 themed rooms: 5 of 15 rooms to explore, 3 of 6 boss rooms on floors 3, 5 and 7, and Grimble's room on floor 9. Each room has its own colours, monsters and tricks: lightning every fourth turn, clocks that stop time, a cave lit only by the candles you light, mirrors that copy your steps, slippery soap, laundry chutes, conveyor belts, toy blocks to push |
+| **A cellar that is never the same** | Every attempt builds 9 floors from 22 themed rooms: 5 of 14 rooms to explore, 3 of 7 boss rooms on floors 3, 5 and 7, and Grimble's room on floor 9. Each room has its own colours, monsters and tricks: lightning every fourth turn, clocks that stop time, a cave lit only by the candles you light, mirrors that copy your steps, slippery soap, laundry chutes, conveyor belts, toy blocks to push |
 | **Friends and rare finds** | Mrs. Hoot the librarian wants her overdue book back, Great-Grandma Agatha knits you something once you light her candles, Daffy, a little lost dog, wants his bone back (then he moves into the kitchen and now and then runs down to help), hedgehogs curl up in the garden, and now and then a golden mouse runs for its hole |
 | **Household monsters** | Grumpy Jam, Sock Goblin, Dust Bunny, Towel Ghost, Angry Teapot and Pot Crab, next to bats, spiders, skeletons and hungry books. Each one plays differently: the goblin steals your coins and runs, the crab has to be flipped, the dust bunny splits in two |
-| **Bosses who talk back** | King Jellybelly, Queen Silka, King Rattlebones, Professor Patchwork (a teddy bear sewn together from failed experiments), Mother Fluff (a dust ball who splits into little fluffs) and Lady Earl Grey (a teapot with a kettle for a knight). Grimble borrows a trick from every boss you met on the way |
+| **Bosses who talk back** | King Jellybelly, Queen Silka, King Rattlebones, Professor Patchwork (a teddy bear sewn together from failed experiments), Mother Fluff (a dust ball who splits into little fluffs), Lady Earl Grey (a teapot with a kettle for a knight) and Baron Von Wardrobe (who keeps every missing sock). On the way, Lady Looking Glass, a very vain mirror, may lock the stairs until she has been properly admired. Grimble borrows a trick from every boss you met on the way |
 | **A cat with a mind of his own** | Whiskers hunts, naps, gets scared and sulks by himself. Swap places with him, or throw Catnip and he knocks monsters into lava, water or jam. Choose his character as your bond grows |
 | **Gentle or mighty magic** | The broom and each of the three spells have a charm side (heal, shield, protect) and a hex side (burn, stun, blast). What you pick changes your colours, and the ending |
 | **The kitchen** | A painted home base you can click: Mama Witch sells defensive upgrades, Nana Witch offensive ones and the Grimoire teaches you to learn faster, Whiskers' basket, the Grimoire, a bestiary, a trophy shelf that fills the picture with things brought home, family stories by the fire |
@@ -51,24 +51,23 @@ Why was Grimble in a jar? Who made him? And why is the cellar so much bigger tha
 
 ## The cellar
 
-![Eight of the fifteen explore rooms: the Forgotten Playroom, the Lost Socks Department, the Frog Bathhouse, the Unfinished Bakery, the Overdue Library, the Cave of a Thousand Candles, the Hungry Garden and the Weather Cupboard](docs/screenshots/rooms.png)
+![Eight of the fourteen explore rooms: the Forgotten Playroom, the Hall of Silly Reflections with Lady Looking Glass, the Frog Bathhouse, the Unfinished Bakery, the Overdue Library, the Cave of a Thousand Candles, the Hungry Garden and the Weather Cupboard](docs/screenshots/rooms.png)
 
-Every attempt is nine floors. Floors 1, 2, 4, 6 and 8 are five of the fifteen explore rooms, floors 3, 5 and 7 are three of the six boss rooms, and floor 9 is always the Heart Beneath the House. No room comes twice in one attempt, and monsters grow stronger with the floor, not the room, so an early room is never too hard. Going down the stairs heals 2. After floors 2, 4, 6 and 8 a stranger waits on the stairs.
+Every attempt is nine floors. Floors 1, 2, 4, 6 and 8 are five of the fourteen explore rooms, floors 3, 5 and 7 are three of the seven boss rooms, and floor 9 is always the Heart Beneath the House. No room comes twice in one attempt, and monsters grow stronger with the floor, not the room, so an early room is never too hard. Going down the stairs heals 2. After floors 2, 4, 6 and 8 a stranger waits on the stairs.
 
 <details>
-<summary><b>All twenty rooms</b></summary>
+<summary><b>All twenty-two rooms</b></summary>
 
 | Room | Monsters | Special |
 |---|---|---|
 | Nana's Jam Pantry | mouse, grumpy jam, slime, bat, rat | Jam on the floor; breakable jam jars |
-| The Lost Socks Department | sock goblin, dust bunny, mouse, spider, rat | Two joined laundry chutes: step into one and you come out of the other, and so do monsters knocked in |
 | The Forgotten Playroom | dust bunny, flying book, hungry book, skeleton, sock goblin | Letter blocks to push: a block fills lava or water, bonks a monster for 3 or topples over. Toy boxes, often with a monster inside |
 | Nana's Mushroom Nursery | mushroom, slime, spider, snapdragon, armoured spider | Glowing mushrooms heal |
 | The Hungry Garden | hedgehog, snapdragon, mushroom, spider, bat | Hedgehogs (only here); water and compost |
-| The Frog Bathhouse | towel ghost, pot crab, slime, bat, armoured spider | Soap: step on it and you slide to the far side, and so do monsters knocked onto it |
+| The Frog Bathhouse | towel ghost, pot crab, sock serpent, bat, armoured spider | Soap: step on it and you slide to the far side, and so do monsters knocked onto it |
 | The Overdue Library | hungry book, flying book, wisp, skeleton, towel ghost | Mrs. Hoot the owl wants her overdue book back. Book piles that break open |
 | The Clockwork Closet | mouse, wisp, skeleton, pot crab, dust bunny | Every 6th turn the clocks strike: all monsters stop and your spells recharge faster |
-| The Hall of Silly Reflections | mirror witch, bat, wisp, armoured spider | The mirror witch copies your steps, mirrored |
+| The Hall of Silly Reflections | mirror witch, bat, wisp, armoured spider | The mirror witch copies your steps, mirrored. From floor 2 on, Lady Looking Glass waits here instead with two wisps and a heal-o'-wisp, and the stairs stay locked until she falls |
 | Mama's Old Potion Laboratory | slime, pot crab, wisp, grumpy jam, rat | Bombs and potion crates |
 | The Unfinished Bakery | angry teapot, dust bunny, mouse, rat, grumpy jam | Conveyor belts carry whoever stands still, monsters into the hot trays too. Cupcakes heal |
 | The Weather Cupboard | storm cloud, wisp, bat, towel ghost, armoured spider | Every 4th turn lightning strikes three tiles near you, monsters included |
@@ -81,6 +80,7 @@ Every attempt is nine floors. Floors 1, 2, 4, 6 and 8 are five of the fifteen ex
 | The Room of Very Bad Ideas | Professor Patchwork | Boss room with bombs |
 | Under the Big Bed | Mother Fluff | Boss room with toy blocks |
 | The Tea Party That Never Ended | Lady Earl Grey and Sir Kettle | Boss room |
+| The Lost Socks Department | Baron Von Wardrobe, with sock goblins and sock serpents | Boss room with two joined laundry chutes: step into one and you come out of the other, and so do monsters knocked in |
 | The Heart Beneath the House | Grimble | Always floor 9 |
 
 </details>

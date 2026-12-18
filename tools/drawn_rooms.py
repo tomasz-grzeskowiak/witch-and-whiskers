@@ -9,6 +9,7 @@ bone.png                         Daffy's lost bone, lying on the floor until som
 dog_bed.png                      Daffy's bed in the kitchen, next to Whiskers' basket
 teacup.png, fluffball.png,       one creature taken out of a cut cell that shows several: a teacup (Lady Earl Grey's pair),
 fluffling.png                    a middle-sized fluff and a little one (Mother Fluff splitting in two, then in four)
+looking_glass_swap.png           Lady Looking Glass with purple glass, made from her blue frame
 
     python tools/drawn.py    # draws these too (after tools/sprites.py); then python tools/build.py --atlas
 """
@@ -233,7 +234,23 @@ def part(name, corner):
     return c
 
 
-ALL = {"bone": bone, "teacup": lambda: part("teacups", "left"), "fluffball": lambda: part("fluff_two", "left"),
+def purple_glass():
+    """Lady Looking Glass swapping the witch and her cat: her blue frame with the glass turned purple. A purple glass
+    cannot be cut from a magenta sheet, it looks like the background."""
+    import colorsys
+    from PIL import Image
+    from drawn import OUT
+    a = np.array(Image.open(OUT / "looking_glass_blue.png").convert("RGBA"))
+    for y, x in zip(*np.nonzero(a[..., 3])):
+        r, g, b = a[y, x, :3] / 255
+        h, l, s = colorsys.rgb_to_hls(r, g, b)
+        if 0.52 < h < 0.7 and s > 0.3:
+            a[y, x, :3] = [round(v * 255) for v in colorsys.hls_to_rgb(0.77, l, s)]
+    c = Canvas(a.shape[1]); c.px = a
+    return c
+
+
+ALL = {"bone": bone, "looking_glass_swap": purple_glass, "teacup": lambda: part("teacups", "left"), "fluffball": lambda: part("fluff_two", "left"),
        "fluffling": lambda: part("fluff_four", "topleft"), "dog_bed": dog_bed, "grimble_jar": grimble_jar, "hedgehog": hedgehog, "hedgehog_act": hedgehog_curled, "owl": owl, "toy_block": toy_block, "grimble_cat": grimble_cat}
 
 

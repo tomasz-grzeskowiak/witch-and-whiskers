@@ -32,8 +32,9 @@ const fig=(n,t,s=72)=>`<figure><div>${DEV.ic(n,s)}</div><figcaption>${t}</figcap
 const row=(h,a)=>`<h2>${h}</h2><div class="row">${a.map(x=>fig(...x)).join('')}</div>`;
 function castSheet(){const N=k=>DEV.NAMES[k][0];sheet('Who lives in the cellar',
  row('The family and the thief',[['elis','The Little Witch',80],['mama','Mama Witch',80],['nana','Nana Witch',80],['cat_sitting','Whiskers'],['grimble','Grimble',80]])+
- row('Bosses',[['slime_king',N('slime_king'),80],['spider_queen',N('spider_queen'),80],['skeleton_king',N('skeleton_king'),80],['patchwork',N('patchwork'),80],['mother_fluff',N('mother_fluff'),80],['lady_grey',N('lady_grey'),80],['sir_kettle',N('sir_kettle')]])+
- row('Household monsters',['grumpy_jam','sock_goblin','dust_bunny','towel_ghost','angry_teapot','pot_crab','flying_book','storm_cloud'].map(k=>[k,N(k)]))+
+ row('Bosses and a miniboss',[['slime_king',N('slime_king'),80],['spider_queen',N('spider_queen'),80],['skeleton_king',N('skeleton_king'),80],['patchwork',N('patchwork'),80],['mother_fluff',N('mother_fluff'),80],['lady_grey',N('lady_grey'),80],['baron',N('baron'),80],['looking_glass',N('looking_glass'),80]])+
+ row('Their helpers',['sir_kettle','teacup','fluffball','fluffling','heal_wisp'].map(k=>[k,N(k)]))+
+ row('Household monsters',['grumpy_jam','sock_goblin','sock_serpent','dust_bunny','towel_ghost','angry_teapot','pot_crab','flying_book','storm_cloud'].map(k=>[k,N(k)]))+
  row('Classic monsters',['mouse','green_slime','small_bat','red_spider','green_mushroom','snapdragon','hedgehog','giant_rat','skeleton','mimic_book','will_o_wisp','armored_spider'].map(k=>[k,N(k)]))+
  row('Friends and strangers on the stairs',[['owl','Mrs. Hoot'],['ancestor','Great-Grandma Agatha'],['dog_wag','Daffy the dog'],['wizard','Bartholomew the wizard'],['merchant','Pim the merchant'],['friendly_ghost','Gerald the ghost'],['raven','Ms. Quill'],['knight','A lost knight'],['bard','Rosie the Bard'],['fortune','Madame Opaline'],['smith','Bjorn the Blacksmith'],['tortoise','Professor Shellby']]),1280)}
 function daffySheet(){sheet('Daffy, a little lost mutt',`<p style="margin:8px 0 0;max-width:1000px;color:var(--soft)">Somewhere in the cellar a little dog has lost his bone. Bring it back and he moves into the kitchen, and now and then he runs down to help for a moment. He never fights and never takes Whiskers' place.</p>`+
@@ -42,7 +43,7 @@ function itemsSheet(){const it=k=>`<div class="item">${DEV.ic(DEV.T[k][0],64)}<d
  sheet('Things to find in the cellar',`<h2>To wear (always on)</h2><div class="items">${['socks','boots','slippers','bell','cosy','cheese','glasses'].map(it).join('')}</div><h2>To use (key 5)</h2><div class="items">${['letter','watch','globe','cocoa','turnip'].map(it).join('')}</div>`,1280)}
 </script>"""
 # eight explore rooms for the rooms picture: the room, and the trick it is known for
-ROOMSHOT = [('playroom', 'Toy blocks to push into lava and monsters'), ('socks', 'Two laundry chutes joined together'),
+ROOMSHOT = [('playroom', 'Toy blocks to push into lava and monsters'), ('mirrors', 'Lady Looking Glass locks the stairs'),
             ('bath', 'Slippery soap slides you across'), ('bakery', 'Conveyor belts and hot trays'),
             ('library', 'Mrs. Hoot wants her overdue book'), ('candles', 'Dark: light the candles to see'),
             ('garden', 'Hedgehogs curl up against everything'), ('weather', 'Lightning every fourth turn')]
@@ -57,7 +58,7 @@ shots = {
  'daily': (seed + dailyseed, "DEV.A.hub();DEV.A.daily()", (1280, 860)),
  'skills': (seed, "DEV.A.run();const G=DEV.G;G.rooms[2]='pantry';G.floor=1;descend(G);G.state='boon';DEV.R=offer(G);DEV.show(DEV.boon)", (1280, 860)),
  'polish': (seed.replace("'ww-lang','en'", "'ww-lang','pl'"), "DEV.A.run();const G=DEV.G;G.rooms[3]='badideas';G.floor=2;DEV.A.leave()", (1280, 860)),
- 'cast': (seed + sheetjs, "castSheet()", (1280, 1350)),
+ 'cast': (seed + sheetjs, "castSheet()", (1280, 1640)),
  'items': (seed + sheetjs, "itemsSheet()", (1280, 880)),
  'daffy': (seed + sheetjs, "daffySheet()", (1280, 380)),
 }
@@ -91,7 +92,7 @@ cards = ''.join(f'<figure><img src="{(tmp / ("room-" + k + ".png")).as_uri()}"><
 page = tmp / 'rooms.html'
 page.write_text(f'''<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@600&family=Atkinson+Hyperlegible&display=swap">
 <body style="margin:0;background:#23141d;color:#fdf0da;font:15px/1.35 'Atkinson Hyperlegible',sans-serif"><div style="padding:26px 34px">
-<h1 style="font:600 34px/1.1 'Pixelify Sans';margin:0 0 18px">Fifteen rooms to explore, each with its own trick</h1>
+<h1 style="font:600 34px/1.1 'Pixelify Sans';margin:0 0 18px">Fourteen rooms to explore, each with its own trick</h1>
 <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px">{cards}</div></div>
 <style>figure{{margin:0;background:#4c3040;border:2px solid #7a5060;border-radius:10px;overflow:hidden}}img{{display:block;width:100%}}
 figcaption{{padding:8px 12px 10px}}b{{display:block;font:600 18px 'Pixelify Sans';color:#f7a12b}}b,h1{{font-variant-ligatures:none}}</style>''', encoding='utf-8')

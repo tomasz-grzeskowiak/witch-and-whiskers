@@ -40,3 +40,14 @@ Four more sheets, each a 4 x 3 grid on magenta, cut by `tools/sprites.py`:
 Some cells hold a group: the two teacups, two fluffballs and four flufflings. `part()` in `tools/drawn_rooms.py` takes one creature out of such a group (the piece of art nearest the left or top left) and sets it on a 32 x 32 canvas: `teacup`, `fluffball` and `fluffling`. Mother Fluff is drawn a little smaller after each split.
 
 Sheets in this format sometimes have steam or a sparkle reaching across the gap between cells; when the gaps cannot be found, `cells()` takes the emptiest line near where each gap should be.
+
+## Lady Looking Glass, Baron Von Wardrobe and their helpers
+
+Four more 4 x 3 sheets on magenta, cut by `tools/sprites.py`:
+
+- `sheet-12-lady-looking-glass.webp`: Lady Looking Glass, a golden standing mirror with a ribbon (48 x 48). Used: smug, admiring herself (`_vain`), angry (`_angry`, below half health with no wisp left), blue (`_blue`, while a will-o'-wisp lives), green (`_green`, the turn the heal-o'-wisp mends her), in a gold ring (`_shield`, after a spell hits her), attacking (`_act`), shattering (`_shatter`, when she marks the X), cracked (`_cracked`, below a quarter) and the plain golden mirror (`_trophy`, on the kitchen windowsill). Her purple frame (`_swap`) is not cut: purple glass looks like the magenta background to the cutter, so `purple_glass()` in `tools/drawn_rooms.py` makes it from the blue one.
+- `sheet-13-heal-o-wisp.webp`: the heal-o'-wisp (32 x 32). Used: calm, sad (`_sad`, hurt), throwing a green orb (`_act`, mending) and hit (`_hurt`, stunned).
+- `sheet-14-sock-serpent.webp`: the sock serpent (32 x 32). Used: coiled, lunging (`_act`, biting), tangled (`_tangle`, knotted after a hard hit), dizzy (`_dizzy`, stunned) and hiding in a sock pile (`_pile`, the puff when the Baron calls one).
+- `sheet-15-baron-wardrobe.webp`: Baron Von Wardrobe, a wardrobe with a monocle (48 x 48). Used: idle, winking (`_wink`, after he hits you), angry (`_angry`, phase III), surprised (`_surprised`, when a phase starts), doors open (`_open`, calling a serpent), rolled socks (`_socks`), a hanger (`_hanger`), the drawer out (`_drawer`), with two goblins (`_goblins`), laughing in a rain of laundry (`_rage`) and the small wardrobe with a sock in the door (`_trophy`, on the chest in the kitchen).
+
+The Baron's and Lady Looking Glass's frames are cut anchored to the body: the scale comes from the height of the biggest piece (the wardrobe or the mirror), so every frame shows them the same size, and the canvas grows sideways round the body (up to 72 px wide) to keep the socks, the hanger, the goblins, the shards and the crescent they throw. The game draws a sprite centred on its tile whatever its width.

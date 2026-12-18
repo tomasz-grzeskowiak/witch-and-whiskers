@@ -85,10 +85,36 @@ SHEETS = {
         None, None, None, None,
         ("flying_book", M), ("flying_book_act", M), ("storm_cloud", M), ("storm_cloud_act", (32, (28, 26))),
     ],
+    # Lady Looking Glass, the vain mirror (a miniboss in the Hall of Silly Reflections), and her trophy
+    "sheet-12-lady-looking-glass.webp": [
+        ("looking_glass", P), ("looking_glass_vain", P), ("looking_glass_angry", P), None,
+        ("looking_glass_blue", P), ("looking_glass_green", P), None, ("looking_glass_shield", P),  # her purple glass is too close to the background: drawn_rooms.py makes it
+        ("looking_glass_act", P), ("looking_glass_shatter", P), ("looking_glass_cracked", P), ("looking_glass_trophy", (32, (20, 28))),
+    ],
+    # the heal-o'-wisp, who mends Lady Looking Glass
+    "sheet-13-heal-o-wisp.webp": [
+        ("heal_wisp", M), None, None, ("heal_wisp_sad", M),
+        None, ("heal_wisp_act", M), None, None,
+        None, ("heal_wisp_hurt", M), None, None,
+    ],
+    # the sock serpent, sewn from odd socks
+    "sheet-14-sock-serpent.webp": [
+        ("sock_serpent", M), None, None, ("sock_serpent_act", (32, (30, 22))),
+        None, ("sock_serpent_tangle", M), None, None,
+        ("sock_serpent_pile", (32, (28, 22))), ("sock_serpent_dizzy", M), None, None,
+    ],
+    # Baron Von Wardrobe, who keeps every missing sock (boss of the Lost Socks Department), and his trophy
+    "sheet-15-baron-wardrobe.webp": [
+        ("baron", P), ("baron_wink", P), ("baron_angry", P), ("baron_surprised", P),
+        ("baron_open", P), ("baron_socks", P), ("baron_hanger", P), ("baron_drawer", P),
+        ("baron_goblins", P), ("baron_rage", P), None, ("baron_trophy", (32, (22, 28))),
+    ],
 }
 # small sprites for the board, made from the big portraits
 SMALL = {"elis": "elis_front", "elis_cast": "elis_cast_s", "mama": "mama_small", "nana": "nana_small"}
-KEEP_BITS = {"dog_stars", "dog_shield", "dog_dig", "elis_cast", "nana_think", "teapot", "angry_teapot_act", "grumpy_jam_act", "dust_bunny_act", "elis_tea", "bard_act"}
+# frames whose loose bits are part of the action: socks and a hanger flying, goblins at the Baron's feet, shards, a ring
+KEEP_BITS = {"baron_socks", "baron_hanger", "baron_goblins", "baron_rage", "baron_surprised", "looking_glass_act", "looking_glass_shatter",
+             "looking_glass_shield", "heal_wisp_act", "sock_serpent_dizzy", "dog_stars", "dog_shield", "dog_dig", "elis_cast", "nana_think", "teapot", "angry_teapot_act", "grumpy_jam_act", "dust_bunny_act", "elis_tea", "bard_act"}
 
 
 def background(a):
@@ -136,7 +162,9 @@ def parts(mask):
     return lab, sizes
 
 
-def shrink(rgb, mask, size, fit, keep_bits):
+def shrink(rgb, mask, size, fit, keep_bits, anchor=False):
+    """Cut one cell down to a sprite. With anchor, the scale comes from the height of the creature itself (its biggest
+    part), so every frame of a boss is the same size, and the canvas grows round it to hold what it throws or calls."""
     # drop loose bits (sparkles, motion lines) unless asked to keep them; work on a quarter-size mask for speed
     small = mask[::4, ::4]
     lab, sizes = parts(small)
@@ -144,14 +172,26 @@ def shrink(rgb, mask, size, fit, keep_bits):
     keep = {i for i, s in enumerate(sizes) if i and (s >= big * (0.02 if keep_bits else 0.12))}
     km = np.isin(lab, list(keep)).repeat(4, 0).repeat(4, 1)[: mask.shape[0], : mask.shape[1]]
     mask = mask & km
+    if anchor:
+        body = (lab == sizes.index(big)).repeat(4, 0).repeat(4, 1)[: mask.shape[0], : mask.shape[1]] & mask
+        bys, bxs = np.nonzero(body)
+        k = fit[1] / (bys.max() + 1 - bys.min())
+        mid = (bxs.min() + bxs.max() + 1) / 2
     ys, xs = np.nonzero(mask)
     y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
     rgb, mask = rgb[y0:y1, x0:x1], mask[y0:y1, x0:x1]
     h, w = mask.shape
-    k = min(fit[0] / w, fit[1] / h)
-    tw, th = max(1, round(w * k)), max(1, round(h * k))
-    out = np.zeros((size, size, 4), np.uint8)
-    ox, oy = (size - tw) // 2, size - 1 - th
+    if anchor:
+        half = max(size / 2, (mid - x0) * k, (x1 - mid) * k)
+        cw, tw, th = 2 * int(np.ceil(half)), max(1, round(w * k)), max(1, round(h * k))
+        ch = max(size, th + 1)
+        out = np.zeros((ch, cw, 4), np.uint8)
+        ox, oy = int(round(cw / 2 - (mid - x0) * k)), ch - 1 - th
+    else:
+        k = min(fit[0] / w, fit[1] / h)
+        tw, th = max(1, round(w * k)), max(1, round(h * k))
+        out = np.zeros((size, size, 4), np.uint8)
+        ox, oy = (size - tw) // 2, size - 1 - th
     for ty in range(th):
         sy0, sy1 = int(ty * h / th), max(int(ty * h / th) + 1, int((ty + 1) * h / th))
         for tx in range(tw):
@@ -190,7 +230,8 @@ def main():
                 continue
             name, (size, fit) = entry
             rgb, mask = a[y0:y1, x0:x1], ~bg[y0:y1, x0:x1]
-            shrink(rgb, mask, size, fit, name in KEEP_BITS).save(OUT / f"{name}.png")
+            anchor = name.startswith(("baron", "looking_glass")) and not name.endswith("_trophy")
+            shrink(rgb, mask, size, fit, name in KEEP_BITS, anchor).save(OUT / f"{name}.png")
             made.append(name)
             if name in SMALL:
                 shrink(rgb, mask, 32, (26, 28), False).save(OUT / f"{SMALL[name]}.png")

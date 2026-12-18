@@ -6,7 +6,7 @@ const ok = (c, msg) => { if (!c) { fails++; if (fails < 20) console.log('FAIL', 
 const seeded = s => () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 const X = Object.keys(E.ROOMS).filter(k => E.ROOMS[k].t === 'x'), B = Object.keys(E.ROOMS).filter(k => E.ROOMS[k].t === 'b');
 ok(Object.keys(E.ROOMS).filter(k => E.ROOMS[k].t !== 'home').length === 22, '22 room themes');
-ok(X.length === 15 && B.length === 6, '15 explore rooms and 6 boss rooms');
+ok(X.length === 14 && B.length === 7, '14 explore rooms and 7 boss rooms');
 const seenRooms = new Set();
 for (let seed = 1; seed <= 400; seed++) {
   const rnd = seeded(seed), m = E.newMeta(), G = E.newRun(m, rnd);
@@ -47,7 +47,7 @@ ok(seenRooms.size === 23, `all rooms come up across seeds (${seenRooms.size})`);
 {
   const G = E.newRun(E.newMeta(), seeded(3)); const old = E.pack(G); old.v = 3; delete old.rooms; delete old.room; old.foes = [{ id: 9, k: 'shadow_witch', x: 5, y: 4, hp: 50, max: 120, tm: 0 }]; old.floor = 9;
   const U = E.upgrade(E.unpack(G.meta, JSON.parse(JSON.stringify(old)), seeded(4)));
-  ok(U.v === 7 && U.bone === 0 && U.visit === null && U.daily === '' && Array.isArray(U.toys) && U.rooms.length === 10 && U.foes[0].k === 'grimble' && U.room === 'heart', 'old save upgraded to rooms');
+  ok(U.v === 8 && U.bone === 0 && U.visit === null && U.daily === '' && Array.isArray(U.toys) && U.rooms.length === 10 && U.foes[0].k === 'grimble' && U.room === 'heart', 'old save upgraded to rooms');
 }
 // the Daily Cellar: the same for everybody on one day, whatever they did before and whatever they own
 {
@@ -187,6 +187,64 @@ ok(seenRooms.size === 23, `all rooms come up across seeds (${seenRooms.size})`);
     if (E.canCast(G, 'nip')) { E.act(G, 'nip'); const f = G.foes.find(e => e.k === 'flying_book'); ok(f && f.hp < f.max && !G.log.some(([q]) => q === 'melt'), 'a flying book knocked over lava keeps flying'); }
     else ok(false, 'Catnip is ready for the flier check');
     ok(E.FOES.flying_book.fly && E.FOES.storm_cloud.fly, 'the book and the cloud fly');
+  }
+}
+// Lady Looking Glass (a miniboss in the Hall of Silly Reflections), Baron Von Wardrobe and the sock serpent
+{
+  const to = (room, f, seed) => { const G = E.newRun(E.newMeta(), seeded(seed)); G.rooms[f] = room; while (G.floor < f) E.descend(G); G.hp = G.max = 99; return G; };
+  const ks = G => G.foes.map(e => e.k).sort().join(',');
+  for (let seed = 1; seed <= 40; seed++) {
+    const f = [2, 4, 6, 8][seed % 4], G = to('mirrors', f, seed);
+    ok(ks(G) === 'heal_wisp,looking_glass,will_o_wisp,will_o_wisp' && !G.boss && E.linked(G), `Lady Looking Glass waits with two wisps and a heal-o'-wisp (floor ${f}, seed ${seed}: ${ks(G)})`);
+    const B = to('socks', [3, 5, 7][seed % 3], seed);
+    ok(B.boss && B.foes.length === 1 && B.foes[0].k === 'baron' && B.haz.flat().filter(z => z === 'chute').length === 2, `the Baron in the Lost Socks Department, with both chutes (seed ${seed})`);
+  }
+  { const G = to('mirrors', 1, 2); ok(!G.foes.some(e => e.k === 'looking_glass'), 'no Lady Looking Glass on floor 1'); }
+  // the stairs stay shut while she lives; when she falls her wisps fly off, the stairs open and her mirror goes to the kitchen
+  {
+    const G = to('mirrors', 2, 5), L = G.foes.find(e => e.k === 'looking_glass'); G.cat.away = 9;
+    G.foes = [L]; G.p.x = G.stairs.x; G.p.y = G.stairs.y + 1; G.marks = [];
+    if (E.solid(G, G.p.x, G.p.y)) G.block[G.p.y][G.p.x] = 0;
+    G.log = []; E.act(G, [0, -1]);
+    ok(E.locked(G) && G.state === 'play' && G.log.some(([k]) => k === 'minilocked'), 'the stairs are locked while Lady Looking Glass lives');
+    // the mirror shield halves a spell; the broom hits her in full
+    let hp = L.hp; G.log = []; L.x = G.p.x; L.y = G.p.y + 2; E.act(G, 'fire');
+    const fire = G.log.find(([k, o]) => k === 'hit' && o.k === 'looking_glass');
+    ok(fire && fire[1].armour >= 1 && L.shield, `her mirror shield turns part of a spell away (${fire && JSON.stringify(fire[1])})`);
+    G.foes.push({ id: 900, k: 'will_o_wisp', x: 1, y: 9, hp: 3, max: 3, tm: 0 }, { id: 901, k: 'heal_wisp', x: 9, y: 9, hp: 3, max: 3, tm: 0 });
+    L.hp = 1; L.stun = 0; hp = L.hp; G.log = [];
+    const d = E.DIRS.find(([a, c]) => !E.solid(G, L.x - a, L.y - c) && !E.water(G, L.x - a, L.y - c)); G.p.x = L.x - d[0]; G.p.y = L.y - d[1]; E.act(G, d);
+    ok(!G.foes.length && !E.locked(G) && G.meta.trophies.looking_glass && G.state === 'play', `when she falls, her wisps go and the stairs open (${ks(G)})`);
+  }
+  // the heal-o'-wisp mends her by 3; a will-o'-wisp makes her hit 1 harder
+  {
+    const G = to('mirrors', 4, 3), L = G.foes.find(e => e.k === 'looking_glass'), h = G.foes.find(e => e.k === 'heal_wisp'); G.cat.away = 9;
+    G.foes = [L, h]; h.x = L.x + (E.solid(G, L.x + 1, L.y) ? -1 : 1); h.y = L.y; L.hp = L.max - 5; L.stun = 9; h.tm = 2; G.p.x = 1; G.p.y = 9;
+    E.act(G, 'wait'); ok(L.hp === L.max - 2, `the heal-o'-wisp mends her by 3 (${L.max - L.hp} missing)`);
+  }
+  // the sock serpent bites from two tiles away along a straight line, and a hard hit ties it in a knot
+  {
+    const G = to('bath', 2, 4); G.foes = []; G.cat.away = 9; G.marks = [];
+    for (let y = 1; y < 10; y++) for (let x = 1; x < 10; x++) { G.haz[y][x] = 0; G.block[y][x] = 0; }
+    G.boxes = []; G.toys = []; G.bombs = []; G.npc = null; G.p.x = 5; G.p.y = 7;
+    const s = { id: 902, k: 'sock_serpent', x: 5, y: 5, hp: 4, max: 4, tm: 0 }; G.foes = [s];
+    let hp = G.hp; E.act(G, 'wait'); ok(G.hp < hp && s.y === 5, `the sock serpent bites from two tiles away (${hp - G.hp})`);
+    s.x = 5; s.y = 6; s.hp = 9; s.max = 9; G.dmg = 3; G.log = []; E.act(G, [0, -1]);
+    ok(s.knot === 1 || G.log.some(([k]) => k === 'knot'), 'a hit of 3 ties the sock serpent in a knot');
+  }
+  // the Baron never has more than 3 helpers
+  {
+    const G = to('socks', 5, 6), b = G.foes[0]; G.cat.away = 9; b.hp = Math.floor(b.max * .5); G.p.x = 1; G.p.y = 9;
+    for (let i = 0; i < 40 && G.state === 'play'; i++) { G.hp = 99; E.act(G, 'wait'); }
+    const n = G.foes.filter(e => e.k === 'sock_goblin' || e.k === 'sock_serpent').length;
+    ok(n >= 1 && n <= 3 && b.ph === 2, `the Baron calls helpers, never more than 3 (${n}, phase ${b.ph})`);
+  }
+  // an old save that still had the Lost Socks Department ahead as an ordinary floor gets another room there
+  {
+    const G = E.newRun(E.newMeta(), seeded(9)); const f = [2, 4, 6, 8].find(x => x > G.floor); G.rooms[f] = 'socks';
+    const old = JSON.parse(JSON.stringify(E.pack(G))); old.v = 7;
+    const U = E.upgrade(E.unpack(G.meta, old, seeded(4)));
+    ok(U.v === 8 && U.rooms[f] !== 'socks' && E.ROOMS[U.rooms[f]].t === 'x' && new Set(U.rooms).size === 10, `an old route gets another room instead of the socks (${U.rooms[f]})`);
   }
 }
 console.log(fails ? `${fails} checks failed` : 'all room checks passed');

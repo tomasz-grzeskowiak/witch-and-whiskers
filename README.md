@@ -29,7 +29,7 @@ Why was Grimble in a jar? Who made him? And why is the cellar so much bigger tha
 |---|---|
 | **A cellar that is never the same** | Every attempt builds 9 floors from 22 themed rooms: 5 of 14 rooms to explore, 3 of 7 boss rooms on floors 3, 5 and 7, and Grimble's room on floor 9. Each room has its own colours, monsters and tricks: lightning every fourth turn, clocks that stop time, a cave lit only by the candles you light, mirrors that copy your steps, slippery soap, laundry chutes, conveyor belts, toy blocks to push |
 | **Friends and rare finds** | Mrs. Hoot the librarian wants her overdue book back, Great-Grandma Agatha knits you something once you light her candles, Daffy, a little lost dog, wants his bone back (then he moves into the kitchen and now and then runs down to help), hedgehogs curl up in the garden, and now and then a golden mouse runs for its hole |
-| **Household monsters** | Grumpy Jam, Sock Goblin, Dust Bunny, Towel Ghost, Angry Teapot and Pot Crab, next to bats, spiders, skeletons and hungry books. Each one plays differently: the goblin steals your coins and runs, the crab has to be flipped, the dust bunny splits in two |
+| **Household monsters** | Grumpy Jam, Sock Goblin, Sock Serpent, Dust Bunny, Towel Ghost, Angry Teapot, Pot Crab, Flying Book and Storm Cloud, next to bats, spiders, skeletons and hungry books. Each one plays differently: the goblin steals your coins and runs, the crab has to be flipped, the dust bunny splits in two, the serpent bites from two tiles away, and the storm cloud calls lightning down on your tile |
 | **Bosses who talk back** | King Jellybelly, Queen Silka, King Rattlebones, Professor Patchwork (a teddy bear sewn together from failed experiments), Mother Fluff (a dust ball who splits into little fluffs), Lady Earl Grey (a teapot with a kettle for a knight) and Baron Von Wardrobe (who keeps every missing sock). On the way, Lady Looking Glass, a very vain mirror, may lock the stairs until she has been properly admired. Grimble borrows a trick from every boss you met on the way |
 | **A cat with a mind of his own** | Whiskers hunts, naps, gets scared and sulks by himself. Swap places with him, or throw Catnip and he knocks monsters into lava, water or jam. Choose his character as your bond grows |
 | **Gentle or mighty magic** | The broom and each of the three spells have a charm side (heal, shield, protect) and a hex side (burn, stun, blast). What you pick changes your colours, and the ending |
@@ -87,9 +87,13 @@ Every attempt is nine floors. Floors 1, 2, 4, 6 and 8 are five of the fourteen e
 
 ## Who lives in the cellar
 
-![The family, the bosses, the household and classic monsters, and the friends and strangers on the stairs](docs/screenshots/cast.png)
+![Enemies: Grimble the thief and the seven bosses, a miniboss and the bosses' helpers, the household monsters and the classic monsters](docs/screenshots/enemies.png)
 
-Each monster plays differently: the sock goblin steals your coins and runs, the pot crab has to be knocked over, the dust bunny splits in two, the hedgehog curls up against everything but bombs, and the golden mouse never fights and runs for its hole. Whiskers hunts small prey, keeps away from big monsters, naps when he feels like it and cannot die: a hit only makes him leave for a while. As your bond grows you choose his character: the **Hunter** is never scared, the **Thief** steals extra coins, and the **Lazybones** naps more but heals you while he sleeps.
+Each monster plays differently: the sock goblin steals your coins and runs, the sock serpent bites from two tiles away, the pot crab has to be knocked over, the dust bunny splits in two, the storm cloud and the flying book fly over lava and water, the hedgehog curls up against everything but bombs, and the golden mouse never fights and runs for its hole. The bosses bring helpers: Sir Kettle guards Lady Earl Grey, Mother Fluff's fluffballs fall apart into flufflings, and Lady Looking Glass keeps two will-o'-wisps and a heal-o'-wisp that mends her.
+
+![Friends: the Little Witch, Mama Witch, Nana Witch and Whiskers, then Mrs. Hoot, Great-Grandma Agatha, Daffy the dog and the nine strangers on the stairs](docs/screenshots/friends.png)
+
+Mrs. Hoot and Great-Grandma Agatha each wait in a room of their own, and the strangers sit on the stairs between floors with something to offer. Whiskers hunts small prey, keeps away from big monsters, naps when he feels like it and cannot die: a hit only makes him leave for a while. As your bond grows you choose his character: the **Hunter** is never scared, the **Thief** steals extra coins, and the **Lazybones** naps more but heals you while he sleeps.
 
 ### Daffy, a little lost mutt
 
@@ -126,7 +130,7 @@ You have two slots: one thing to wear, always on, and one to use with key 5, whi
 
 <img src="docs/screenshots/polish.png" alt="Profesor Łatka, Professor Patchwork in Polish, introduces himself before the fight">
 
-The whole game, story and jokes included, is in English and in Polish: in Polish Grimble is Grymas, Whiskers is Wąsik, Daffy is Daffinek and Professor Patchwork is Profesor Łatka. The button in the top corner switches the language, and the game starts in Polish when the browser is set to Polish.
+The whole game, story and jokes included, is in English and in Polish: in Polish Grimble is Grymas, Whiskers is Wąsik, Daffy is Daffinek, Professor Patchwork is Profesor Łatka, Mother Fluff is Matka Kłębuszka, Baron Von Wardrobe is Baron Szafiński and Lady Looking Glass is Pani Zwierciadło. The button in the top corner switches the language, and the game starts in Polish when the browser is set to Polish.
 
 ## The Daily Cellar
 
@@ -155,13 +159,13 @@ Progress is saved in your browser after every move.
 
 ## How it is made
 
-- **Vanilla JavaScript, no framework, no runtime dependencies.** The whole game, with its sprites, the kitchen picture and the music, is built into a single 700 KB HTML file that also works offline from disk.
+- **Vanilla JavaScript, no framework, no runtime dependencies.** The whole game, with its sprites, the kitchen picture and the music, is built into a single HTML file of about 900 KB that also works offline from disk.
 - **Rules and drawing are separate.** `src/engine.js` holds only the rules and runs in Node as well as in the browser. Every event goes through one function, `say()`, and the texts live in `src/ui.js`.
 - **Seeded generation.** The route through the cellar and every floor come from the attempt's seed, so the same seed always gives the same game. `tests/check_rooms.js` builds 400 routes and checks that no room repeats, that bosses and Grimble are on the right floors, and that the stairs, every monster and every breakable jar can be reached.
-- **Balance by bot.** `tools/bot.js` plays 150 players' worth of attempts in a few seconds. With the current numbers, half of them win after 3 defeats or fewer, which is the target: hard enough to need the cat's nine lives, never stuck.
+- **Balance by bot.** `tools/bot.js` plays 150 players' worth of attempts in a few seconds. With the current numbers, half of them win after 3 defeats or fewer, which is the target: hard enough to need the cat's nine lives, never stuck. It also counts the fights each boss wins and loses, and how long they last.
 - **Pixel art pipeline.** `tools/sprites.py` cuts AI-generated sprite sheets into clean 32 x 32 and 48 x 48 sprites (background removal, loose speck cleanup, downscale, 20-colour palette); `tools/drawn.py`, `tools/drawn_classic.py` and `tools/drawn_rooms.py` draw Grimble, Professor Patchwork, the snapdragon, the classic monsters, the hedgehog, the owl and the toy block in code; `tools/build.py` packs everything into one atlas and one HTML file.
 - **A daily challenge without a server.** The Daily Cellar seeds the route and every floor from the date, so everybody in the world plays the same cellar without any backend.
-- **Saves that never break.** Old saves are upgraded step by step when the game changes (the save format is on version 7), and progress is never deleted.
+- **Saves that never break.** Old saves are upgraded step by step when the game changes (the save format is on version 8), and progress is never deleted.
 - **Published by GitHub Actions.** Every push to `main` runs the room checks and publishes `dist/` on GitHub Pages.
 
 The full game design document, with every room, monster, item and number: [docs/GAME_DESIGN.md](docs/GAME_DESIGN.md).
@@ -180,7 +184,7 @@ tools/sprites.py  cuts the sheets in assets/raw into sprites and the kitchen pic
 tools/drawn.py    draws Grimble, Professor Patchwork, the snapdragon and (with drawn_classic.py and drawn_rooms.py) the classic monsters, the hedgehog, the owl and the toy block in code
 tools/build.py    puts everything into dist/index.html
 tools/bot.js      a bot that plays many games, to check the balance
-tools/screenshots.py  retakes the README screenshots and the rooms, cast and items pictures with headless Chrome
+tools/screenshots.py  retakes the README screenshots and the rooms, enemies, friends and items pictures with headless Chrome
 docs/ART.md       how to make more sprites in the same style
 tests/            room checks (Node) and browser tests (Playwright)
 docs/             game design document, screenshots

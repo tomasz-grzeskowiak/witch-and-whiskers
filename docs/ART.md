@@ -27,3 +27,16 @@ Some sprites are drawn in code instead, with filled shapes, shading from the top
 ## Daffy
 
 Daffy, the little lost dog, has 24 poses on two sheets cut at 32 x 32 like Whiskers: `sheet-06-dog-actions.webp` (sniffing, digging, a chest, a key, barking, surprised, a scarf, in a shield, a potion, dizzy stars, a butterfly, with Whiskers) and `sheet-07-dog-moods.webp` (sitting, walking, running, asleep, wagging, a play bow, his bone, licking, cheering, shy, your hat, a star). The sprites are called `dog_*`. A golden mutt with floppy ears, dark brown outline, no collar text. The board uses `dog_shy` while he is lost, the help poses while he visits and `dog_run` when he leaves; the kitchen uses `dog_sleep` on `dog_bed` and the moods when you pet him.
+
+## Mother Fluff, Lady Earl Grey and the new monsters
+
+Four more sheets, each a 4 x 3 grid on magenta, cut by `tools/sprites.py`:
+
+- `sheet-08-kettle-knight.webp`: Sir Kettle, a copper kettle with a visor, a wooden spoon and a pot-lid shield (32 x 32). Used: standing, the spoon raised (`_act`, the turn before he charges), behind his shield (`_block`, after a hit), out of breath (`_tired`) and knocked out (`_ko`).
+- `sheet-09-lady-earl-grey.webp`: Lady Earl Grey, a blue porcelain teapot (48 x 48 like the other bosses). Used: grumpy, angry (`_angry`, after Sir Kettle falls), pouring (`_act`), with her teacups (`_cups`, when she calls them), calm (`_calm`, her trophy in the kitchen) and the two teacups alone.
+- `sheet-10-mother-fluff.webp`: Mother Fluff, a dust ball with a bow (48 x 48). Used: grumpy, sneezing (`_act`), splitting (`_split`), the two middle and four little fluffs, and the small sleeping one (`_small`, her trophy).
+- `sheet-11-new-monsters.webp`: six monsters with two frames each; only the flying book and the storm cloud are used (32 x 32, the second frame is `_act`). The cupcake king, the spider gentleman, the red mushroom and the second kettle knight are spare.
+
+Some cells hold a group: the two teacups, two fluffballs and four flufflings. `part()` in `tools/drawn_rooms.py` takes one creature out of such a group (the piece of art nearest the left or top left) and sets it on a 32 x 32 canvas: `teacup`, `fluffball` and `fluffling`. Mother Fluff is drawn a little smaller after each split.
+
+Sheets in this format sometimes have steam or a sparkle reaching across the gap between cells; when the gaps cannot be found, `cells()` takes the emptiest line near where each gap should be.

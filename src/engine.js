@@ -26,16 +26,26 @@ const FOES = {
   kevin: { hp: 2, dmg: 1, c: 0, from: 1, slow: 1, small: 1 },
   hedgehog: { hp: 4, dmg: 1, c: 2, from: 1 }, // only in the garden: curls up every other turn, and nothing hurts it while it is curled
   gold_mouse: { hp: 2, dmg: 0, c: 12, from: 1, small: 1 }, // rare, on any explore floor: runs away and slips into a hole after 10 turns
+  // fly = crosses lava and water, and is not hurt by being knocked into them
+  storm_cloud: { hp: 3, dmg: 2, c: 3, from: 3, fly: 1 }, // marks the tile you stand on and strikes it with lightning next turn
+  flying_book: { hp: 4, dmg: 2, c: 3, from: 2, fly: 1 },
+  // Lady Earl Grey's household and Mother Fluff's little ones
+  sir_kettle: { hp: 12, dmg: 2, c: 5, from: 3 }, // her knight: the lid shield takes 2 off every hit; charges along a line, then is tired for 2 turns
+  teacup: { hp: 2, dmg: 1, c: 0, from: 1, small: 1 },
+  fluffball: { hp: 3, dmg: 1, c: 1, from: 1, small: 1 }, // falls apart into two flufflings
+  fluffling: { hp: 1, dmg: 1, c: 0, from: 1, small: 1 },
   // bosses: health for floor 3, more on deeper floors (BOSSUP)
   slime_king: { hp: 39, dmg: 2, c: 10, boss: 1, big: 1, slow: 1 },
   spider_queen: { hp: 38, dmg: 2, c: 12, boss: 1, big: 1 },
   skeleton_king: { hp: 44, dmg: 2, c: 12, boss: 1, big: 1 },
   patchwork: { hp: 42, dmg: 2, c: 12, boss: 1, big: 1 },
+  mother_fluff: { hp: 40, dmg: 2, c: 12, boss: 1, big: 1, slow: 1 },
+  lady_grey: { hp: 40, dmg: 2, c: 12, boss: 1, big: 1, slow: 1 },
   grimble: { hp: 115, dmg: 3, c: 30, boss: 1, big: 1 },
 };
 const BOSSUP = { 3: 1, 5: 1.3, 7: 1.8, 9: 1 };
 const LAST = 9;
-// The cellar rearranges itself: each expedition picks 5 of the 15 rooms to explore and 3 of the 4 boss rooms.
+// The cellar rearranges itself: each expedition picks 5 of the 15 rooms to explore and 3 of the 6 boss rooms.
 // t: x = explore, b = boss, f = final. lava, water, jam = patches; boxes = jars and baskets to break (pop = chance a monster jumps out);
 // heal = snacks lying around; rule = what is special about the room.
 // soap = slippery patches, belts = conveyor belts, chutes = a pair of laundry chutes, toys = blocks you push, npc = a friend who lives there.
@@ -43,27 +53,29 @@ const ROOMS = {
   kitchen: { t: 'home' },
   pantry: { t: 'x', foes: ['mouse', 'grumpy_jam', 'green_slime', 'small_bat', 'giant_rat'], jam: 3, boxes: 4, pop: .25 },
   socks: { t: 'x', foes: ['sock_goblin', 'dust_bunny', 'mouse', 'red_spider', 'giant_rat'], water: 1, boxes: 3, pop: .15, chutes: 1 },
-  playroom: { t: 'x', foes: ['dust_bunny', 'small_bat', 'mimic_book', 'skeleton', 'sock_goblin'], lava: 1, boxes: 2, pop: .3, toys: 5 },
+  playroom: { t: 'x', foes: ['dust_bunny', 'flying_book', 'mimic_book', 'skeleton', 'sock_goblin'], lava: 1, boxes: 2, pop: .3, toys: 5 },
   mushrooms: { t: 'x', foes: ['green_mushroom', 'green_slime', 'red_spider', 'snapdragon', 'armored_spider'], water: 1, heal: 2 },
   garden: { t: 'x', foes: ['hedgehog', 'snapdragon', 'hedgehog', 'green_mushroom', 'red_spider', 'small_bat'], water: 2, lava: 1 },
   bath: { t: 'x', foes: ['towel_ghost', 'pot_crab', 'green_slime', 'small_bat', 'armored_spider'], water: 2, soap: 3 },
-  library: { t: 'x', foes: ['mimic_book', 'small_bat', 'will_o_wisp', 'skeleton', 'towel_ghost'], boxes: 2, pop: .35, npc: 'owl' },
+  library: { t: 'x', foes: ['mimic_book', 'flying_book', 'will_o_wisp', 'skeleton', 'towel_ghost'], boxes: 2, pop: .35, npc: 'owl' },
   clocks: { t: 'x', foes: ['mouse', 'will_o_wisp', 'skeleton', 'pot_crab', 'dust_bunny'], lava: 1, rule: 'clock' },
   mirrors: { t: 'x', foes: ['mirror_witch', 'small_bat', 'will_o_wisp', 'armored_spider'], water: 1 },
   lab: { t: 'x', foes: ['green_slime', 'pot_crab', 'will_o_wisp', 'grumpy_jam', 'giant_rat'], lava: 1, bombs: 3, boxes: 2, pop: .2 },
   bakery: { t: 'x', foes: ['angry_teapot', 'dust_bunny', 'mouse', 'giant_rat', 'grumpy_jam'], lava: 2, heal: 2, belts: 2 },
-  weather: { t: 'x', foes: ['will_o_wisp', 'small_bat', 'towel_ghost', 'armored_spider', 'red_spider'], water: 2, rule: 'storm' },
+  weather: { t: 'x', foes: ['storm_cloud', 'will_o_wisp', 'small_bat', 'towel_ghost', 'armored_spider'], water: 2, rule: 'storm' },
   candles: { t: 'x', foes: ['will_o_wisp', 'skeleton', 'mimic_book', 'towel_ghost', 'mouse'], boxes: 5, rule: 'dark', npc: 'agatha' },
-  moon: { t: 'x', foes: ['small_bat', 'will_o_wisp', 'armored_spider', 'towel_ghost', 'mouse'], heal: 3, rule: 'moon' },
+  moon: { t: 'x', foes: ['small_bat', 'will_o_wisp', 'armored_spider', 'towel_ghost', 'storm_cloud'], heal: 3, rule: 'moon' },
   cats: { t: 'x', foes: ['mouse', 'mouse', 'small_bat'], heal: 1, rule: 'cats' },
   sticky: { t: 'b', boss: 'slime_king', jam: 5 },
   silken: { t: 'b', boss: 'spider_queen' },
   lostfound: { t: 'b', boss: 'skeleton_king', lava: 1 },
   badideas: { t: 'b', boss: 'patchwork', bombs: 2 },
+  underbed: { t: 'b', boss: 'mother_fluff', toys: 3 },
+  teaparty: { t: 'b', boss: 'lady_grey' },
   heart: { t: 'f', boss: 'grimble', lava: 1, water: 1 },
 };
 // What Grimble borrows from each boss you met on the way down
-const BORROW = { slime_king: 'kevin', spider_queen: 'web', skeleton_king: 'charge', patchwork: 'toys' };
+const BORROW = { slime_king: 'kevin', spider_queen: 'web', skeleton_king: 'charge', patchwork: 'toys', mother_fluff: 'sneeze', lady_grey: 'pour' };
 // What you can pick during one run. Each of the four basics has a gentle side (charm) and a mighty side (hex).
 // Picking one side of a basic closes the other side for the rest of the run.
 // Things to wear (one slot, always on) and things to use (one slot, recharges in turns)
@@ -185,6 +197,14 @@ function stepTo(G, e, t) {
   if (best && v <= d[e.y][e.x]) { [e.x, e.y] = best; return true; }
   return false;
 }
+// Fliers (the storm cloud, the flying book) go over lava and water, but not through walls, furniture or anybody
+const air = (G, x, y) => !wall(G, x, y) && !bombAt(G, x, y) && !boxAt(G, x, y) && !toyAt(G, x, y) && !npcAt(G, x, y);
+function flyTo(G, e, t) {
+  const d = Array.from({ length: H }, () => Array(W).fill(99)); d[t.y][t.x] = 0;
+  for (let q = [[t.x, t.y]], i = 0; i < q.length; i++) { const [x, y] = q[i]; for (const [a, c] of DIRS) if (air(G, x + a, y + c) && d[y + c][x + a] === 99) { d[y + c][x + a] = d[y][x] + 1; q.push([x + a, y + c]); } }
+  const s = DIRS.map(([a, c]) => [e.x + a, e.y + c]).filter(([x, y]) => air(G, x, y) && !foeAt(G, x, y) && !catAt(G, x, y) && !(G.p.x === x && G.p.y === y)).sort((a, c) => d[a[1]][a[0]] - d[c[1]][c[0]])[0];
+  if (s && d[s[1]][s[0]] < d[e.y][e.x]) [e.x, e.y] = s;
+}
 function sight(G, a, c) {
   const n = cheb(a, c);
   for (let i = 1; i < n; i++) if (wall(G, Math.round(a.x + (c.x - a.x) * i / n), Math.round(a.y + (c.y - a.y) * i / n))) return false;
@@ -250,6 +270,7 @@ function build(G) {
   const it = k => { const s = spot(); if (s) G.items.push({ k, x: s[0], y: s[1] }); };
   if (G.boss) {
     const e = addFoe(G, R.boss, 5, 4); free.splice(free.findIndex(f => f[0] === 5 && f[1] === 4), 1);
+    if (R.boss === 'lady_grey') { const s = [[4, 5], [6, 5], [5, 5], [4, 4], [6, 4], [5, 3]].find(([x, y]) => open(G, x, y)); if (s) addFoe(G, 'sir_kettle', s[0], s[1], Math.round(FOES.sir_kettle.hp * (BOSSUP[G.floor] || 1))); }
     if (G.scout) { e.hp = e.max = Math.round(e.max * .75); G.scout = 0; }
     if (G.lull) { e.stun = 3; G.lull = 0; say(G, 'lull'); }
     it('fish');
@@ -299,9 +320,10 @@ function hit(G, e, n, src) {
   if (e.asleep) e.asleep = false;
   e.angry = 1;
   const full = n; if (e.k === 'armored_spider') n = Math.max(1, n - 1);
+  if (e.k === 'sir_kettle') { if (e.tired) n += 2; else { n = Math.max(1, n - 2); e.block = 1; } }
   if (e.flip) n += 2;
   else if (e.pot) { n = Math.max(1, n - 2); if (--e.pot === 0) say(G, 'potoff'); }
-  e.hp -= n; say(G, 'hit', { src, k: e.k, n, left: Math.max(0, e.hp), armour: full > n }); G.ev.push({ t: 'num', x: e.x, y: e.y, n: -n, c: 'foe', id: e.id });
+  e.hp -= n; say(G, 'hit', { src, k: e.k, n, left: Math.max(0, e.hp), armour: Math.max(0, full - n), extra: Math.max(0, n - full) }); G.ev.push({ t: 'num', x: e.x, y: e.y, n: -n, c: 'foe', id: e.id });
   if (e.hp > 0) { if (e.k === 'towel_ghost' && !e.shy) { e.shy = 2; say(G, 'shy'); } return; }
   if (e.lives) { e.lives--; e.down = 5; e.burn = 0; e.stun = 0; say(G, 'bones'); return; }
   kill(G, e, src);
@@ -314,10 +336,11 @@ function kill(G, e, src) {
   G.foes = G.foes.filter(o => o !== e); G.kills++; G.ev.push({ t: 'puff', x: e.x, y: e.y }); say(G, src === 'lava' ? 'melt' : e.k === 'gold_mouse' ? 'goldcaught' : 'kill', [e.k, FOES[e.k].c]);
   gain(G, FOES[e.k].c);
   if (e.loot) { gain(G, e.loot); say(G, 'sockback', e.loot); }
-  if (e.k === 'dust_bunny' && src !== 'lava') {
+  if ((e.k === 'dust_bunny' || e.k === 'fluffball') && src !== 'lava') {
     const l = DIRS.map(([a, c]) => [e.x + a, e.y + c]).filter(([x, y]) => open(G, x, y)).slice(0, 2);
-    l.forEach(([x, y]) => addFoe(G, 'dust_puff', x, y, 1)); if (l.length) say(G, 'puffs');
+    l.forEach(([x, y]) => addFoe(G, e.k === 'fluffball' ? 'fluffling' : 'dust_puff', x, y, 1)); if (l.length) say(G, e.k === 'fluffball' ? 'fluffs' : 'puffs');
   }
+  if (e.k === 'sir_kettle') { G.ev.push({ t: 'fx', k: 'sir_kettle_ko', x: e.x, y: e.y }); const l = G.foes.find(o => o.k === 'lady_grey'); if (l) { l.rage = 1; say(G, 'kettleko'); } }
   if (b(G, 'harvest') && G.kills % 3 === 0) heal(G, 1);
   if (FOES[e.k].boss) {
     G.foes.forEach(o => G.ev.push({ t: 'puff', x: o.x, y: o.y })); G.foes = []; G.marks = [];
@@ -371,6 +394,7 @@ function push(G, e, dx, dy) {
     if (wall(G, x, y) || boxAt(G, x, y) || toyAt(G, x, y) || npcAt(G, x, y) || foeAt(G, x, y) || catAt(G, x, y) || (G.p.x === x && G.p.y === y)) return;
     const o = bombAt(G, x, y); if (o) { light(G, o, 1); return; }
     e.x = x; e.y = y;
+    if (FOES[e.k].fly && (lava(G, x, y) || water(G, x, y))) continue;
     if (lava(G, x, y)) { kill(G, e, 'lava'); return; }
     if (water(G, x, y)) { e.stun = 2; e.burn = 0; say(G, 'soak', e.k); return; }
     if (jam(G, x, y)) { e.stun = Math.max(e.stun || 0, 2); say(G, 'stuck', e.k); return; }
@@ -380,7 +404,8 @@ function push(G, e, dx, dy) {
 // Where a push would end: 3 lava, 2 water, 1 bomb, 0 nothing special
 function pushInto(G, e, dx, dy) {
   if (FOES[e.k].boss) return 0;
-  for (let i = 1; i < 3 || (i < 11 && soap(G, e.x + dx * (i - 1), e.y + dy * (i - 1))); i++) { const x = e.x + dx * i, y = e.y + dy * i; if (wall(G, x, y) || boxAt(G, x, y) || toyAt(G, x, y) || npcAt(G, x, y) || foeAt(G, x, y) || (G.p.x === x && G.p.y === y)) return 0; if (bombAt(G, x, y)) return 1; if (lava(G, x, y)) return 3; if (water(G, x, y) || jam(G, x, y)) return 2; }
+  const fly = FOES[e.k].fly;
+  for (let i = 1; i < 3 || (i < 11 && soap(G, e.x + dx * (i - 1), e.y + dy * (i - 1))); i++) { const x = e.x + dx * i, y = e.y + dy * i; if (wall(G, x, y) || boxAt(G, x, y) || toyAt(G, x, y) || npcAt(G, x, y) || foeAt(G, x, y) || (G.p.x === x && G.p.y === y)) return 0; if (bombAt(G, x, y)) return 1; if (lava(G, x, y) && !fly) return 3; if ((water(G, x, y) && !fly) || jam(G, x, y)) return 2; }
   return 0;
 }
 // A lit bomb explodes after the witch's next move
@@ -398,7 +423,7 @@ function explode(G, o) {
 const flameRange = G => has(G, 'glasses') ? 6 : 4;
 const targets = (G, from, r) => G.foes.filter(e => !e.down && !e.ally && !e.asleep && !e.curl && cheb(e, from) <= r && sight(G, from, e)).sort((a, c) => man(a, from) - man(c, from));
 // Trick swap: the nearest monster you can see, up to 4 tiles away
-const tradeTarget = G => b(G, 'trade') ? targets(G, G.p, 4)[0] : null;
+const tradeTarget = G => b(G, 'trade') ? targets(G, G.p, 4).filter(e => !(lava(G, e.x, e.y) && !has(G, 'slippers')) && !(water(G, e.x, e.y) && !has(G, 'boots')))[0] : null; // never onto lava or water under a flier
 // The love letter and the turnip wand work on the nearest ordinary monster
 const victim = G => targets(G, G.p, 5).find(e => !FOES[e.k].boss);
 function canCast(G, k) {
@@ -463,8 +488,9 @@ function doAct(G, a) {
     const ty = toyAt(G, x, y);
     if (ty) { G.ev.push({ t: 'bump', id: 1, dx: a[0], dy: a[1] }); shove(G, ty, a[0], a[1]); if (G.state === 'play') world(G); return true; }
     if (npcAt(G, x, y)) { G.ev.push({ t: 'bump', id: 1, dx: a[0], dy: a[1] }); talk(G); if (G.state === 'play') world(G); return true; }
-    if (wall(G, x, y) || (lava(G, x, y) && !has(G, 'slippers')) || (water(G, x, y) && !has(G, 'boots'))) return false;
+    if (wall(G, x, y) || (!foeAt(G, x, y) && ((lava(G, x, y) && !has(G, 'slippers')) || (water(G, x, y) && !has(G, 'boots'))))) return false;
     const e = foeAt(G, x, y);
+    if (e && e.ally && ((lava(G, x, y) && !has(G, 'slippers')) || (water(G, x, y) && !has(G, 'boots')))) return false;
     if (e && e.ally) { [e.x, e.y, p.x, p.y] = [p.x, p.y, e.x, e.y]; }
     else if (e) {
       G.ev.push({ t: 'bump', id: 1, dx: a[0], dy: a[1] }); G.ev.push({ t: 'fx', k: 'crescent_slash', x, y });
@@ -693,15 +719,17 @@ function planCat(G) {
   c.plan = prey(G).length ? 'hunt' : 'follow';
 }
 
-const mark = (G, e, l, o) => { const g = G.turn + '-' + e.id; say(G, 'aim', [e.k, o.dmg]); for (const [x, y] of l) if (!wall(G, x, y)) G.marks.push({ x, y, g, who: e.k, ...o }); };
+// red warning tiles that hit next turn; o.say picks the words for the warning (a sneeze, a splash of tea), 'aim' by default
+const mark = (G, e, l, { say: w = 'aim', ...o }) => { const g = G.turn + '-' + e.id; say(G, w, [e.k, o.dmg]); for (const [x, y] of l) if (!wall(G, x, y)) G.marks.push({ x, y, g, who: e.k, ...o }); };
 // Returns true when the witch got caught in a web
 function foeTurn(G, e) {
   const D = FOES[e.k], p = G.p, c = G.cat; let web = false;
   if (e.down) { if (--e.down === 0) { if ((p.x === e.x && p.y === e.y) || foeAt(G, e.x, e.y) || catAt(G, e.x, e.y)) e.down = 1; else { e.hp = Math.ceil(e.max / 2); say(G, 'rise'); } } return false; }
   if (e.burn) { e.burn--; G.ev.push({ t: 'fx', k: 'purple_flame', x: e.x, y: e.y }); hit(G, e, Math.max(1, burnDmg(G)), 'burn'); if (!G.foes.includes(e) || e.down) return false; }
-  e.act = 0;
+  e.act = 0; e.call = 0; e.block = 0; e.dash = 0;
   if (e.flip && --e.flip === 0) say(G, 'unflip');
   if (e.stun) { e.stun--; return false; }
+  if (e.tired) { if (--e.tired === 0) say(G, 'kettleup'); return false; }
   if (e.ally) {
     if (--e.ally === 0) { say(G, 'unlove', e.k); return false; }
     const t = G.foes.filter(o => !o.ally && !o.down && !o.asleep).sort((a, q) => man(a, e) - man(q, e))[0];
@@ -719,7 +747,12 @@ function foeTurn(G, e) {
   }
   e.tm++;
   // a charge that was announced last turn: bosses dash along the red line, wisps just fire
-  if (e.charge) { const [a, q] = e.charge; e.charge = null; if (D.boss) while (open(G, e.x + a, e.y + q)) { e.x += a; e.y += q; } return false; }
+  if (e.charge) {
+    const [a, q] = e.charge; e.charge = null;
+    if (D.boss || e.k === 'sir_kettle') while (open(G, e.x + a, e.y + q)) { e.x += a; e.y += q; }
+    if (e.k === 'sir_kettle') { e.dash = 1; e.tired = 2; say(G, 'kettletired'); }
+    return false;
+  }
   const ring = (o, self) => [-1, 0, 1].flatMap(y => [-1, 0, 1].map(x => [o.x + x, o.y + y])).filter(([x, y]) => self || x !== o.x || y !== o.y);
   if (e.k === 'green_slime' && e.tm % 5 === 0 && e.hp < 8) { e.hp++; e.max = Math.max(e.max, e.hp); }
   if (e.k === 'green_mushroom') { if (e.tm % 3 === 0 && cheb(e, p) <= 2) mark(G, e, ring(e), { dmg: dmgOf(e), k: 'poison_cloud' }); return false; }
@@ -735,6 +768,13 @@ function foeTurn(G, e) {
     return false;
   }
   if (e.k === 'towel_ghost' && e.shy) { e.shy--; flee(G, e); return false; }
+  // a storm cloud marks the tile you stand on and strikes it next turn; otherwise it drifts, keeping two tiles away
+  if (e.k === 'storm_cloud') {
+    if (e.tm >= 3 && cheb(e, p) <= 4) { e.tm = 0; e.act = 1; mark(G, e, [[p.x, p.y]], { dmg: dmgOf(e), k: 'sparkle', say: 'zap' }); return false; }
+    if (e.tm % 2) return false;
+    if (man(e, p) <= 2) flee(G, e); else flyTo(G, e, p);
+    return false;
+  }
   if (e.k === 'sock_goblin') {
     if (e.loot) { if (++e.run >= 6) { G.foes = G.foes.filter(o => o !== e); G.ev.push({ t: 'puff', x: e.x, y: e.y }); say(G, 'goblinaway', e.loot); return false; } flee(G, e); flee(G, e); return false; }
     if (man(e, p) === 1) {
@@ -748,8 +788,19 @@ function foeTurn(G, e) {
     if (G.lm) { const x = e.x - G.lm[0], y = e.y + G.lm[1]; if (open(G, x, y)) { e.x = x; e.y = y; } }
     return false;
   }
-  if (e.k === 'will_o_wisp' || e.k === 'skeleton_king' || (e.k === 'patchwork' && e.hp <= e.max / 3)) {
-    if (charge(G, e, e.k === 'will_o_wisp' ? 5 : 9)) return false;
+  if (e.k === 'will_o_wisp' || e.k === 'skeleton_king' || e.k === 'sir_kettle' || (e.k === 'patchwork' && e.hp <= e.max / 3)) {
+    if (charge(G, e, e.k === 'will_o_wisp' ? 5 : e.k === 'sir_kettle' ? 6 : 9)) return false;
+  }
+  // Mother Fluff splits off two fluffballs at two thirds of her health and again at one third, and sneezes dust at you
+  if (e.k === 'mother_fluff') {
+    const ph = e.hp > e.max * 2 / 3 ? 1 : e.hp > e.max / 3 ? 2 : 3;
+    if (ph > (e.ph || 1)) { e.ph = (e.ph || 1) + 1; e.call = 1; bossMove(G, e, 'fluff'); return false; }
+    if (e.tm % 3 === 0 && cheb(e, p) <= 3) { bossMove(G, e, 'sneeze'); return false; }
+  }
+  // Lady Earl Grey pours tea in four lines from where she stands; two teacups come when she is half empty; she pours faster once her knight falls
+  if (e.k === 'lady_grey') {
+    if (!e.called && e.hp < e.max / 2) { e.called = 1; e.call = 1; bossMove(G, e, 'cups'); return false; }
+    if (e.tm % (e.rage ? 2 : 3) === 0) bossMove(G, e, 'pour'); // pouring does not stop her walking
   }
   if (e.k === 'slime_king' && e.tm % 5 === 0) bossMove(G, e, 'kevin');
   if (e.k === 'spider_queen' && e.tm % 4 === 0) { bossMove(G, e, 'web'); return false; }
@@ -774,8 +825,9 @@ function foeTurn(G, e) {
     return web;
   }
   if (!c.away && man(e, c) === 1 && !c.fed && G.rnd() < .5) { catSwat(G, e); return false; }
-  if (e.k === 'mouse' || e.k === 'small_bat' || e.k === 'dust_puff') if (G.rnd() < .35) { const [a, q] = pick(G, DIRS); if (open(G, e.x + a, e.y + q)) { e.x += a; e.y += q; } return false; }
+  if (e.k === 'mouse' || e.k === 'small_bat' || e.k === 'dust_puff' || e.k === 'fluffling') if (G.rnd() < .35) { const [a, q] = pick(G, DIRS); if (open(G, e.x + a, e.y + q)) { e.x += a; e.y += q; } return false; }
   if (D.still) return false;
+  if (D.fly) { flyTo(G, e, p); return false; }
   stepTo(G, e, p);
   if (jam(G, e.x, e.y) && !D.boss) { e.stun = 1; }
   return false;
@@ -802,7 +854,7 @@ function charge(G, e, r) {
   const a = Math.sign(p.x - e.x), q = Math.sign(p.y - e.y), l = [];
   for (let i = 1; i <= r && !wall(G, e.x + a * i, e.y + q * i); i++) l.push([e.x + a * i, e.y + q * i]);
   e.tm = e.k === 'grimble' ? e.tm : 0; e.charge = [a, q]; e.act = 1;
-  mark(G, e, l, { dmg: FOES[e.k].boss ? 4 : dmgOf(e), k: 'purple_flame' });
+  mark(G, e, l, { dmg: FOES[e.k].boss ? 4 : dmgOf(e), k: 'purple_flame', say: e.k === 'sir_kettle' ? 'kcharge' : 'aim' });
   return true;
 }
 // Boss tricks, shared so Grimble can borrow them
@@ -812,6 +864,19 @@ function bossMove(G, e, m) {
   if (m === 'toys' && G.foes.length < 4) { const s = near()[0]; if (s) { addFoe(G, 'dust_bunny', s[0], s[1], 2); say(G, 'toys', e.k); } }
   if (m === 'web') mark(G, e, [[0, 0], ...DIRS].map(([a, q]) => [p.x + a, p.y + q]), { dmg: 2, web: 1, k: 'spider_web' });
   if (m === 'burst') mark(G, e, [-1, 0, 1].flatMap(y => [-1, 0, 1].map(x => [p.x + x, p.y + y])), { dmg: e.k === 'grimble' ? 3 : 2, k: e.k === 'grimble' ? 'purple_flame' : 'sparkle' });
+  // Mother Fluff: two fluffballs; and a sneeze that covers three tiles wide and three deep towards the witch
+  if (m === 'fluff') { const l = near().slice(0, 2); l.forEach(([x, y]) => { if (G.foes.length < 8) addFoe(G, 'fluffball', x, y, 3); }); say(G, 'fluffsplit'); }
+  if (m === 'sneeze') {
+    const dx = p.x - e.x, dy = p.y - e.y, [a, q] = Math.abs(dx) >= Math.abs(dy) ? [Math.sign(dx) || 1, 0] : [0, Math.sign(dy)], l = [];
+    for (let i = 1; i <= 3; i++) for (let s = -1; s <= 1; s++) l.push([e.x + a * i + q * s, e.y + q * i + a * s]);
+    e.act = 1; mark(G, e, l, { dmg: e.k === 'grimble' ? 3 : dmgOf(e), k: 'poison_cloud', say: 'sneeze' });
+  }
+  // Lady Earl Grey: hot tea in four straight lines, and two teacups to help
+  if (m === 'pour') {
+    const l = []; for (const [a, q] of DIRS) for (let i = 1; i <= 4 && !wall(G, e.x + a * i, e.y + q * i); i++) l.push([e.x + a * i, e.y + q * i]);
+    e.act = 1; mark(G, e, l, { dmg: e.k === 'grimble' ? 3 : dmgOf(e), k: 'poison_cloud', say: 'pour' });
+  }
+  if (m === 'cups') { near().slice(0, 2).forEach(([x, y]) => addFoe(G, 'teacup', x, y, 2)); say(G, 'cups'); }
   if (m === 'blink') { const l = []; for (let y = 1; y < 10; y++) for (let x = 1; x < 10; x++) if (open(G, x, y) && man({ x, y }, p) >= 2 && man({ x, y }, p) <= 4) l.push([x, y]); if (l.length) { G.ev.push({ t: 'puff', x: e.x, y: e.y }); [e.x, e.y] = pick(G, l); e.jump = 1; } }
 }
 
@@ -908,4 +973,4 @@ function settle(G, i) {
 }
 const perkCost = (meta, k) => PERKS[k][meta.perks[k] || 0];
 function buy(meta, k) { const c = perkCost(meta, k); if (c === undefined || meta.coins < c) return false; meta.coins -= c; meta.perks[k] = (meta.perks[k] || 0) + 1; return true; }
-if (typeof module !== 'undefined') module.exports = { seeded, dayHash, DAILY_HP, newMeta, newRun, act, offer, takeBoon, buy, perkCost, PERKS, BOONS, descend, canCast, field, foeAt, solid, water, FOES, meet, settle, canTake, pack, unpack, ROLES, BOND, bondLevel, ending, CHARMS, HEXES, upgrade, goOn, USE, WEAR, DIRS, man, cheb, ROOMS, planRooms, STRANGERS, boxAt, DIARY, LAST, toyAt, beltAt, soap, chute, linked, reach, talk, dogTurn };
+if (typeof module !== 'undefined') module.exports = { seeded, dayHash, DAILY_HP, newMeta, newRun, act, offer, takeBoon, buy, perkCost, PERKS, BOONS, descend, canCast, field, foeAt, solid, water, FOES, meet, settle, canTake, pack, unpack, ROLES, BOND, bondLevel, ending, CHARMS, HEXES, upgrade, goOn, USE, WEAR, DIRS, man, cheb, ROOMS, planRooms, STRANGERS, boxAt, DIARY, LAST, toyAt, beltAt, soap, chute, linked, reach, talk, dogTurn, flyTo };

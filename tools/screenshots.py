@@ -32,8 +32,8 @@ const fig=(n,t,s=72)=>`<figure><div>${DEV.ic(n,s)}</div><figcaption>${t}</figcap
 const row=(h,a)=>`<h2>${h}</h2><div class="row">${a.map(x=>fig(...x)).join('')}</div>`;
 function castSheet(){const N=k=>DEV.NAMES[k][0];sheet('Who lives in the cellar',
  row('The family and the thief',[['elis','The Little Witch',80],['mama','Mama Witch',80],['nana','Nana Witch',80],['cat_sitting','Whiskers'],['grimble','Grimble',80]])+
- row('Bosses',[['slime_king',N('slime_king'),80],['spider_queen',N('spider_queen'),80],['skeleton_king',N('skeleton_king'),80],['patchwork',N('patchwork'),80]])+
- row('Household monsters',['grumpy_jam','sock_goblin','dust_bunny','towel_ghost','angry_teapot','pot_crab'].map(k=>[k,N(k)]))+
+ row('Bosses',[['slime_king',N('slime_king'),80],['spider_queen',N('spider_queen'),80],['skeleton_king',N('skeleton_king'),80],['patchwork',N('patchwork'),80],['mother_fluff',N('mother_fluff'),80],['lady_grey',N('lady_grey'),80],['sir_kettle',N('sir_kettle')]])+
+ row('Household monsters',['grumpy_jam','sock_goblin','dust_bunny','towel_ghost','angry_teapot','pot_crab','flying_book','storm_cloud'].map(k=>[k,N(k)]))+
  row('Classic monsters',['mouse','green_slime','small_bat','red_spider','green_mushroom','snapdragon','hedgehog','giant_rat','skeleton','mimic_book','will_o_wisp','armored_spider'].map(k=>[k,N(k)]))+
  row('Friends and strangers on the stairs',[['owl','Mrs. Hoot'],['ancestor','Great-Grandma Agatha'],['dog_wag','Daffy the dog'],['wizard','Bartholomew the wizard'],['merchant','Pim the merchant'],['friendly_ghost','Gerald the ghost'],['raven','Ms. Quill'],['knight','A lost knight'],['bard','Rosie the Bard'],['fortune','Madame Opaline'],['smith','Bjorn the Blacksmith'],['tortoise','Professor Shellby']]),1280)}
 function daffySheet(){sheet('Daffy, a little lost mutt',`<p style="margin:8px 0 0;max-width:1000px;color:var(--soft)">Somewhere in the cellar a little dog has lost his bone. Bring it back and he moves into the kitchen, and now and then he runs down to help for a moment. He never fights and never takes Whiskers' place.</p>`+

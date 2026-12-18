@@ -61,6 +61,30 @@ SHEETS = {
         ("dog_wag", D), ("dog_bow", D), ("dog_bone", D), ("dog_lick", D),
         ("dog_cheer", D), ("dog_shy", D), ("dog_hat", (32, (26, 28))), ("dog_star", D),
     ],
+    # Lady Earl Grey's knight, Sir Kettle: a copper kettle with a visor, a wooden spoon and a pot-lid shield
+    "sheet-08-kettle-knight.webp": [
+        ("sir_kettle", B), None, ("sir_kettle_act", B), None,
+        ("sir_kettle_block", B), None, None, None,
+        ("sir_kettle_ko", (32, (28, 24))), None, ("sir_kettle_tired", (32, (28, 26))), None,
+    ],
+    # Lady Earl Grey, the porcelain teapot boss, and her two teacups (cut together, split by tools/drawn_rooms.py)
+    "sheet-09-lady-earl-grey.webp": [
+        ("lady_grey", P), None, ("lady_grey_angry", P), None,
+        None, None, ("lady_grey_act", P), None,
+        ("lady_grey_cups", P), ("teacups", (48, (46, 30))), None, ("lady_grey_calm", P),
+    ],
+    # Mother Fluff, the dust ball boss with a bow, who splits into smaller fluffs (split by tools/drawn_rooms.py)
+    "sheet-10-mother-fluff.webp": [
+        ("mother_fluff", P), None, None, None,
+        None, None, None, ("mother_fluff_act", P),
+        ("mother_fluff_split", P), ("fluff_two", (48, (46, 30))), ("fluff_four", (48, (46, 40))), ("mother_fluff_small", (32, (20, 18))),
+    ],
+    # new monsters: the storm cloud (weather) and the flying book (library); the rest of the sheet is spare
+    "sheet-11-new-monsters.webp": [
+        None, None, None, None,
+        None, None, None, None,
+        ("flying_book", M), ("flying_book_act", M), ("storm_cloud", M), ("storm_cloud_act", (32, (28, 26))),
+    ],
 }
 # small sprites for the board, made from the big portraits
 SMALL = {"elis": "elis_front", "elis_cast": "elis_cast_s", "mama": "mama_small", "nana": "nana_small"}
@@ -86,7 +110,12 @@ def cells(a):
     bg = background(a)
     cut = lambda m: [0] + [(s + e) // 2 for s, e in runs(m)[1:-1]] + [len(m)]
     xs, ys = cut(bg.all(0)), cut(bg.all(1))
-    assert len(xs) == 5 and len(ys) == 4, (xs, ys)
+    # when steam or a sparkle reaches across a gap, take the emptiest line near where the gap should be
+    near = lambda share, n, k: [0] + [max(range(n * i // k - 60, n * i // k + 61), key=lambda j: share[j]) for i in range(1, k)] + [n]
+    if len(xs) != 5:
+        xs = near(bg.mean(0), bg.shape[1], 4)
+    if len(ys) != 4:
+        ys = near(bg.mean(1), bg.shape[0], 3)
     return [(xs[c], ys[r], xs[c + 1], ys[r + 1]) for r in range(3) for c in range(4)]
 
 
@@ -156,9 +185,10 @@ def main():
         src = Image.open(RAW / sheet).convert("RGB")
         a = np.asarray(src).astype(int)
         bg = background(a)
-        for (x0, y0, x1, y1), (name, (size, fit)) in zip(cells(a), names):
-            if not name:
+        for (x0, y0, x1, y1), entry in zip(cells(a), names):
+            if not entry:
                 continue
+            name, (size, fit) = entry
             rgb, mask = a[y0:y1, x0:x1], ~bg[y0:y1, x0:x1]
             shrink(rgb, mask, size, fit, name in KEEP_BITS).save(OUT / f"{name}.png")
             made.append(name)

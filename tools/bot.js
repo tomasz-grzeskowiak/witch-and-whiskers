@@ -34,16 +34,16 @@ if(process.env.DAILY){const fl=[],T=[];let w=0;
   fl.push(G.state==='win'?10:G.floor);T.push(G.turn);if(G.state==='win')w++}
  const q=(a,p)=>a.slice().sort((x,y)=>x-y)[Math.floor(a.length*p)];
  console.log(`daily cellars: ${PLAYERS}, caught Grimble: ${w}`);console.log('floor reached (25% / half / 75%, 10 = won):',q(fl,.25),'/',q(fl,.5),'/',q(fl,.75));console.log('turns, median:',q(T,.5));process.exit(0)}
-const first=[],wd=[],deathF={},turns=[];let stuck=0;const ROLE=process.argv[2]||'',STYLE=process.argv[4]||'';const ends={};const bonds=[];const killers={};const bossT={};
+const first=[],wd=[],deathF={},turns=[];let stuck=0;const ROLE=process.argv[2]||'',STYLE=process.argv[4]||'';const ends={};const bonds=[];const byBoss={};const killers={};const bossT={};
 for(let i=0;i<PLAYERS;i++){const m=E.newMeta();let won=0;
  for(let r=0;r<40&&!won;r++){m.cat=ROLE||E.ROLES[r%3];let G=E.newRun(m,R);for(let k=0;k<(m.perks.memory||0);k++)E.takeBoon(G,E.offer(G)[0]);let n=0,fl=0,t0=0;
-  while(n++<1500){if(G.floor!==fl){if([3,5,7].includes(fl))(bossT[fl]=bossT[fl]||[]).push(G.turn-t0);fl=G.floor;t0=G.turn}if(G.state==='play'){if(!E.act(G,move(G)))E.act(G,'wait');if(G.hp>G.max||isNaN(G.hp))throw'hp';}
+  while(n++<1500){if(G.floor!==fl){if([3,5,7].includes(fl)){(bossT[fl]=bossT[fl]||[]).push(G.turn-t0);const k=E.ROOMS[G.rooms[fl]].boss;(byBoss[k]=byBoss[k]||{won:[],lost:0}).won.push(G.turn-t0)}fl=G.floor;t0=G.turn}if(G.state==='play'){if(!E.act(G,move(G)))E.act(G,'wait');if(G.hp>G.max||isNaN(G.hp))throw'hp';}
    else if(G.state==='find'||G.state==='diary')E.goOn(G,R()<.5);else if(G.state==='memory')G.state='play';
    else if(G.state==='boon'){const o=E.offer(G);const w=STYLE==='charm'?o.filter(k=>E.CHARMS.includes(k)):STYLE==='hex'?o.filter(k=>E.HEXES.includes(k)):[];const z=w.length?w:o;E.takeBoon(G,z[Math.floor(R()*z.length)]);if(G.floor%2===0){E.meet(G);const q=G.event.o.map((x,i)=>i).filter(i=>E.canTake(G,G.event.o[i]));if(q.length&&G.event.k!=='merchant'&&R()<.7)E.settle(G,q[Math.floor(R()*q.length)]);}E.descend(G);if(R()<.2&&G.state==='play'){const c=JSON.parse(JSON.stringify(E.pack(G)));G=E.unpack(m,c,R)}}
    else break;G.ev=[];}
   if(n>=1500)stuck++;turns.push(G.turn);if(r===0)first.push(G.floor);
   if(G.state==='win')(bossT[9]=bossT[9]||[]).push(G.turn-t0);
-  if(G.state==='win'){won=1;const z=E.ending(G);ends[z]=(ends[z]||0)+1}else{deathF[G.floor]=(deathF[G.floor]||0)+1;}
+  if(G.state==='win'){won=1;const z=E.ending(G);ends[z]=(ends[z]||0)+1}else{deathF[G.floor]=(deathF[G.floor]||0)+1;if([3,5,7].includes(G.floor)){const k=E.ROOMS[G.rooms[G.floor]].boss;(byBoss[k]=byBoss[k]||{won:[],lost:0}).lost++}}
   for(let g=1;g;){g=0;for(const k of Object.keys(E.PERKS).sort(()=>R()-.5))if(E.buy(m,k))g=1;}
  }bonds.push(m.bond);wd.push(won?m.deaths:99);}
 const q=(a,p)=>a.slice().sort((x,y)=>x-y)[Math.floor(a.length*p)];
@@ -54,4 +54,5 @@ console.log('floor reached in the first attempt (25% / half / 75%):',q(first,.25
 console.log('turns per attempt, median:',q(turns,.5),' attempts that never ended:',stuck);
 console.log('deaths by floor:',JSON.stringify(deathF));
 console.log('endings:',JSON.stringify(ends));
+console.log('each boss: fights won / lost, turns when won (median):',Object.entries(byBoss).map(([k,o])=>`${k} ${o.won.length}/${o.lost} ${q(o.won,.5)}`).join(', '));
 console.log('turns on a boss floor that was won, median per floor:',JSON.stringify(Object.fromEntries(Object.entries(bossT).map(([k,a])=>[k,q(a,.5)]))));

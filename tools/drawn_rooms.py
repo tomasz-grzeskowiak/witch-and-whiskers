@@ -7,6 +7,8 @@ grimble_cat.png                  Grimble as a little purple cat, after the secre
 grimble_jar.png                  Grimble back in his jam jar, after the Mighty Witch ending (the jar, purple, with his eyes)
 bone.png                         Daffy's lost bone, lying on the floor until somebody brings it back to him
 dog_bed.png                      Daffy's bed in the kitchen, next to Whiskers' basket
+teacup.png, fluffball.png,       one creature taken out of a cut cell that shows several: a teacup (Lady Earl Grey's pair),
+fluffling.png                    a middle-sized fluff and a little one (Mother Fluff splitting in two, then in four)
 
     python tools/drawn.py    # draws these too (after tools/sprites.py); then python tools/build.py --atlas
 """
@@ -199,7 +201,40 @@ def dog_bed():
     return c
 
 
-ALL = {"bone": bone, "dog_bed": dog_bed, "grimble_jar": grimble_jar, "hedgehog": hedgehog, "hedgehog_act": hedgehog_curled, "owl": owl, "toy_block": toy_block, "grimble_cat": grimble_cat}
+def part(name, corner):
+    """One creature out of a cut sprite that shows a group of them (cut by sprites.py): the group's piece nearest to
+    the given corner ("left" or "topleft"), set on a 32 x 32 canvas with its feet on the bottom line."""
+    from PIL import Image
+    from drawn import OUT
+    a = np.array(Image.open(OUT / f"{name}.png").convert("RGBA"))
+    seen, parts = np.zeros(a.shape[:2], bool), []
+    for y0, x0 in zip(*np.nonzero(a[..., 3])):
+        if seen[y0, x0]:
+            continue
+        todo, pts = [(y0, x0)], []
+        seen[y0, x0] = True
+        while todo:
+            y, x = todo.pop(); pts.append((y, x))
+            for y1, x1 in ((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)):
+                if 0 <= y1 < a.shape[0] and 0 <= x1 < a.shape[1] and a[y1, x1, 3] and not seen[y1, x1]:
+                    seen[y1, x1] = True; todo.append((y1, x1))
+        if len(pts) > 30:
+            parts.append(np.array(pts))
+    key = (lambda q: q[:, 1].mean()) if corner == "left" else (lambda q: q[:, 0].mean() + q[:, 1].mean())
+    q = min(parts, key=key)
+    (y0, x0), (y1, x1) = q.min(0), q.max(0) + 1
+    piece = np.zeros((y1 - y0, x1 - x0, 4), np.uint8)
+    for y, x in q:
+        piece[y - y0, x - x0] = a[y, x]
+    c = Canvas(32)
+    h, w = piece.shape[:2]
+    top, left = 32 - h - 1, (32 - w) // 2
+    c.px[top:top + h, left:left + w] = piece
+    return c
+
+
+ALL = {"bone": bone, "teacup": lambda: part("teacups", "left"), "fluffball": lambda: part("fluff_two", "left"),
+       "fluffling": lambda: part("fluff_four", "topleft"), "dog_bed": dog_bed, "grimble_jar": grimble_jar, "hedgehog": hedgehog, "hedgehog_act": hedgehog_curled, "owl": owl, "toy_block": toy_block, "grimble_cat": grimble_cat}
 
 
 def save_all():

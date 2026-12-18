@@ -61,7 +61,7 @@ Nine pages replace the old diary. Grimble dropped them in the cellar; they turn 
 
 ### Bosses and memories
 
-The three bosses on floors 3, 5 and 7 are picked from four. Each one has its own room, says something before the fight, leaves a trophy in the kitchen and, on the way, a piece of the story.
+The three bosses on floors 3, 5 and 7 are picked from six. Each one has its own room, says something before the fight, leaves a trophy in the kitchen and, on the way, a piece of the story.
 
 | Boss | Room | Fight | Trophy in the kitchen |
 |---|---|---|---|
@@ -69,7 +69,9 @@ The three bosses on floors 3, 5 and 7 are picked from four. Each one has its own
 | Queen Silka | The Silken Palace | Throws webs at the red tiles every 4 turns | A slightly sticky curtain at the window |
 | King Rattlebones | The Royal Lost and Found | Charges along the red line; calls two skeletons once when hurt. Wears Nana's slippers | Nana's slippers |
 | Professor Patchwork | The Room of Very Bad Ideas | Three phases: bursts of red tiles, then calls toys, then charges | A small, singed teddy on a chair |
-| Grimble | The Heart Beneath the House (always floor 9) | Blinks around, burns red tiles, calls wisps below half health, and borrows a trick from every boss met in this attempt | In the kitchen afterwards, the warmest ending reached so far decides where he is: a purple kitten by Whiskers' basket, Grimble on a chair at the table, Grimble in the cellar doorway as its Keeper, or (after the Mighty Witch only) back in his jar on the jam shelf |
+| Mother Fluff | Under the Big Bed | A dust ball with a bow who moves every other turn. Every 3 turns, when the witch is within 3 tiles, she sneezes dust on a 3 x 3 patch of red tiles in front of her. At two thirds and one third of her health two fluffballs (3 health) break off her and she gets smaller; each fluffball falls apart into two flufflings (1 health). Toy blocks in the room | Small and sleepy under the kitchen table |
+| Lady Earl Grey | The Tea Party That Never Ended | A porcelain teapot who moves every other turn. Every 3 turns she pours tea in four straight red lines from where she stands, without stopping. Once, below half health, she calls two teacups. Her knight Sir Kettle stands at her side from the start: his pot-lid shield takes 2 off every hit (to at least 1), he charges along a red line, and after a charge he is out of breath for 2 turns (no shield, every hit does 2 more). When he falls she pours every other turn | On the table, pouring the tea; Sir Kettle boils the water |
+| Grimble | The Heart Beneath the House (always floor 9) | Blinks around, burns red tiles, calls wisps below half health, and borrows a trick from every boss met in this attempt (a Kevin, webs, a charge, toys, Mother Fluff's sneeze or Lady Earl Grey's tea) | In the kitchen afterwards, the warmest ending reached so far decides where he is: a purple kitten by Whiskers' basket, Grimble on a chair at the table, Grimble in the cellar doorway as its Keeper, or (after the Mighty Witch only) back in his jar on the jam shelf |
 
 Boss health grows with depth: the same boss has 1.3 times the health on floor 5 and 1.8 times on floor 7. On floor 7 bosses also hit 1 harder. A big health bar with the boss's name sits on the top wall during the fight. With the bot, a boss floor takes about 32 to 38 turns.
 
@@ -107,9 +109,9 @@ One expedition a day, the same for everybody: the route and every floor (rooms, 
 
 The board is 9 x 9 tiles inside a wall. Stairs down are on the top row. On floors 3, 5, 7 and 9 they are locked until the boss falls. Going down heals 2.
 
-### The cellar: 9 floors from 20 rooms
+### The cellar: 9 floors from 22 rooms
 
-Every attempt builds a new route from a seed: floor 0 is the kitchen, floors 1, 2, 4, 6 and 8 are five different explore rooms out of fifteen, floors 3, 5 and 7 are three different boss rooms out of four, and floor 9 is always the Heart Beneath the House. No room repeats in one attempt. The same seed always gives the same route. Every floor is checked: the stairs, every monster and every breakable thing can be reached on foot, counting soap slides and laundry chutes, and a friend who lives in a room never blocks the way.
+Every attempt builds a new route from a seed: floor 0 is the kitchen, floors 1, 2, 4, 6 and 8 are five different explore rooms out of fifteen, floors 3, 5 and 7 are three different boss rooms out of six, and floor 9 is always the Heart Beneath the House. No room repeats in one attempt. The same seed always gives the same route. Every floor is checked: the stairs, every monster and every breakable thing can be reached on foot, counting soap slides and laundry chutes, and a friend who lives in a room never blocks the way.
 
 Each room has its own tiles, colours, props, monsters and hazards. Monster health grows with the floor, not the room, so a room is never too hard just because it came early.
 
@@ -117,23 +119,25 @@ Each room has its own tiles, colours, props, monsters and hazards. Monster healt
 |---|---|---|
 | Nana's Jam Pantry | mouse, grumpy jam, slime, bat, rat | Jam on the floor; breakable jam jars |
 | The Lost Socks Department | sock goblin, dust bunny, mouse, spider, rat | Two joined laundry chutes (one in the top half, one in the bottom): step into one and you come out of the other, monsters knocked in too. Water; laundry baskets |
-| The Forgotten Playroom | dust bunny, bat, hungry book, skeleton, sock goblin | Letter blocks you push by walking into them: a block fills lava or water, bonks a monster for 3 (and stuns it a turn), and topples over if it cannot move. Toy boxes, often with a monster inside |
+| The Forgotten Playroom | dust bunny, flying book, hungry book, skeleton, sock goblin | Letter blocks you push by walking into them: a block fills lava or water, bonks a monster for 3 (and stuns it a turn), and topples over if it cannot move. Toy boxes, often with a monster inside |
 | Nana's Mushroom Nursery | mushroom, slime, spider, snapdragon, armoured spider | Glowing mushrooms heal |
 | The Hungry Garden | hedgehog (only here), snapdragon, mushroom, spider, bat | Hedgehogs; water and compost |
 | The Frog Bathhouse | towel ghost, pot crab, slime, bat, armoured spider | Soap: step on it and you slide to the far side, unless something lying there stops you. Monsters knocked onto it slide on. Water |
-| The Overdue Library | hungry book, bat, wisp, skeleton, towel ghost | Mrs. Hoot the owl and her overdue book. Book piles that break open |
+| The Overdue Library | hungry book, flying book, wisp, skeleton, towel ghost | Mrs. Hoot the owl and her overdue book. Book piles that break open |
 | The Clockwork Closet | mouse, wisp, skeleton, pot crab, dust bunny | Every 6th turn the clocks strike: all monsters stop for a turn and your spells recharge 1 faster |
 | The Hall of Silly Reflections | mirror witch, bat, wisp, armoured spider | The mirror witch copies your steps, mirrored |
 | Mama's Old Potion Laboratory | slime, pot crab, wisp, grumpy jam, rat | Bombs and potion crates |
 | The Unfinished Bakery | angry teapot, dust bunny, mouse, rat, grumpy jam | Two conveyor belts: whoever stands still on one at the end of a turn is carried one tile along it, monsters into the hot trays too. Walking across is never stopped. Hot trays (lava); cupcakes heal |
-| The Weather Cupboard | wisp, bat, towel ghost, armoured spider, spider | Every 4th turn lightning strikes 3 red tiles near you, monsters included |
+| The Weather Cupboard | storm cloud, wisp, bat, towel ghost, armoured spider | Every 4th turn lightning strikes 3 red tiles near you, monsters included |
 | The Cave of a Thousand Candles | wisp, skeleton, hungry book, towel ghost, mouse | Dark: you see only near you, Whiskers and lit candles. Walk into a candle to light it and find something. Great-Grandma Agatha knits in a corner |
-| The Moon's Bedroom | bat, wisp, armoured spider, towel ghost, mouse | Moonbeams heal |
+| The Moon's Bedroom | bat, wisp, armoured spider, towel ghost, storm cloud | Moonbeams heal |
 | The Secret Kingdom of Cats | mice and a bat | Easy. Fish, +5 bond |
 | The Sticky Kingdom | King Jellybelly | Boss room, jam everywhere |
 | The Silken Palace | Queen Silka | Boss room |
 | The Royal Lost and Found | King Rattlebones | Boss room with lava |
 | The Room of Very Bad Ideas | Professor Patchwork | Boss room with bombs |
+| Under the Big Bed | Mother Fluff | Boss room with toy blocks |
+| The Tea Party That Never Ended | Lady Earl Grey and Sir Kettle | Boss room |
 | The Heart Beneath the House | Grimble | Final room, always floor 9 |
 
 Old saves from before the rooms existed are upgraded: they get a route, and an old Shadow fight becomes a Grimble fight.
@@ -295,15 +299,28 @@ Health of ordinary monsters grows by 38% of the base for every floor beyond thei
 | Hungry book | 5 | 3 | 4 | 5 | Looks like a normal book until you come close. |
 | Will-o'-wisp | 3 | 2 | 3 | 6 | Shoots in a straight line. |
 | Armoured spider | 7 | 2 | 4 | 6 | Its armour takes 1 off every hit. |
+| Flying book | 4 | 2 | 3 | 2 | Flies over lava and water, so knocking it there does nothing. Can be hit wherever it hovers. |
+| Storm cloud | 3 | 2 | 3 | 3 | Flies. Every 3 turns, within 4 tiles, it marks the witch's tile and lightning strikes it next turn. Otherwise it drifts every other turn, keeping about two tiles away. |
+
+Bosses bring helpers that never appear on their own:
+
+| Helper | Health | Damage | Coins | Notes |
+|---|---|---|---|---|
+| Sir Kettle (with Lady Earl Grey) | 12, times the boss's floor factor | 2 | 5 | Pot-lid shield takes 2 off every hit; charges along a red line, then is out of breath for 2 turns |
+| Teacup | 2 | 1 | 0 | Two of them, once, when Lady Earl Grey is half empty |
+| Fluffball | 3 | 1 | 1 | Falls apart into two flufflings |
+| Fluffling | 1 | 1 | 0 | Jumpy, like a mouse |
 
 A room only sends monsters whose tier is at most one more than the floor.
 
 | Boss | Health on floor 3 / 5 / 7 | Damage | Coins |
 |---|---|---|---|
-| King Jellybelly | 39 / 51 / 80 | 2 | 10 |
-| Queen Silka | 38 / 49 / 78 | 2 | 12 |
-| King Rattlebones | 44 / 57 / 90 | 2 | 12 |
-| Professor Patchwork | 42 / 55 / 86 | 2 | 12 |
+| King Jellybelly | 39 / 51 / 70 | 2 | 10 |
+| Queen Silka | 38 / 49 / 68 | 2 | 12 |
+| King Rattlebones | 44 / 57 / 79 | 2 | 12 |
+| Professor Patchwork | 42 / 55 / 76 | 2 | 12 |
+| Mother Fluff | 40 / 52 / 72 | 2 | 12 |
+| Lady Earl Grey | 40 / 52 / 72 | 2 | 12 |
 | Grimble (floor 9) | 115 | 3 | 30 |
 
 (The table of monster numbers is taken from `FOES` in `src/engine.js`; check there when they change.)
@@ -356,7 +373,7 @@ Coins, upgrades, the Grimoire, trophies, the bestiary and the bond are permanent
 
 ## Look and sound
 
-- 32 x 32 sprites (bosses and family portraits 48 x 48), drawn at double size without smoothing. Most come from five AI-generated sheets cut by `tools/sprites.py`; Grimble, Professor Patchwork, the snapdragon (two frames: its jaws open when Elisabeth is two steps away or closer, a warning before it can bite) and the ten classic monsters (each with a face and one cosy detail, such as the skeleton's knitted scarf) are drawn in code by `tools/drawn.py` and `tools/drawn_classic.py`
+- 32 x 32 sprites (bosses and family portraits 48 x 48), drawn at double size without smoothing. Most come from AI-generated sheets cut by `tools/sprites.py` (the newest: Sir Kettle, Lady Earl Grey, Mother Fluff, the storm cloud and the flying book); Grimble, Professor Patchwork, the snapdragon (two frames: its jaws open when Elisabeth is two steps away or closer, a warning before it can bite) and the ten classic monsters (each with a face and one cosy detail, such as the skeleton's knitted scarf) are drawn in code by `tools/drawn.py` and `tools/drawn_classic.py`
 - Each room tints the tiles and props in its own colours; the candle cave is dark, the moon's bedroom bluish
 - The kitchen is a painted picture, embedded as a small WebP
 - Every creature on the board stands on a soft shadow, breathes (a slow squash and stretch) and hops from tile to tile; Reduce motion turns this off

@@ -5,8 +5,8 @@ let fails = 0;
 const ok = (c, msg) => { if (!c) { fails++; if (fails < 20) console.log('FAIL', msg); } };
 const seeded = s => () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 const X = Object.keys(E.ROOMS).filter(k => E.ROOMS[k].t === 'x'), B = Object.keys(E.ROOMS).filter(k => E.ROOMS[k].t === 'b');
-ok(Object.keys(E.ROOMS).filter(k => E.ROOMS[k].t !== 'home').length === 20, '20 room themes');
-ok(X.length === 15 && B.length === 4, '15 explore rooms and 4 boss rooms');
+ok(Object.keys(E.ROOMS).filter(k => E.ROOMS[k].t !== 'home').length === 22, '22 room themes');
+ok(X.length === 15 && B.length === 6, '15 explore rooms and 6 boss rooms');
 const seenRooms = new Set();
 for (let seed = 1; seed <= 400; seed++) {
   const rnd = seeded(seed), m = E.newMeta(), G = E.newRun(m, rnd);
@@ -32,7 +32,7 @@ for (let seed = 1; seed <= 400; seed++) {
     if (f === 9) ok(boss && boss.k === 'grimble', 'the last boss is Grimble');
   }
 }
-ok(seenRooms.size === 21, `all rooms come up across seeds (${seenRooms.size})`);
+ok(seenRooms.size === 23, `all rooms come up across seeds (${seenRooms.size})`);
 // bosses grow with depth
 {
   const m = E.newMeta(), hp = {};
@@ -146,6 +146,48 @@ ok(seenRooms.size === 21, `all rooms come up across seeds (${seenRooms.size})`);
     ok(H.visit === null, `Daffy runs home after three turns (seed ${seed})`);
   }
   ok(Object.keys(kinds).length === 4, `all four kinds of help happen (${Object.keys(kinds)})`);
+}
+// Mother Fluff and Lady Earl Grey, Sir Kettle, and the monsters that fly
+{
+  const to = (room, f, seed) => { const G = E.newRun(E.newMeta(), seeded(seed)); G.rooms[f] = room; while (G.floor < f) E.descend(G); G.hp = G.max = 99; return G; };
+  for (const f of [3, 5, 7]) {
+    const L = to('teaparty', f, f), b = L.foes.find(e => e.k === 'lady_grey'), k = L.foes.find(e => e.k === 'sir_kettle');
+    ok(b && k && E.cheb(k, b) <= 1, `Sir Kettle stands next to Lady Earl Grey (floor ${f})`);
+    const M = to('underbed', f, f);
+    ok(M.foes.some(e => e.k === 'mother_fluff') && !M.foes.some(e => e.k === 'sir_kettle'), `Mother Fluff comes alone (floor ${f})`);
+  }
+  // Mother Fluff splits off two fluffballs at two thirds of her health and two more at one third, and gets smaller
+  {
+    const G = to('underbed', 3, 7), b = G.foes.find(e => e.k === 'mother_fluff'); G.cat.away = 9;
+    const count = () => G.foes.filter(e => e.k === 'fluffball').length;
+    b.hp = Math.floor(b.max * .6); for (let i = 0; i < 2 && !count(); i++) E.act(G, 'wait');
+    ok(count() === 2 && b.ph === 2, `two fluffballs at two thirds (${count()})`);
+    b.hp = Math.floor(b.max * .3); G.foes = G.foes.filter(e => e.k === 'mother_fluff'); for (let i = 0; i < 2 && !count(); i++) E.act(G, 'wait');
+    ok(count() === 2 && b.ph === 3, `two more at one third (${count()})`);
+  }
+  // Sir Kettle's pot-lid shield takes 2 off a hit; once he is out of breath every hit does 2 more
+  {
+    const G = to('teaparty', 3, 3), k = G.foes.find(e => e.k === 'sir_kettle'); G.foes = [k]; G.cat.away = 9;
+    const spot = E.DIRS.map(([a, c]) => [k.x + a, k.y + c]).find(([x, y]) => !E.solid(G, x, y) && !E.water(G, x, y));
+    G.p.x = spot[0]; G.p.y = spot[1]; const dir = [k.x - G.p.x, k.y - G.p.y];
+    let hp = k.hp; k.tm = 0; E.act(G, dir); const full = hp - k.hp;
+    ok(full >= 1 && G.log.some(([q, o]) => q === 'hit' && o.armour >= 1), `the shield blocks part of a hit (${full})`);
+    hp = k.hp; k.tired = 2; E.act(G, dir); ok(hp - k.hp >= full + 2, `a tired knight takes 2 more (${hp - k.hp} vs ${full})`);
+    k.hp = 1; k.tired = 2; E.act(G, dir);
+    ok(!G.foes.includes(k), 'Sir Kettle can be knocked out');
+  }
+  // fliers: Catnip knocks a flying book over lava and it keeps flying; Trick swap never puts the witch on lava under it
+  {
+    const G = to('library', 2, 11); G.foes = []; G.items = []; G.bombs = []; G.boxes = []; G.toys = []; G.npc = null;
+    for (let y = 0; y < 11; y++) for (let x = 0; x < 11; x++) { G.haz[y][x] = ''; G.block[y][x] = 0; }
+    // a corridor: Whiskers can only land between the witch and the book, so he knocks it to the right, onto the lava
+    const y = 5; G.p.x = 1; G.p.y = y; G.cat.x = 1; G.cat.y = y + 1; G.cat.away = 0; G.cat.nap = 0;
+    G.haz[y][5] = G.haz[y][6] = 'lava'; for (let x = 2; x <= 4; x++) G.block[y - 1][x] = G.block[y + 1][x] = 1;
+    G.foes = [{ id: 90, k: 'flying_book', x: 3, y, hp: 20, max: 20, tm: 0 }]; G.cd.nip = 0;
+    if (E.canCast(G, 'nip')) { E.act(G, 'nip'); const f = G.foes.find(e => e.k === 'flying_book'); ok(f && f.hp < f.max && !G.log.some(([q]) => q === 'melt'), 'a flying book knocked over lava keeps flying'); }
+    else ok(false, 'Catnip is ready for the flier check');
+    ok(E.FOES.flying_book.fly && E.FOES.storm_cloud.fly, 'the book and the cloud fly');
+  }
 }
 console.log(fails ? `${fails} checks failed` : 'all room checks passed');
 process.exit(fails ? 1 : 0);

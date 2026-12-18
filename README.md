@@ -29,8 +29,8 @@ Why was Grimble in a jar? Who made him? And why is the cellar so much bigger tha
 |---|---|
 | **A cellar that is never the same** | Every attempt builds 9 floors from 22 themed rooms: 5 of 14 rooms to explore, 3 of 7 boss rooms on floors 3, 5 and 7, and Grimble's room on floor 9. Each room has its own colours, monsters and tricks: lightning every fourth turn, clocks that stop time, a cave lit only by the candles you light, mirrors that copy your steps, slippery soap, laundry chutes, conveyor belts, toy blocks to push |
 | **Friends and rare finds** | Mrs. Hoot the librarian wants her overdue book back, Great-Grandma Agatha knits you something once you light her candles, Daffy, a little lost dog, wants his bone back (then he moves into the kitchen and now and then runs down to help), hedgehogs curl up in the garden, and now and then a golden mouse runs for its hole |
-| **Household monsters** | Grumpy Jam, Sock Goblin, Sock Serpent, Dust Bunny, Towel Ghost, Angry Teapot, Pot Crab, Flying Book and Storm Cloud, next to bats, spiders, skeletons and hungry books. Each one plays differently: the goblin steals your coins and runs, the crab has to be flipped, the dust bunny splits in two, the serpent bites from two tiles away, and the storm cloud calls lightning down on your tile |
-| **Bosses who talk back** | King Jellybelly, Queen Silka, King Rattlebones, Professor Patchwork (a teddy bear sewn together from failed experiments), Mother Fluff (a dust ball who splits into little fluffs), Lady Earl Grey (a teapot with a kettle for a knight) and Baron Von Wardrobe (who keeps every missing sock). On the way, Lady Looking Glass, a very vain mirror, may lock the stairs until she has been properly admired. Grimble borrows a trick from every boss you met on the way |
+| **Household monsters** | Grumpy Jam, Sock Goblin, Sock Serpent, Dust Bunny, Towel Ghost, Angry Teapot, Pot Crab, Alarm Clock, Counting Sheep, Union Cupcake and Storm Cloud, next to bats, spiders, skeletons, wisps and books that bite. Each one has its own job and its own weak spot: the crab has to be flipped, the alarm clock has to be hit before it rings, paper and wool burn, and the sheep must never count to three |
+| **Bosses who talk back** | King Jellybelly, Queen Silka, King Rattlebones, Professor Patchwork (a teddy bear sewn together from failed experiments), Mother Fluff (a dust ball whose children are the dust bunnies), Lady Earl Grey (a teapot with a kettle for a knight) and Baron Von Wardrobe (who keeps every missing sock). On the way, Lady Looking Glass, a very vain mirror, may lock the stairs until she has been properly admired. Grimble borrows a trick from every boss you met on the way |
 | **A cat with a mind of his own** | Whiskers hunts, naps, gets scared and sulks by himself. Swap places with him, or throw Catnip and he knocks monsters into lava, water or jam. Choose his character as your bond grows |
 | **Gentle or mighty magic** | The broom and each of the three spells have a charm side (heal, shield, protect) and a hex side (burn, stun, blast). What you pick changes your colours, and the ending |
 | **The kitchen** | A painted home base you can click: Mama Witch sells defensive upgrades, Nana Witch offensive ones and the Grimoire teaches you to learn faster, Whiskers' basket, the Grimoire, a bestiary, a trophy shelf that fills the picture with things brought home, family stories by the fire |
@@ -60,19 +60,19 @@ Every attempt is nine floors. Floors 1, 2, 4, 6 and 8 are five of the fourteen e
 
 | Room | Monsters | Special |
 |---|---|---|
-| Nana's Jam Pantry | mouse, grumpy jam, slime, bat, rat | Jam on the floor; breakable jam jars |
-| The Forgotten Playroom | dust bunny, flying book, hungry book, skeleton, sock goblin | Letter blocks to push: a block fills lava or water, bonks a monster for 3 or topples over. Toy boxes, often with a monster inside |
+| Nana's Jam Pantry | mouse, grumpy jam, slime, pot crab, angry teapot | Jam on the floor; breakable jam jars |
+| The Forgotten Playroom | dust bunny, sock goblin, alarm clock, hungry book, mouse | Letter blocks to push: a block fills lava or water, bonks a monster for 3 or topples over. Toy boxes, often with a monster inside |
 | Nana's Mushroom Nursery | mushroom, slime, spider, snapdragon, armoured spider | Glowing mushrooms heal |
 | The Hungry Garden | hedgehog, snapdragon, mushroom, spider, bat | Hedgehogs (only here); water and compost |
-| The Frog Bathhouse | towel ghost, pot crab, sock serpent, bat, armoured spider | Soap: step on it and you slide to the far side, and so do monsters knocked onto it |
-| The Overdue Library | hungry book, flying book, wisp, skeleton, towel ghost | Mrs. Hoot the owl wants her overdue book back. Book piles that break open |
-| The Clockwork Closet | mouse, wisp, skeleton, pot crab, dust bunny | Every 6th turn the clocks strike: all monsters stop and your spells recharge faster |
-| The Hall of Silly Reflections | mirror witch, bat, wisp, armoured spider | The mirror witch copies your steps, mirrored. From floor 2 on, Lady Looking Glass waits here instead with two wisps and a heal-o'-wisp, and the stairs stay locked until she falls |
-| Mama's Old Potion Laboratory | slime, pot crab, wisp, grumpy jam, rat | Bombs and potion crates |
-| The Unfinished Bakery | angry teapot, dust bunny, mouse, rat, grumpy jam | Conveyor belts carry whoever stands still, monsters into the hot trays too. Cupcakes heal |
-| The Weather Cupboard | storm cloud, wisp, bat, towel ghost, armoured spider | Every 4th turn lightning strikes three tiles near you, monsters included |
-| The Cave of a Thousand Candles | wisp, skeleton, hungry book, towel ghost, mouse | Dark: light candles to see. Great-Grandma Agatha knits in a corner |
-| The Moon's Bedroom | bat, wisp, armoured spider, towel ghost, storm cloud | Moonbeams heal |
+| The Frog Bathhouse | towel ghost, pot crab, sock serpent, sock goblin, slime | Soap: step on it and you slide to the far side, and so do monsters knocked onto it |
+| The Overdue Library | hungry book, flying book, will-o'-wisp, skeleton, spider | Mrs. Hoot the owl wants her overdue book back, and then she hushes all the others. Book piles that break open |
+| The Clockwork Closet | alarm clock, mouse, bat, skeleton, dust bunny | Every 6th turn the clocks strike: all monsters stop and your spells recharge faster |
+| The Hall of Silly Reflections | mirror witch, bat, will-o'-wisp | The mirror witch copies your steps, mirrored. From floor 2 on, Lady Looking Glass waits here instead with a wisp, a heal-o'-wisp and one of your own reflections, and the stairs stay locked until she falls |
+| Mama's Old Potion Laboratory | slime, pot crab, will-o'-wisp, grumpy jam, storm cloud | Bombs and potion crates |
+| The Unfinished Bakery | union cupcake, angry teapot, mouse, grumpy jam, dust bunny | Conveyor belts carry whoever stands still, monsters into the hot trays too. Cupcakes heal |
+| The Weather Cupboard | storm cloud, will-o'-wisp, bat, towel ghost, armoured spider | Every 4th turn lightning strikes three tiles near you, monsters included |
+| The Cave of a Thousand Candles | will-o'-wisp, heal-o'-wisp, skeleton, armoured spider, bat, mouse | Dark: light candles to see. Great-Grandma Agatha knits in a corner, for the spiders too |
+| The Moon's Bedroom | counting sheep, alarm clock, towel ghost, heal-o'-wisp, bat, will-o'-wisp | Moonbeams heal |
 | The Secret Kingdom of Cats | mice and a bat | Easy. Fish, and Whiskers is very happy |
 | The Sticky Kingdom | King Jellybelly | Boss room, jam everywhere |
 | The Silken Palace | Queen Silka | Boss room |
@@ -89,15 +89,17 @@ Every attempt is nine floors. Floors 1, 2, 4, 6 and 8 are five of the fourteen e
 
 ![Enemies: Grimble the thief, the seven bosses and everybody else who lives in the cellar](docs/screenshots/enemies.png)
 
-Each monster plays differently: the sock goblin steals your coins and runs, the sock serpent bites from two tiles away, the pot crab has to be knocked over, the dust bunny splits in two, the storm cloud and the flying book fly over lava and water, the hedgehog curls up against everything but bombs, and the golden mouse never fights and runs for its hole. The bosses bring helpers: Sir Kettle guards Lady Earl Grey, Mother Fluff's fluffballs fall apart into flufflings, and Lady Looking Glass keeps two will-o'-wisps and a heal-o'-wisp that mends her.
+Each monster plays differently: the sock goblin steals your coins and runs, the sock serpent bites from two tiles away, the pot crab has to be knocked over, the dust bunny splits in two, the flying book bites once and flutters out of reach, the alarm clock rings and makes everybody hurry unless you hit it, three sheep jumps send you to sleep, the cupcake union protects whoever stands next to a member, the hedgehog curls up against everything but bombs, and the golden mouse never fights and runs for its hole. The bosses bring helpers: Sir Kettle guards Lady Earl Grey, Mother Fluff sheds dust bunnies, her children, and Lady Looking Glass keeps a will-o'-wisp, a heal-o'-wisp that mends her and one of your own reflections.
+
+What beats them is worth remembering. Flame burns paper (both kinds of book) and the armoured spider's sweater, but hardly bothers a wisp. Catnip flips crabs and breaks up a cupcake union. The feather duster removes dust, and Nana's tin opener goes through pots, pot lids and sweaters.
 
 ![Friends: the Little Witch, Mama Witch, Nana Witch, Whiskers, Mrs. Hoot, Great-Grandma Agatha, Daffy the dog and the nine strangers on the stairs](docs/screenshots/friends.png)
 
-Mrs. Hoot and Great-Grandma Agatha each wait in a room of their own, and the strangers sit on the stairs between floors with something to offer. Whiskers hunts small prey, keeps away from big monsters, naps when he feels like it and cannot die: a hit only makes him leave for a while. As your bond grows you choose his character: the **Hunter** is never scared, the **Thief** steals extra coins, and the **Lazybones** naps more but heals you while he sleeps.
+Mrs. Hoot and Great-Grandma Agatha each wait in a room of their own. Bring Mrs. Hoot her book and she hushes every other book in the room; light the candles for Agatha and the armoured spiders, who wear her sweaters, change sides. The strangers sit on the stairs between floors with something to offer. Whiskers hunts small prey, keeps away from big monsters, naps when he feels like it and cannot die: a hit only makes him leave for a while. As your bond grows you choose his character: the **Hunter** is never scared, the **Thief** steals extra coins, and the **Lazybones** naps more but heals you while he sleeps.
 
 Now and then, from floor 2, a little dog sits sadly on an explore floor with a question mark over his head: Daffy has lost his bone, and it lies somewhere on the same floor. Carry it to him and he runs up the stairs to the kitchen, where he sleeps in his own bed next to Whiskers' basket. Pet him there and he does something different every time.
 
-From then on he sometimes runs down to an ordinary floor for three turns and does one helpful thing: he digs up a chest, brings a potion, sits in front of you like a shield against one hit, or barks a monster still for three turns. He never fights, nothing can hurt him, he never comes to boss floors or the Daily Cellar, and he never takes Whiskers' place. In Polish he is Daffinek.
+From then on he sometimes runs down to an ordinary floor for three turns and does one helpful thing: he digs up a chest, brings a potion, sits in front of you like a shield against one hit, or barks a monster still for three turns. He also has a way with sheep. He never fights, nothing can hurt him, he never comes to boss floors or the Daily Cellar, and he never takes Whiskers' place. In Polish he is Daffinek.
 
 ## Magic: charms and hexes
 
@@ -118,7 +120,7 @@ Between attempts the kitchen keeps everything you earned. Mama Witch sells defen
 
 ## Things to find
 
-![Seven things to wear and five to use, each with what it does](docs/screenshots/items.png)
+![Nine things to wear and six to use, each with what it does](docs/screenshots/items.png)
 
 You have two slots: one thing to wear, always on, and one to use with key 5, which recharges. They turn up on the floor or come from the wizard on the stairs. Jars, baskets and book piles break open for coins, potions, fish or a surprise; bombs can be kicked and lit; lava, water and jam are hazards for you and traps for monsters.
 

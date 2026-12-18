@@ -38,7 +38,7 @@ SHEETS = {
     "sheet-03-monsters.png": [
         ("grumpy_jam", M), ("grumpy_jam_act", M), ("towel_ghost", M), ("towel_ghost_act", M),
         ("pot_crab", M), ("pot_crab_act", M), ("sock_goblin", M), ("sock_goblin_act", M),
-        ("angry_teapot", M), ("angry_teapot_act", M), ("dust_bunny", (32, (22, 20))), ("dust_bunny_act", (32, (26, 18))),
+        ("angry_teapot", M), ("angry_teapot_act", M), None, None,
     ],
     "sheet-04-npcs.png": [
         ("knight", B), ("knight_act", B), ("bard", B), ("bard_act", B),
@@ -79,10 +79,11 @@ SHEETS = {
         None, None, None, ("mother_fluff_act", P),
         ("mother_fluff_split", P), ("fluff_two", (48, (46, 30))), ("fluff_four", (48, (46, 40))), ("mother_fluff_small", (32, (20, 18))),
     ],
-    # new monsters: the storm cloud (weather) and the flying book (library); the rest of the sheet is spare
+    # new monsters: the cupcake (bakery), the mushroom (nursery), the flying book (library) and the storm cloud (weather);
+    # the kettle knight and the spider gentleman are spare. tools/drawn_cast.py makes the hungry book from the flying one
     "sheet-11-new-monsters.webp": [
-        None, None, None, None,
-        None, None, None, None,
+        ("cupcake", (32, (27, 29))), ("cupcake_act", (32, (30, 28))), None, None,
+        None, None, ("green_mushroom", (32, (25, 26))), ("green_mushroom_act", (32, (30, 24))),
         ("flying_book", M), ("flying_book_act", M), ("storm_cloud", M), ("storm_cloud_act", (32, (28, 26))),
     ],
     # Lady Looking Glass, the vain mirror (a miniboss in the Hall of Silly Reflections), and her trophy
@@ -114,7 +115,7 @@ SHEETS = {
 SMALL = {"elis": "elis_front", "elis_cast": "elis_cast_s", "mama": "mama_small", "nana": "nana_small"}
 # frames whose loose bits are part of the action: socks and a hanger flying, goblins at the Baron's feet, shards, a ring
 KEEP_BITS = {"baron_socks", "baron_hanger", "baron_goblins", "baron_rage", "baron_surprised", "looking_glass_act", "looking_glass_shatter",
-             "looking_glass_shield", "heal_wisp_act", "sock_serpent_dizzy", "dog_stars", "dog_shield", "dog_dig", "elis_cast", "nana_think", "teapot", "angry_teapot_act", "grumpy_jam_act", "dust_bunny_act", "elis_tea", "bard_act"}
+             "looking_glass_shield", "heal_wisp_act", "sock_serpent_dizzy", "dog_stars", "dog_shield", "dog_dig", "elis_cast", "nana_think", "teapot", "angry_teapot_act", "grumpy_jam_act", "elis_tea", "bard_act", "cupcake_act", "green_mushroom_act"}
 
 
 def background(a):

@@ -7,8 +7,7 @@ grimble_cat.png                  Grimble as a little purple cat, after the secre
 grimble_jar.png                  Grimble back in his jam jar, after the Mighty Witch ending (the jar, purple, with his eyes)
 bone.png                         Daffy's lost bone, lying on the floor until somebody brings it back to him
 dog_bed.png                      Daffy's bed in the kitchen, next to Whiskers' basket
-teacup.png, fluffball.png,       one creature taken out of a cut cell that shows several: a teacup (Lady Earl Grey's pair),
-fluffling.png                    a middle-sized fluff and a little one (Mother Fluff splitting in two, then in four)
+teacup.png                       one creature taken out of a cut cell that shows several: a teacup (Lady Earl Grey's pair)
 looking_glass_swap.png           Lady Looking Glass with purple glass, made from her blue frame
 
     python tools/drawn.py    # draws these too (after tools/sprites.py); then python tools/build.py --atlas
@@ -250,8 +249,8 @@ def purple_glass():
     return c
 
 
-ALL = {"bone": bone, "looking_glass_swap": purple_glass, "teacup": lambda: part("teacups", "left"), "fluffball": lambda: part("fluff_two", "left"),
-       "fluffling": lambda: part("fluff_four", "topleft"), "dog_bed": dog_bed, "grimble_jar": grimble_jar, "hedgehog": hedgehog, "hedgehog_act": hedgehog_curled, "owl": owl, "toy_block": toy_block, "grimble_cat": grimble_cat}
+ALL = {"bone": bone, "looking_glass_swap": purple_glass, "teacup": lambda: part("teacups", "left"),
+       "dog_bed": dog_bed, "grimble_jar": grimble_jar, "hedgehog": hedgehog, "hedgehog_act": hedgehog_curled, "owl": owl, "toy_block": toy_block, "grimble_cat": grimble_cat}
 
 
 def save_all():

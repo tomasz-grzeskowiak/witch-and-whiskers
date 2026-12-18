@@ -39,11 +39,11 @@ The magical cellar is so large because Mama, at nine, made it bigger. Twice.
 The game calls the family by these titles: the Little Witch, Mama Witch and Nana Witch (in Polish Mała Wiedźma, Mama Wiedźma and Nana Wiedźma; short Mama and Nana). Their own names come up rarely: in the intro, on the Grimoire pages, and when Mama is cross.
 | Gerald | A polite ghost | Health or skills |
 | Ms. Quill | A raven who takes notes | Weakens the next boss |
-| A lost knight | Tiny knight, huge armour | A spare helmet, or directions to the next rooms (slightly wrong) |
+| A lost knight | Tiny knight, huge armour | A spare helmet, or Nana's tin opener |
 | Rosie the Bard | Green feathered hat, lute | A healing song, or a ballad that leaves the next boss sniffling |
 | Madame Opaline | Fortune teller with a crystal ball | A paid fortune with a random prize, or a look at the next rooms |
 | Bjorn the Blacksmith | Hammer in one hand, knitting needles in the other | Sharpens the broom, or knits something to wear |
-| Professor Shellby | Tortoise with glasses and books | Teaches a skill (slowly: Whiskers naps at the start of the next floor), or a nap that heals and grows the bond |
+| Professor Shellby | Tortoise with glasses and books | Teaches a skill (slowly: Whiskers naps at the start of the next floor), or a nap that makes you tougher and grows the bond |
 
 ### The Family Grimoire
 
@@ -69,7 +69,7 @@ The three bosses on floors 3, 5 and 7 are picked from seven. Each one has its ow
 | Queen Silka | The Silken Palace | Throws webs at the red tiles every 4 turns | A slightly sticky curtain at the window |
 | King Rattlebones | The Royal Lost and Found | Charges along the red line; calls two skeletons once when hurt. Wears Nana's slippers | Nana's slippers |
 | Professor Patchwork | The Room of Very Bad Ideas | Three phases: bursts of red tiles, then calls toys, then charges | A small, singed teddy on a chair |
-| Mother Fluff | Under the Big Bed | A dust ball with a bow who moves every other turn. Every 3 turns, when the witch is within 3 tiles, she sneezes dust on a 3 x 3 patch of red tiles in front of her. At two thirds and one third of her health two fluffballs (3 health) break off her and she gets smaller; each fluffball falls apart into two flufflings (1 health). Toy blocks in the room | Small and sleepy under the kitchen table |
+| Mother Fluff | Under the Big Bed | A dust ball with a bow who moves every other turn. Every 3 turns, when the witch is within 3 tiles, she sneezes dust on a 3 x 3 patch of red tiles in front of her. At two thirds and one third of her health two dust bunnies (3 health), her children, jump off her and she gets smaller; each falls apart into two little ones (1 health). The feather duster takes 5 off her. Toy blocks in the room | Small and sleepy under the kitchen table |
 | Lady Earl Grey | The Tea Party That Never Ended | A porcelain teapot who moves every other turn. Every 3 turns she pours tea in four straight red lines from where she stands, without stopping. Once, below half health, she calls two teacups. Her knight Sir Kettle stands at her side from the start: his pot-lid shield takes 2 off every hit (to at least 1), he charges along a red line, and after a charge he is out of breath for 2 turns (no shield, every hit does 2 more). When he falls she pours every other turn | On the table, pouring the tea; Sir Kettle boils the water |
 | Baron Von Wardrobe | The Lost Socks Department | A grand old wardrobe with a monocle who moves every other turn and uses a trick every other turn. Phase I (above 70% health): rolled socks along the four diagonals (3 tiles each) and a coat hanger along the straight line to the witch (1 more damage). Phase II (70 to 40%): also calls a sock goblin or a sock serpent, in turn (never more than 3 alive), and shoots his bottom drawer over the 3 x 2 tiles in front of him (1 damage, but it pins you like a web). Phase III (below 40%): laundry disaster instead of socks, 7 red tiles round the witch, always leaving one tile next to her clear. His laundry baskets can hide a goblin or a serpent; the two laundry chutes still work | The Legendary Missing Sock, in a miniature wardrobe on the chest |
 | Grimble | The Heart Beneath the House (always floor 9) | Blinks around, burns red tiles, calls wisps below half health, and borrows a trick from every boss met in this attempt (a Kevin, webs, a charge, toys, Mother Fluff's sneeze, Lady Earl Grey's tea or the Baron's socks) | In the kitchen afterwards, the warmest ending reached so far decides where he is: a purple kitten by Whiskers' basket, Grimble on a chair at the table, Grimble in the cellar doorway as its Keeper, or (after the Mighty Witch only) back in his jar on the jam shelf |
@@ -78,10 +78,10 @@ Boss health grows with depth: the same boss has 1.3 times the health on floor 5 
 
 ### A miniboss: Lady Looking Glass
 
-When the Hall of Silly Reflections comes up on floor 2 or deeper, Lady Looking Glass, a very vain golden mirror, waits there instead of the room's usual monsters, with two will-o'-wisps and a heal-o'-wisp. She talks before the fight like a boss, and the stairs stay locked until she falls. She has less health than a boss (20, plus 17% for every floor below the second), gives no memory, and leaves a trophy: the Vain Mirror on the kitchen windowsill. When she falls her wisps fly away.
+When the Hall of Silly Reflections comes up on floor 2 or deeper, Lady Looking Glass, a very vain golden mirror, waits there instead of the room's usual monsters, with a will-o'-wisp, a heal-o'-wisp and a mirror witch, the witch's own reflection. She talks before the fight like a boss, and the stairs stay locked until she falls. She has less health than a boss (20, plus 17% for every floor below the second), gives no memory, and leaves a trophy: the Vain Mirror on the kitchen windowsill. When she falls her helpers are gone too.
 
 - Blue reflection: while a will-o'-wisp lives, everything she does hurts 1 more (her glass turns blue).
-- Green reflection: every third turn the heal-o'-wisp mends the most hurt monster within 4 tiles, her first and by 3 (others by 2). It never attacks and keeps close to her.
+- Green reflection: every third turn the heal-o'-wisp mends the most hurt monster within 4 tiles, her first and by 3 (others by 2). It never attacks and keeps close to her (elsewhere, to the nearest monster).
 - Mirror shield: Flame, burning and Trick swap do half damage to her (at least 1). The broom and Whiskers hit her in full. Nothing is reflected back at the witch: a spell never costs the player health.
 - Shatter: every 3 turns, within 5 tiles, magic shards are marked in an X round the witch (her tile and the four diagonals); one step sideways gets her out.
 - Mirror swap: now and then she swaps the witch and Whiskers.
@@ -129,19 +129,19 @@ Each room has its own tiles, colours, props, monsters and hazards. Monster healt
 
 | Room | Monsters | Special |
 |---|---|---|
-| Nana's Jam Pantry | mouse, grumpy jam, slime, bat, rat | Jam on the floor; breakable jam jars |
-| The Forgotten Playroom | dust bunny, flying book, hungry book, skeleton, sock goblin | Letter blocks you push by walking into them: a block fills lava or water, bonks a monster for 3 (and stuns it a turn), and topples over if it cannot move. Toy boxes, often with a monster inside |
+| Nana's Jam Pantry | mouse, grumpy jam, slime, pot crab, angry teapot | Jam on the floor; breakable jam jars |
+| The Forgotten Playroom | dust bunny, sock goblin, alarm clock, hungry book, mouse | Letter blocks you push by walking into them: a block fills lava or water, bonks a monster for 3 (and stuns it a turn), and topples over if it cannot move. Toy boxes, often with a monster inside |
 | Nana's Mushroom Nursery | mushroom, slime, spider, snapdragon, armoured spider | Glowing mushrooms heal |
 | The Hungry Garden | hedgehog (only here), snapdragon, mushroom, spider, bat | Hedgehogs; water and compost |
-| The Frog Bathhouse | towel ghost, pot crab, sock serpent, bat, armoured spider | Soap: step on it and you slide to the far side, unless something lying there stops you. Monsters knocked onto it slide on. Water |
-| The Overdue Library | hungry book, flying book, wisp, skeleton, towel ghost | Mrs. Hoot the owl and her overdue book. Book piles that break open |
-| The Clockwork Closet | mouse, wisp, skeleton, pot crab, dust bunny | Every 6th turn the clocks strike: all monsters stop for a turn and your spells recharge 1 faster |
-| The Hall of Silly Reflections | mirror witch, bat, wisp, armoured spider | The mirror witch copies your steps, mirrored. From floor 2 on, Lady Looking Glass waits here with her wisps instead, and the stairs stay locked until she falls |
-| Mama's Old Potion Laboratory | slime, pot crab, wisp, grumpy jam, rat | Bombs and potion crates |
-| The Unfinished Bakery | angry teapot, dust bunny, mouse, rat, grumpy jam | Two conveyor belts: whoever stands still on one at the end of a turn is carried one tile along it, monsters into the hot trays too. Walking across is never stopped. Hot trays (lava); cupcakes heal |
-| The Weather Cupboard | storm cloud, wisp, bat, towel ghost, armoured spider | Every 4th turn lightning strikes 3 red tiles near you, monsters included |
-| The Cave of a Thousand Candles | wisp, skeleton, hungry book, towel ghost, mouse | Dark: you see only near you, Whiskers and lit candles. Walk into a candle to light it and find something. Great-Grandma Agatha knits in a corner |
-| The Moon's Bedroom | bat, wisp, armoured spider, towel ghost, storm cloud | Moonbeams heal |
+| The Frog Bathhouse | towel ghost, pot crab, sock serpent, sock goblin, slime | Soap: step on it and you slide to the far side, unless something lying there stops you. Monsters knocked onto it slide on. Water |
+| The Overdue Library | hungry book, flying book, will-o'-wisp, skeleton, spider | Mrs. Hoot the owl and her overdue book: once she has it back she hushes the room, so hungry books fall asleep again and flying ones are stunned for 5 turns. Book piles that break open |
+| The Clockwork Closet | alarm clock, mouse, bat, skeleton, dust bunny | Every 6th turn the clocks strike: all monsters stop for a turn and your spells recharge 1 faster. The alarm clocks count on their own |
+| The Hall of Silly Reflections | mirror witch, bat, will-o'-wisp | The mirror witch copies your steps, mirrored. From floor 2 on, Lady Looking Glass waits here with her wisps instead, and the stairs stay locked until she falls |
+| Mama's Old Potion Laboratory | slime, pot crab, will-o'-wisp, grumpy jam, storm cloud | Bombs and potion crates |
+| The Unfinished Bakery | union cupcake, angry teapot, mouse, grumpy jam, dust bunny | Two conveyor belts: whoever stands still on one at the end of a turn is carried one tile along it, monsters into the hot trays too. Walking across is never stopped. Hot trays (lava); cupcakes heal |
+| The Weather Cupboard | storm cloud, will-o'-wisp, bat, towel ghost, armoured spider | Every 4th turn lightning strikes 3 red tiles near you, monsters included |
+| The Cave of a Thousand Candles | will-o'-wisp, heal-o'-wisp, skeleton, armoured spider, bat, mouse | Dark: you see only near you, Whiskers and lit candles. Walk into a candle to light it and find something. Great-Grandma Agatha knits in a corner; when her candles are lit, the armoured spiders on the floor, who wear her sweaters, fight for you for 20 turns |
+| The Moon's Bedroom | counting sheep, alarm clock, towel ghost, heal-o'-wisp, bat, will-o'-wisp | Moonbeams heal |
 | The Secret Kingdom of Cats | mice and a bat | Easy. Fish, +5 bond |
 | The Sticky Kingdom | King Jellybelly | Boss room, jam everywhere |
 | The Silken Palace | Queen Silka | Boss room |
@@ -255,8 +255,10 @@ One thing to wear (always on) and one thing to use (key 5). Found on the floor o
 | Toasty slippers | You can walk across lava | Tested by a dragon. The dragon kept a pair. |
 | Little bell | Whiskers no longer runs off when a monster hits him | He hates it. He will not take it off. |
 | Tea cosy hat | You start every floor with a shield that stops one hit | Keeps your head warm and mostly attached. |
-| Very old cheese | Mice and rats leave you alone unless you hit them first | Nana insists it is \"vintage\". |
+| Very old cheese | Mice leave you alone unless you hit them first, and the golden mouse does not run away | Possibly older than Nana. |
 | Reading glasses | Flame reaches 6 tiles instead of 4, and you can spot hungry books | Also good for small print. |
+| Nana's tin opener | The broom goes through pots, pot lids and sweaters, and no monster jumps out of jars and boxes | It opens anything. |
+| Oven mitts | Red tiles hurt 1 less, at least 1 | Two left hands. |
 
 | Use | Effect | Recharge | Remark |
 |---|---|---|---|
@@ -265,6 +267,7 @@ One thing to wear (always on) and one thing to use (key 5). Found on the floor o
 | Snow globe | All monsters in sight freeze for 3 turns, bosses for 1 | 14 turns | Contains one very small, very confused village. |
 | Endless cocoa | Heals you 4 | 18 turns | With marshmallows. This is not negotiable. |
 | Turnip wand | Turns the nearest ordinary monster within 5 tiles into a turnip. Eat it to heal 2 | 18 turns | It was supposed to make princes. |
+| Feather duster | Sweeps every monster next to you (corners too) two tiles away and stuns it for a turn. Dust bunnies are gone without splitting, Mother Fluff loses 5, other bosses 1 | 12 turns | Mama approves. |
 
 ## On the floor
 
@@ -287,6 +290,16 @@ One thing to wear (always on) and one thing to use (key 5). Found on the floor o
 
 ## Monsters
 
+Every monster has one job of its own, lives where it makes sense, and has something that beats it. Monsters of one family look alike: the two books, the two wisps, and Mother Fluff with her dust bunnies.
+
+| What | Good against | Poor against |
+|---|---|---|
+| Broom | wisps, bats, mirrors | pots, pot lids and sweaters (unless you wear the tin opener) |
+| Flame | paper (+1 on both books), wool (burns the armoured spider's sweater off) | wisps (-1), Lady Looking Glass |
+| Catnip | pot crabs, breaking up a cupcake union, anything near lava | fliers over lava |
+| Feather duster | dust bunnies, Mother Fluff, being surrounded | other bosses |
+| Any hit at all | alarm clocks (snooze), sheep (the count starts again when one falls) | curled hedgehogs |
+
 Health of ordinary monsters grows by 38% of the base for every floor beyond their tier, up to 5 floors. From floor 6, the weakest monsters hit 1 harder.
 
 | Monster | Health | Damage | Coins | Tier | Notes |
@@ -296,22 +309,25 @@ Health of ordinary monsters grows by 38% of the base for every floor beyond thei
 | Bat | 2 | 1 | 1 | 1 | Flies unpredictably. |
 | Grumpy Jam | 4 | 1 | 2 | 1 | Slow. Splashes jam on the red tiles around it. Has been angry since someone labelled him strawberry. |
 | Sock Goblin | 3 | 0 | 2 | 1 | Hits nobody. Steals coins and runs; catch him within 6 turns to get them back. |
-| Dust Bunny | 3 | 1 | 1 | 1 | Splits into two little dust bunnies (1 health) when it falls. |
+| Dust Bunny | 3 | 1 | 1 | 1 | Mother Fluff's child. Splits into two little dust bunnies (1 health, jumpy) when it falls. The feather duster removes it whole. |
 | Spider | 3 | 1 | 2 | 2 | Its bite webs you, and you lose a turn. |
 | Mushroom | 4 | 1 | 2 | 2 | Cannot move. Sneezes spores on the red tiles. |
 | Towel Ghost | 4 | 1 | 2 | 2 | Shy: after a hit it hides its face for 2 turns and backs away. |
 | Angry Teapot | 5 | 2 | 3 | 2 | Cannot walk. Blows steam along a straight line. |
 | Mirror Witch | 4 | 2 | 3 | 2 | Copies every step you take, mirrored left to right. |
-| Giant rat | 6 | 2 | 3 | 4 | Strong. Whiskers is afraid of it. |
 | Skeleton | 4 | 2 | 3 | 4 | Gets up once after it falls. Step on the bones to scatter them. |
 | Pot Crab | 4 | 2 | 3 | 3 | Its pot blocks 2 of the first two hits. Knock it back to flip it: stuck for 3 turns and takes 2 more. |
 | Snapdragon | 5 | 2 | 3 | 3 | Cannot walk, bites anything next to it, cats included. |
 | Hedgehog | 4 | 1 | 2 | 1 | Only in the garden. Curls up every other turn; while curled nothing hurts it except bombs, lightning and fire already burning, and Flame does not aim at it. Catnip still knocks it back. |
 | Golden mouse | 2 | 0 | 12 | 1 | Rare: one floor in five from floor 2, any explore room but the cats' kingdom. Never fights, runs from you and goes home after 10 turns. |
-| Hungry book | 5 | 3 | 4 | 5 | Looks like a normal book until you come close. |
-| Will-o'-wisp | 3 | 2 | 3 | 6 | Shoots in a straight line. |
-| Armoured spider | 7 | 2 | 4 | 6 | Its armour takes 1 off every hit. |
-| Flying book | 4 | 2 | 3 | 2 | Flies over lava and water, so knocking it there does nothing. Can be hit wherever it hovers. |
+| Hungry book | 5 | 3 | 4 | 5 | Looks like a normal book (shut, no face) until you come close. Flame does 1 more. |
+| Alarm clock | 4 | 1 | 3 | 2 | Slow. Counts down from 5 (the number over it), then rings: all other monsters take two steps a turn for 3 turns, sleeping books and Whiskers wake up and the sheep lose count. Any hit starts it from 5 again. |
+| Counting sheep | 4 | 0 | 2 | 2 | No damage. Jumps over the witch and counts; at three she loses a turn (never twice within 5 turns, like webs). Next to Whiskers it puts him to sleep. The count is shared by all sheep and starts again when one falls. Daffy sends them off. |
+| Union cupcake | 6 | 1 | 3 | 2 | Slow. Monsters next to it take 1 less from every hit (at least 1, a small shield shows it). Not itself, and not while it is stunned. Leaves a snack. |
+| Will-o'-wisp | 3 | 2 | 3 | 6 | Shoots in a straight line. Flame does 1 less. |
+| Heal-o'-wisp | 3 | 0 | 3 | 3 | Never attacks; every third turn mends the most hurt monster within 4 tiles by 2 (Lady Looking Glass first and by 3). Flame does 1 less. |
+| Armoured spider | 7 | 2 | 4 | 6 | Great-Grandma Agatha's sweater takes 2 off every hit until Flame burns it or the tin opener unravels it. |
+| Flying book | 4 | 2 | 3 | 2 | Bites once, then flutters away for 2 turns. Flies over lava and water, so knocking it there does nothing. Can be hit wherever it hovers. Flame does 1 more. |
 | Sock serpent | 4 | 2 | 3 | 2 | Sewn from odd socks. Bites from two tiles away along a straight line if nothing is in between. A hit of 3 or more ties it in a knot: it loses a turn. In the bathhouse and with the Baron. |
 | Storm cloud | 3 | 2 | 3 | 3 | Flies. Every 3 turns, within 4 tiles, it marks the witch's tile and lightning strikes it next turn. Otherwise it drifts every other turn, keeping about two tiles away. |
 
@@ -321,10 +337,6 @@ Bosses bring helpers that never appear on their own:
 |---|---|---|---|---|
 | Sir Kettle (with Lady Earl Grey) | 12, times the boss's floor factor | 2 | 5 | Pot-lid shield takes 2 off every hit; charges along a red line, then is out of breath for 2 turns |
 | Teacup | 2 | 1 | 0 | Two of them, once, when Lady Earl Grey is half empty |
-| Fluffball | 3 | 1 | 1 | Falls apart into two flufflings |
-| Fluffling | 1 | 1 | 0 | Jumpy, like a mouse |
-| Heal-o'-wisp (with Lady Looking Glass) | 3 | 0 | 3 | Never attacks; every third turn mends the most hurt monster within 4 tiles, Lady Looking Glass first and by 3 |
-| Will-o'-wisp (two with Lady Looking Glass) | 3 | 2 | 3 | While one lives, she hurts 1 more |
 
 A room only sends monsters whose tier is at most one more than the floor.
 
@@ -352,11 +364,11 @@ After floors 2, 4, 6 and 8. The wizard always comes first; the rest are picked a
 | Pim, travelling merchant | Potion (8 coins), fish (5), a skill (20). Buy as many as you like |
 | Gerald, a ghost | Two skills for 3 max health, or a full heal |
 | Ms. Quill, a raven | Next boss has 25% less health (10 coins), or +1 broom damage for a potion |
-| A lost knight | A spare helmet: a shield at the start of each of the next 3 floors. Or directions: the names of the next 3 rooms (with one wrong detail) |
+| A lost knight | A spare helmet: a shield at the start of each of the next 3 floors. Or Nana's tin opener, which he carries to get out of his armour (if you already wear it, directions instead: the names of the next 3 rooms, with one wrong detail) |
 | Rosie the Bard | A healing song (+5 health), or a sad ballad: the next boss starts stunned for 3 turns |
 | Madame Opaline | A fortune for 6 coins: a potion, a fish, 15 coins or a skill. And a free look at the next 3 rooms. Both can be taken |
 | Bjorn the Blacksmith | Sharpen the broom (+1 damage, 12 coins), or a knitted thing to wear |
-| Professor Shellby | Study a skill (Whiskers sleeps the first 6 turns of the next floor), or a nap: full health and +2 bond |
+| Professor Shellby | Study a skill (Whiskers sleeps the first 6 turns of the next floor), or a nap: +2 maximum health for this attempt and +2 bond (only Gerald heals you in full) |
 
 ## Home base: the kitchen
 
@@ -390,7 +402,7 @@ Coins, upgrades, the Grimoire, trophies, the bestiary and the bond are permanent
 
 ## Look and sound
 
-- 32 x 32 sprites (bosses and family portraits 48 x 48), drawn at double size without smoothing. Most come from AI-generated sheets cut by `tools/sprites.py` (the newest: Lady Looking Glass, the heal-o'-wisp, the sock serpent and Baron Von Wardrobe; before them Sir Kettle, Lady Earl Grey, Mother Fluff, the storm cloud and the flying book); Grimble, Professor Patchwork, the snapdragon (two frames: its jaws open when Elisabeth is two steps away or closer, a warning before it can bite) and the ten classic monsters (each with a face and one cosy detail, such as the skeleton's knitted scarf) are drawn in code by `tools/drawn.py` and `tools/drawn_classic.py`
+- 32 x 32 sprites (bosses and family portraits 48 x 48), drawn at double size without smoothing. Most come from AI-generated sheets cut by `tools/sprites.py` (the newest: Lady Looking Glass, the heal-o'-wisp, the sock serpent and Baron Von Wardrobe; before them Sir Kettle, Lady Earl Grey, Mother Fluff, the storm cloud and the flying book); Grimble, Professor Patchwork, the snapdragon (two frames: its jaws open when Elisabeth is two steps away or closer, a warning before it can bite) and the seven classic monsters (each with a face and one cosy detail, such as the skeleton's knitted scarf) are drawn in code by `tools/drawn.py`, `tools/drawn_classic.py` and `tools/drawn_cast.py`
 - Each room tints the tiles and props in its own colours; the candle cave is dark, the moon's bedroom bluish
 - The kitchen is a painted picture, embedded as a small WebP
 - Every creature on the board stands on a soft shadow, breathes (a slow squash and stretch) and hops from tile to tile; Reduce motion turns this off

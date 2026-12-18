@@ -47,7 +47,7 @@ ok(seenRooms.size === 23, `all rooms come up across seeds (${seenRooms.size})`);
 {
   const G = E.newRun(E.newMeta(), seeded(3)); const old = E.pack(G); old.v = 3; delete old.rooms; delete old.room; old.foes = [{ id: 9, k: 'shadow_witch', x: 5, y: 4, hp: 50, max: 120, tm: 0 }]; old.floor = 9;
   const U = E.upgrade(E.unpack(G.meta, JSON.parse(JSON.stringify(old)), seeded(4)));
-  ok(U.v === 8 && U.bone === 0 && U.visit === null && U.daily === '' && Array.isArray(U.toys) && U.rooms.length === 10 && U.foes[0].k === 'grimble' && U.room === 'heart', 'old save upgraded to rooms');
+  ok(U.v === 9 && U.bone === 0 && U.visit === null && U.daily === '' && Array.isArray(U.toys) && U.rooms.length === 10 && U.foes[0].k === 'grimble' && U.room === 'heart', 'old save upgraded to rooms');
 }
 // the Daily Cellar: the same for everybody on one day, whatever they did before and whatever they own
 {
@@ -62,7 +62,7 @@ ok(seenRooms.size === 23, `all rooms come up across seeds (${seenRooms.size})`);
   ok(lay(A) === lay(B), 'daily: the next floor is the same however you played');
   const C = E.newRun(E.newMeta(), seeded(11), '2026-12-17');
   ok(JSON.stringify(C.rooms) !== JSON.stringify(A.rooms) || lay(C) !== lay(A), 'daily: another day, another cellar');
-  const m = E.newMeta(), D = E.newRun(m, seeded(1), '2026-12-16'); D.hp = 1; D.foes = [{ id: 50, k: 'giant_rat', x: D.p.x + 1, y: D.p.y, hp: 9, max: 9, tm: 0 }];
+  const m = E.newMeta(), D = E.newRun(m, seeded(1), '2026-12-16'); D.hp = 1; D.foes = [{ id: 50, k: 'skeleton', x: D.p.x + 1, y: D.p.y, hp: 9, max: 9, tm: 0 }];
   for (let i = 0; i < 20 && D.state === 'play'; i++) E.act(D, 'wait');
   ok(D.state === 'dead' && m.deaths === 0 && m.lives === 9, 'daily: a defeat costs Whiskers no life');
   const P = E.upgrade(E.unpack(m, JSON.parse(JSON.stringify(E.pack(D)))));
@@ -99,7 +99,7 @@ ok(seenRooms.size === 23, `all rooms come up across seeds (${seenRooms.size})`);
   G = room('playroom', 2); clear(G); G.p.x = 2; G.p.y = 5; G.toys = [{ id: 90, x: 3, y: 5 }]; G.haz[5][4] = 'lava'; E.act(G, [1, 0]);
   ok(!G.toys.length && G.haz[5][4] === 0, 'a toy block pushed into lava makes a floor');
   G.toys = [{ id: 91, x: 3, y: 5 }]; E.act(G, [1, 0]); ok(G.toys.length === 1 && G.toys[0].x === 4, 'a toy block slides one tile');
-  G.foes = [{ id: 92, k: 'giant_rat', x: 5, y: 5, hp: 9, max: 9, tm: 0, stun: 5 }]; E.act(G, [1, 0]); E.act(G, [1, 0]); ok(!G.toys.length && G.foes[0].hp === 6, 'a toy block bonks a monster for 3');
+  G.foes = [{ id: 92, k: 'skeleton', x: 5, y: 5, hp: 9, max: 9, tm: 0, stun: 5 }]; E.act(G, [1, 0]); E.act(G, [1, 0]); ok(!G.toys.length && G.foes[0].hp === 6, 'a toy block bonks a monster for 3');
   // the hedgehog: nothing hurts it while it is curled up
   G = room('garden', 2); clear(G); G.p.x = 2; G.p.y = 5; G.foes = [{ id: 93, k: 'hedgehog', x: 3, y: 5, hp: 4, max: 4, tm: 0, curl: true }];
   G.foes[0].stun = 1; E.act(G, [1, 0]); ok(G.foes[0].hp === 4, 'a curled hedgehog takes no damage');
@@ -135,7 +135,7 @@ ok(seenRooms.size === 23, `all rooms come up across seeds (${seenRooms.size})`);
   const kinds = {};
   for (let seed = 1; seed <= 60; seed++) {
     const m3 = E.newMeta(); m3.dog = 1; const H = E.newRun(m3, seeded(seed)); E.descend(H);
-    H.foes = seed % 2 ? [] : [{ id: 95, k: 'giant_rat', x: H.p.x, y: H.p.y - 3, hp: 9, max: 9, tm: 0 }]; H.items = []; H.cat.away = 1; H.shield = 0; H.visit = { at: H.turn };
+    H.foes = seed % 2 ? [] : [{ id: 95, k: 'skeleton', x: H.p.x, y: H.p.y - 3, hp: 9, max: 9, tm: 0 }]; H.items = []; H.cat.away = 1; H.shield = 0; H.visit = { at: H.turn };
     const pot = H.pot; E.act(H, 'wait'); const v = H.visit; if (!v || !v.k) { ok(false, `Daffy arrives (seed ${seed})`); continue; }
     kinds[v.k] = 1; ok(E.man(v, H.p) === 1, `Daffy turns up right next to the witch (seed ${seed})`);
     if (v.k === 'dig') ok(H.items.some(o => o.k === 'wooden_chest' && o.x === v.x && o.y === v.y), 'Daffy digs up a chest');
@@ -156,12 +156,12 @@ ok(seenRooms.size === 23, `all rooms come up across seeds (${seenRooms.size})`);
     const M = to('underbed', f, f);
     ok(M.foes.some(e => e.k === 'mother_fluff') && !M.foes.some(e => e.k === 'sir_kettle'), `Mother Fluff comes alone (floor ${f})`);
   }
-  // Mother Fluff splits off two fluffballs at two thirds of her health and two more at one third, and gets smaller
+  // Mother Fluff splits off two dust bunnies at two thirds of her health and two more at one third, and gets smaller
   {
     const G = to('underbed', 3, 7), b = G.foes.find(e => e.k === 'mother_fluff'); G.cat.away = 9;
-    const count = () => G.foes.filter(e => e.k === 'fluffball').length;
+    const count = () => G.foes.filter(e => e.k === 'dust_bunny').length;
     b.hp = Math.floor(b.max * .6); for (let i = 0; i < 2 && !count(); i++) E.act(G, 'wait');
-    ok(count() === 2 && b.ph === 2, `two fluffballs at two thirds (${count()})`);
+    ok(count() === 2 && b.ph === 2, `two dust bunnies at two thirds (${count()})`);
     b.hp = Math.floor(b.max * .3); G.foes = G.foes.filter(e => e.k === 'mother_fluff'); for (let i = 0; i < 2 && !count(); i++) E.act(G, 'wait');
     ok(count() === 2 && b.ph === 3, `two more at one third (${count()})`);
   }
@@ -195,7 +195,7 @@ ok(seenRooms.size === 23, `all rooms come up across seeds (${seenRooms.size})`);
   const ks = G => G.foes.map(e => e.k).sort().join(',');
   for (let seed = 1; seed <= 40; seed++) {
     const f = [2, 4, 6, 8][seed % 4], G = to('mirrors', f, seed);
-    ok(ks(G) === 'heal_wisp,looking_glass,will_o_wisp,will_o_wisp' && !G.boss && E.linked(G), `Lady Looking Glass waits with two wisps and a heal-o'-wisp (floor ${f}, seed ${seed}: ${ks(G)})`);
+    ok(ks(G) === 'heal_wisp,looking_glass,mirror_witch,will_o_wisp' && !G.boss && E.linked(G), `Lady Looking Glass waits with a wisp, a heal-o'-wisp and a reflection (floor ${f}, seed ${seed}: ${ks(G)})`);
     const B = to('socks', [3, 5, 7][seed % 3], seed);
     ok(B.boss && B.foes.length === 1 && B.foes[0].k === 'baron' && B.haz.flat().filter(z => z === 'chute').length === 2, `the Baron in the Lost Socks Department, with both chutes (seed ${seed})`);
   }
@@ -244,8 +244,36 @@ ok(seenRooms.size === 23, `all rooms come up across seeds (${seenRooms.size})`);
     const G = E.newRun(E.newMeta(), seeded(9)); const f = [2, 4, 6, 8].find(x => x > G.floor); G.rooms[f] = 'socks';
     const old = JSON.parse(JSON.stringify(E.pack(G))); old.v = 7;
     const U = E.upgrade(E.unpack(G.meta, old, seeded(4)));
-    ok(U.v === 8 && U.rooms[f] !== 'socks' && E.ROOMS[U.rooms[f]].t === 'x' && new Set(U.rooms).size === 10, `an old route gets another room instead of the socks (${U.rooms[f]})`);
+    ok(U.v === 9 && U.rooms[f] !== 'socks' && E.ROOMS[U.rooms[f]].t === 'x' && new Set(U.rooms).size === 10, `an old route gets another room instead of the socks (${U.rooms[f]})`);
   }
+}
+// each monster's own job, what beats it, and the newer things
+{
+  const arena = (foes, o = {}) => { const G = E.newRun(E.newMeta(), seeded(5)); Object.assign(G, { room: 'kitchen', marks: [], items: [], bombs: [], boxes: [], toys: [], npc: null, visit: null, boss: false, hp: 30, max: 30, immune: 0, stairs: { x: 9, y: 9 }, cd: { fire: 0, swap: 0, nip: 0, item: 0 } });
+    G.block = G.block.map(l => l.map(() => 0)); G.haz = G.haz.map(l => l.map(() => 0)); Object.assign(G.p, { x: 5, y: 5 }); Object.assign(G.cat, { x: 1, y: 9, away: 99, nap: 0, fed: 0 });
+    G.foes = foes.map(([k, x, y, q], i) => ({ id: 50 + i, k, x, y, hp: 20, max: 20, tm: 0, ...q })); return Object.assign(G, o); };
+  const said = (G, k) => G.log.some(([q]) => q === k), turn = (G, a) => { G.log = []; return E.act(G, a); };
+  // every monster lives somewhere, and nothing is left of the three that moved out
+  const home = new Set(Object.values(E.ROOMS).flatMap(r => r.foes || [])); ok([...home].every(k => E.FOES[k]), 'every monster in a room exists');
+  ok(!E.FOES.giant_rat && !E.FOES.fluffball && !E.FOES.fluffling, 'the giant rat, the fluffball and the fluffling have moved out');
+  const burn = (k, q) => { const G = arena([[k, 5, 3, { stun: 9, ...q }]]); turn(G, 'fire'); return 20 - G.foes[0].hp; }, base = burn('mouse');
+  ok(burn('flying_book') === base + 1 && burn('mimic_book') === base + 1, 'paper burns better');
+  ok(burn('will_o_wisp') === base - 1 && burn('heal_wisp') === base - 1, 'fire hardly bothers a wisp');
+  { const G = arena([['armored_spider', 5, 4, { stun: 9 }]]); turn(G, [0, -1]); ok(G.foes[0].hp === 19 && !G.foes[0].bare, 'the sweater softens a broom hit');
+    turn(G, 'fire'); ok(G.foes[0].bare && said(G, 'sweater'), 'Flame burns the sweater'); const h = G.foes[0].hp; turn(G, [0, -1]); ok(h - G.foes[0].hp === 2, 'then the broom hits in full'); }
+  { const G = arena([['pot_crab', 5, 4, { stun: 9, pot: 2 }]], { passive: 'opener' }); turn(G, [0, -1]); ok(G.foes[0].hp === 18 && !G.foes[0].pot, 'the tin opener takes the pot off'); }
+  { const G = arena([['mouse', 5, 4, { stun: 9 }], ['cupcake', 5, 3, { stun: 0 }]]); turn(G, [0, -1]); ok(G.foes[0].hp === 19, 'the union protects a neighbour'); G.foes[0].stun = 9; G.foes[1].stun = 5; turn(G, [0, -1]); ok(G.foes[0].hp === 17, 'a stunned cupcake protects nobody'); }
+  { const G = arena([['alarm_clock', 1, 1], ['mouse', 9, 1], ['mimic_book', 9, 5, { asleep: true }]]); let n = 0; for (; n < 9 && !said(G, 'ring'); n++) turn(G, 'wait'); ok(n === 5, `an alarm clock rings on the fifth turn (${n})`); ok(G.foes[1].hurry && !G.foes[2].asleep, 'then everybody is up and in a hurry'); }
+  { const G = arena([['alarm_clock', 5, 4, { ring: 1 }], ['mouse', 9, 1]]); turn(G, [0, -1]); ok(said(G, 'snooze') && !said(G, 'ring'), 'a hit is the snooze button'); }
+  { const G = arena([['sheep', 5, 4]]); let n = 0; for (; n < 12 && !said(G, 'nod'); n++) turn(G, 'wait'); ok(n < 12 && G.hp === 30, `three jumps and you nod off, unhurt (${n})`); }
+  { const G = arena([['sheep', 5, 4, { hp: 1 }], ['mouse', 9, 1]], { sheep: 2 }); turn(G, [0, -1]); ok(G.sheep === 0 && said(G, 'awake'), 'defeating a sheep starts the count again'); }
+  { const G = arena([['flying_book', 5, 4]]); turn(G, 'wait'); ok(G.hp < 30, 'a flying book bites'); turn(G, 'wait'); const b = G.foes[0], far = Math.abs(b.x - 5) + Math.abs(b.y - 5), h = G.hp; turn(G, 'wait'); ok(far > 1 && G.hp === h, 'and then keeps away'); }
+  { const G = arena([['dust_bunny', 5, 4], ['mouse', 4, 5], ['mouse', 9, 1]], { active: 'duster' }); ok(E.canCast(G, 'item'), 'the duster has work'); turn(G, 'item'); ok(!G.foes.some(e => /^dust/.test(e.k)) && G.foes.length === 2 && G.foes[0].x < 4, 'the duster removes dust and sweeps the rest away'); }
+  { const hurt = q => { const G = arena([], q); G.marks = [{ x: 5, y: 5, dmg: 3, who: 'will_o_wisp', g: 'a' }]; turn(G, 'wait'); return 30 - G.hp; }; ok(hurt({}) - hurt({ passive: 'mitts' }) === 1, 'oven mitts take 1 off red tiles'); }
+  { const G = arena([['mimic_book', 9, 1], ['flying_book', 9, 3], ['mouse', 9, 9]], { book: 1, npc: { k: 'owl', x: 5, y: 4 } }); turn(G, [0, -1]); ok(G.foes[0].asleep && G.foes[1].stun && !G.foes[2].stun, 'Mrs. Hoot hushes the books'); }
+  { const G = arena([['armored_spider', 9, 1]], { npc: { k: 'agatha', x: 5, y: 4 }, boxes: [1, 2, 3, 4, 5].map(i => ({ x: i, y: 1, lit: 1 })) }); turn(G, [0, -1]); ok(G.foes[0].ally > 0, 'the spiders are friends of Great-Grandma Agatha'); }
+  { const G = arena([]), old = JSON.parse(JSON.stringify(E.pack(G))); old.v = 8; old.foes = ['fluffball', 'fluffling', 'giant_rat'].map((k, i) => ({ id: 60 + i, k, x: 2 + i, y: 2, hp: 2, max: 3, tm: 0 })); const U = E.upgrade(E.unpack(G.meta, old, seeded(4)));
+    ok(U.v === 9 && U.foes.map(e => e.k).join() === 'dust_bunny,dust_puff,mouse', 'old saves keep their monsters under the new names'); }
 }
 console.log(fails ? `${fails} checks failed` : 'all room checks passed');
 process.exit(fails ? 1 : 0);

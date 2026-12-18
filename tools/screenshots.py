@@ -26,20 +26,14 @@ body{background:var(--deep)!important;overflow:hidden}#sheet{padding:26px 34px 3
 #sheet figure>div{height:84px;display:flex;align-items:flex-end;justify-content:center}#sheet figcaption{font-size:14px;line-height:1.25;margin-top:6px;color:var(--ink)}
 #sheet .items{display:grid;grid-template-columns:1fr 1fr;gap:10px}#sheet .item{display:flex;gap:14px;align-items:center;background:var(--box);border:2px solid var(--line);border-radius:10px;padding:10px 14px}
 #sheet .item b{display:block;font:600 18px 'Pixelify Sans';color:var(--ink)}#sheet .item span{display:block;font-size:14px;line-height:1.35;color:var(--ink)}#sheet .item em{display:block;font-size:13px;color:var(--soft);margin-top:2px}
-#sheet h1,#sheet h2,#sheet .item b{font-variant-ligatures:none}
+#sheet h1,#sheet h2,#sheet .item b{font-variant-ligatures:none}#sheet .row[style] figure{width:auto}
 </style>`);document.body.innerHTML=`<div id="sheet"><h1>${title}</h1>${html}</div>`}
 const fig=(n,t,s=72)=>`<figure><div>${DEV.ic(n,s)}</div><figcaption>${t}</figcaption></figure>`;
-const row=(h,a)=>`<h2>${h}</h2><div class="row">${a.map(x=>fig(...x)).join('')}</div>`;
-function enemiesSheet(){const N=k=>DEV.NAMES[k][0];sheet('Enemies',
- row('The thief and the bosses',['grimble','slime_king','spider_queen','skeleton_king','patchwork','mother_fluff','lady_grey','baron'].map(k=>[k,N(k),80]))+
- row("A miniboss and the bosses' helpers",[['looking_glass',N('looking_glass'),80],...['sir_kettle','teacup','fluffball','fluffling','heal_wisp'].map(k=>[k,N(k)])])+
- row('Household monsters',['grumpy_jam','sock_goblin','sock_serpent','dust_bunny','towel_ghost','angry_teapot','pot_crab','flying_book','storm_cloud'].map(k=>[k,N(k)]))+
- row('Classic monsters',['mouse','green_slime','small_bat','red_spider','green_mushroom','snapdragon','hedgehog','giant_rat','skeleton','mimic_book','will_o_wisp','armored_spider'].map(k=>[k,N(k)])),1280)}
-function friendsSheet(){sheet('Friends',
- row('The family',[['elis','The Little Witch',80],['mama','Mama Witch',80],['nana','Nana Witch',80],['cat_sitting','Whiskers']])+
- row('Friends in the cellar and strangers on the stairs',[['owl','Mrs. Hoot'],['ancestor','Great-Grandma Agatha'],['dog_wag','Daffy the dog'],['wizard','Bartholomew the wizard'],['merchant','Pim the merchant'],['friendly_ghost','Gerald the ghost'],['raven','Ms. Quill'],['knight','A lost knight'],['bard','Rosie the Bard'],['fortune','Madame Opaline'],['smith','Bjorn the Blacksmith'],['tortoise','Professor Shellby']]),1280)}
-function daffySheet(){sheet('Daffy, a little lost mutt',`<p style="margin:8px 0 0;max-width:1000px;color:var(--soft)">Somewhere in the cellar a little dog has lost his bone. Bring it back and he moves into the kitchen, and now and then he runs down to help for a moment. He never fights and never takes Whiskers' place.</p>`+
- row('What he does',[['dog_shy','Lost on a floor, waiting for his bone'],['dog_bone','Bring it back and he runs home'],['dog_sleep','Sleeps in the kitchen next to Whiskers'],['dog_dig','Digs up a chest'],['dog_potion','Brings a potion'],['dog_shield','Stops one hit like a little shield'],['dog_bark','Barks a monster still for 3 turns'],['dog_cat','Cuddles Whiskers, who pretends not to mind']]),1280)}
+// one even grid without group headings: n cards in a row, so that the last row is full too
+const grid=(n,a)=>`<div class="row" style="display:grid;grid-template-columns:repeat(${n},1fr);margin-top:18px">${a.map(x=>fig(...x)).join('')}</div>`;
+function enemiesSheet(){const N=k=>DEV.NAMES[k][0],big=['grimble','slime_king','spider_queen','skeleton_king','patchwork','mother_fluff','lady_grey','baron','looking_glass'];
+ sheet('Enemies',grid(7,[...big,'sir_kettle','teacup','fluffball','fluffling','heal_wisp','grumpy_jam','sock_goblin','sock_serpent','dust_bunny','towel_ghost','angry_teapot','pot_crab','flying_book','storm_cloud','mouse','green_slime','small_bat','red_spider','green_mushroom','snapdragon','hedgehog','giant_rat','skeleton','mimic_book','will_o_wisp','armored_spider'].map(k=>[k,N(k),big.includes(k)?80:72])),1280)}
+function friendsSheet(){sheet('Friends',grid(8,[['elis','The Little Witch',80],['mama','Mama Witch',80],['nana','Nana Witch',80],['cat_sitting','Whiskers'],['owl','Mrs. Hoot'],['ancestor','Great-Grandma Agatha'],['dog_wag','Daffy the dog'],['wizard','Bartholomew the wizard'],['merchant','Pim the merchant'],['friendly_ghost','Gerald the ghost'],['raven','Ms. Quill'],['knight','A lost knight'],['bard','Rosie the Bard'],['fortune','Madame Opaline'],['smith','Bjorn the Blacksmith'],['tortoise','Professor Shellby']]),1280)}
 function itemsSheet(){const it=k=>`<div class="item">${DEV.ic(DEV.T[k][0],64)}<div><b>${DEV.T[k][1]}</b><span>${DEV.T[k][2]}.</span><em>${DEV.T[k][3]}</em></div></div>`;
  sheet('Things to find in the cellar',`<h2>To wear (always on)</h2><div class="items">${['socks','boots','slippers','bell','cosy','cheese','glasses'].map(it).join('')}</div><h2>To use (key 5)</h2><div class="items">${['letter','watch','globe','cocoa','turnip'].map(it).join('')}</div>`,1280)}
 </script>"""
@@ -63,7 +57,6 @@ shots = {
  'enemies': (seed + sheetjs, "enemiesSheet()", (1280, 2000)),
  'friends': (seed + sheetjs, "friendsSheet()", (1280, 2000)),
  'items': (seed + sheetjs, "itemsSheet()", (1280, 2000)),
- 'daffy': (seed + sheetjs, "daffySheet()", (1280, 2000)),
 }
 for k, _ in ROOMSHOT:
     shots['room-' + k] = (seed, f"DEV.A.run();const G=DEV.G;G.rooms[2]='{k}';G.floor=1;descend(G);document.querySelector('#ov').classList.remove('on')", (1280, 860))

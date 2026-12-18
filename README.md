@@ -6,7 +6,7 @@ A cosy, funny, turn-based mini-roguelike in pixel art. The Little Witch, a witch
 
 **Play it in your browser: [tomasz-grzeskowiak.github.io/witch-and-whiskers](https://tomasz-grzeskowiak.github.io/witch-and-whiskers/)**. No install, no account, works on a phone.
 
-**Inside:** [the story](#the-story) · [the cellar](#the-cellar) · [who lives there](#who-lives-in-the-cellar) · [Daffy](#daffy-a-little-lost-mutt) · [charms and hexes](#magic-charms-and-hexes) · [things to find](#things-to-find) · [English or Polish](#english-or-polish) · [the Daily Cellar](#the-daily-cellar) · [how to play](#how-to-play) · [how it is made](#how-it-is-made)
+**Inside:** [the story](#the-story) · [the cellar](#the-cellar) · [who lives there](#who-lives-in-the-cellar) · [charms and hexes](#magic-charms-and-hexes) · [things to find](#things-to-find) · [English or Polish](#english-or-polish) · [the Daily Cellar](#the-daily-cellar) · [how to play](#how-to-play) · [how it is made](#how-it-is-made)
 
 [![Publish the game](https://github.com/tomasz-grzeskowiak/witch-and-whiskers/actions/workflows/pages.yml/badge.svg)](https://github.com/tomasz-grzeskowiak/witch-and-whiskers/actions/workflows/pages.yml)
 ![One HTML file](https://img.shields.io/badge/build-one%20HTML%20file-8a4f7d)
@@ -87,17 +87,13 @@ Every attempt is nine floors. Floors 1, 2, 4, 6 and 8 are five of the fourteen e
 
 ## Who lives in the cellar
 
-![Enemies: Grimble the thief and the seven bosses, a miniboss and the bosses' helpers, the household monsters and the classic monsters](docs/screenshots/enemies.png)
+![Enemies: Grimble the thief, the seven bosses and everybody else who lives in the cellar](docs/screenshots/enemies.png)
 
 Each monster plays differently: the sock goblin steals your coins and runs, the sock serpent bites from two tiles away, the pot crab has to be knocked over, the dust bunny splits in two, the storm cloud and the flying book fly over lava and water, the hedgehog curls up against everything but bombs, and the golden mouse never fights and runs for its hole. The bosses bring helpers: Sir Kettle guards Lady Earl Grey, Mother Fluff's fluffballs fall apart into flufflings, and Lady Looking Glass keeps two will-o'-wisps and a heal-o'-wisp that mends her.
 
-![Friends: the Little Witch, Mama Witch, Nana Witch and Whiskers, then Mrs. Hoot, Great-Grandma Agatha, Daffy the dog and the nine strangers on the stairs](docs/screenshots/friends.png)
+![Friends: the Little Witch, Mama Witch, Nana Witch, Whiskers, Mrs. Hoot, Great-Grandma Agatha, Daffy the dog and the nine strangers on the stairs](docs/screenshots/friends.png)
 
 Mrs. Hoot and Great-Grandma Agatha each wait in a room of their own, and the strangers sit on the stairs between floors with something to offer. Whiskers hunts small prey, keeps away from big monsters, naps when he feels like it and cannot die: a hit only makes him leave for a while. As your bond grows you choose his character: the **Hunter** is never scared, the **Thief** steals extra coins, and the **Lazybones** naps more but heals you while he sleeps.
-
-### Daffy, a little lost mutt
-
-![Daffy's poses: lost and waiting for his bone, running home with it, asleep in the kitchen, digging up a chest, bringing a potion, shielding you, barking a monster still, cuddling Whiskers](docs/screenshots/daffy.png)
 
 Now and then, from floor 2, a little dog sits sadly on an explore floor with a question mark over his head: Daffy has lost his bone, and it lies somewhere on the same floor. Carry it to him and he runs up the stairs to the kitchen, where he sleeps in his own bed next to Whiskers' basket. Pet him there and he does something different every time.
 

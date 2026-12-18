@@ -101,7 +101,7 @@ const L={
   emptySpot:'An empty spot',forEnd:'Something for the very end of the cellar.',forBoss:'Waiting for a boss.',
   fireT:'By the fire',fireSub:'The family tells stories here. New ones turn up as you find more of the Grimoire.',moreStories:'More stories once you have found more pages.',
   tableT:'The kitchen table',tableSub:'Tea, biscuits and a notice board covered in Mama\'s lists.',notice:'The notice board',
-  noticeText:(m,seen)=>`Deepest floor: <b>${m.best}</b> of 9. Times Whiskers brought you home: <b>${m.deaths}</b>. Grimble caught: <b>${m.wins}</b> ${m.wins===1?'time':'times'}.<br>Cellar rooms seen: <b>${seen} of 20</b>. Grimoire pages: <b>${m.pages||0} of ${DIARY}</b>.${m.lastDaily?`<br>Daily Cellar: best ${m.dailyBest>9?'caught Grimble':'floor '+m.dailyBest}, streak ${m.streak||0}.`:''}`,
+  noticeText:(m,seen)=>`Deepest floor: <b>${m.best}</b> of 9. Times Whiskers brought you home: <b>${m.deaths}</b>. Grimble caught: <b>${m.wins}</b> ${m.wins===1?'time':'times'}.<br>Cellar rooms seen: <b>${seen} of ${Object.keys(ROOMS).length}</b>. Grimoire pages: <b>${m.pages||0} of ${DIARY}</b>.${m.lastDaily?`<br>Daily Cellar: best ${m.dailyBest>9?'caught Grimble':'floor '+m.dailyBest}, streak ${m.streak||0}.`:''}`,
   endings:'Endings',endingsHint:'Gentle magic, mighty magic, or a bit of both: the charms and hexes you pick decide how it ends.',
   doorT:'The cellar door',doorSub:'The door is not locked. It has never been locked. That is somehow worse.',
   doorInfo:'Every time someone opens it, the cellar rearranges itself: nine floors, five rooms to explore, three bosses and Grimble at the bottom.',
@@ -136,7 +136,7 @@ ${li('elis_walk','<b>Turns.</b> You act once, then Whiskers, then the monsters. 
 ${li('grimble','<b>Red tiles.</b> They will be hit right after your next move. Step off them.')}
 ${li('cat_walk','<b>Whiskers.</b> He moves and fights by himself. The icon over his head shows what he is up to.')}
 ${li('purple_flame','<b>Spells (1, 2, 3).</b> Flame, Swap and Catnip. After casting, a spell needs a few turns to recharge.')}`,
-  more:[['The cellar',li=>`${li('jam_jar','<b>Rooms.</b> The cellar rearranges itself every time. Each expedition visits 9 of 20 rooms, each with its own tricks.')}
+  more:[['The cellar',li=>`${li('jam_jar','<b>Rooms.</b> The cellar rearranges itself every time. Each expedition visits 9 of ${Object.keys(ROOMS).length} rooms, each with its own tricks.')}
 ${li('tile_lava','<b>Lava.</b> Nobody walks in. Monsters knocked into it burn up. Bosses are too heavy to knock back.')}
 ${li('tile_water','<b>Water.</b> Nobody crosses it without duck boots. Monsters knocked into it are stunned.')}
 ${li('kevin','<b>Jam.</b> Sticky. Monsters that walk or are knocked into it get stuck. You do not.')}
@@ -163,22 +163,24 @@ ${li('elis_walk','You choose a side for each of them on its own, so a gentle Fla
    ['When you are defeated',li=>li('cat_token','Whiskers spends one of his nine lives and brings you home to the kitchen. Skills you picked are gone, but you keep your coins, buy permanent upgrades and start with 1 more health. Your progress is saved after every move.')]],
   motionOn:'Turn animations back on',motionOff:'Reduce motion',backGame:'Back to the game',gotIt:'Got it'};
 const NAMES={mouse:['Mouse','Weak and jumpy. Mostly here for the jam.'],
-  green_slime:['Slime','Moves every other turn, but keeps growing. No hard feelings. No feelings at all.'],
+  green_slime:['Slime','Moves every other turn, but keeps growing, so do not wait. Jam does not hold it. No hard feelings. No feelings at all.'],
   small_bat:['Bat','Flies unpredictably. Even the bat is surprised.'],
   red_spider:['Spider','Its bite webs you, and you lose a turn. It thinks this is hugging.'],
   green_mushroom:['Mushroom','Cannot move. Every few turns it sneezes spores on the red tiles.'],
-  giant_rat:['Giant rat','Strong. Whiskers is afraid of it and would like you not to mention that.'],
   skeleton:['Skeleton','Gets up once after it falls. Step on the bones to scatter them.'],
-  mimic_book:['Hungry book','Looks like a normal book until you come close. Has read many people.'],
-  will_o_wisp:["Will-o'-wisp",'Shoots in a straight line. Leave the red tiles.'],
-  armored_spider:['Armoured spider','Its armour takes 1 off every hit. Knitted it itself.'],
-  grumpy_jam:['Grumpy Jam','Splashes sticky jam on the red tiles around it. Has been angry since someone labelled him strawberry.'],
+  mimic_book:['Hungry book','Looks like a normal book until you come close. Paper burns: Flame does 1 more. Has read many people.'],
+  will_o_wisp:['Will-o\'-wisp','Throws fire in a straight line: leave the red tiles. It is made of fire, so Flame does 1 less. Use your broom or Whiskers.'],
+  armored_spider:['Armoured spider','Great-Grandma Agatha knitted the sweater, and it takes 2 off every hit. Flame burns it off.'],
+  grumpy_jam:['Grumpy Jam','Splashes sticky jam on the red tiles around it, and never gets stuck itself. Has been angry since someone labelled him strawberry.'],
   sock_goblin:['Sock Goblin','Hits nobody. Steals your coins instead and runs. Catch him within 6 turns to get them back.'],
-  dust_bunny:['Dust Bunny','Splits into two little, surprised dust bunnies when it falls.'],
-  dust_puff:['Little dust bunny','Half a dust bunny. Twice as surprised.'],
+  dust_bunny:['Dust Bunny','One of Mother Fluff\'s many children. Splits into two little ones when it falls, unless you have a feather duster.'],
+  dust_puff:['Little dust bunny','Half a dust bunny. Twice as surprised. One hit is enough.'],
+  alarm_clock:['Alarm Clock','Counts down from 5 and rings: then all the other monsters hurry for 3 turns and everybody wakes up. Hit it to make it snooze.'],
+  sheep:['Counting Sheep','Does no damage. Jumps over you and counts: at three you fall asleep and lose a turn. Whiskers falls asleep at one. Defeat one to start the count again.'],
+  cupcake:['Union Cupcake','Leader of the cupcake union. Monsters next to it take 1 less from every hit. Knock them apart or defeat it first. Leaves a snack.'],
   towel_ghost:['Towel Ghost','Shy. After a hit it hides its face for 2 turns and backs away.'],
   angry_teapot:['Angry Teapot','Cannot walk. Blows steam along a straight line: the red tiles. Permanently annoyed.'],
-  pot_crab:['Pot Crab','Its pot blocks 2 of the first two hits. Knock it back with Catnip or a bomb to flip it: stuck for 3 turns and takes 2 more.'],
+  pot_crab:['Pot Crab','Its pot blocks 2 of the first two hits. Knock it back with Catnip or a bomb to flip it: stuck for 3 turns and takes 2 more. A tin opener works too.'],
   snapdragon:['Snapdragon','One of Nana\'s plants. Cannot walk, but bites anything that stands next to it, cats included.'],
   mirror_witch:['Mirror Witch','A silly reflection. Copies every step you take, mirrored left to right.'],
   kevin:['Kevin','A small slime with a bow tie. All of them are called Kevin.'],
@@ -186,25 +188,23 @@ const NAMES={mouse:['Mouse','Weak and jumpy. Mostly here for the jam.'],
   spider_queen:['Queen Silka','Runs a tailoring business. Throws webs at the red tiles. Mind the curtains.'],
   skeleton_king:['King Rattlebones','Owns everything lost in the house, he says. Charges along the red line, calls two skeletons when hurt. Wears Nana\'s slippers.'],
   patchwork:['Professor Patchwork','A giant teddy bear sewn together from failed experiments. Changes his tricks twice during the fight.'],
-  mother_fluff:['Mother Fluff','The oldest dust ball under the big bed, with a bow. Sneezes dust at the red tiles. When hurt, two fluffballs break off her and she gets smaller.'],
-  fluffball:['Fluffball','A piece of Mother Fluff. Falls apart into two flufflings.'],
-  fluffling:['Fluffling','The smallest bit of dust there is. Still grumpy about it.'],
+  mother_fluff:['Mother Fluff','The oldest dust ball under the big bed, with a bow. Sneezes dust at the red tiles. When hurt, two of her dust bunnies jump off her and she gets smaller.'],
   lady_grey:['Lady Earl Grey','A very proper porcelain teapot. Pours hot tea in four straight lines, calls two teacups when half empty, and pours faster once her knight falls.'],
   sir_kettle:['Sir Kettle','Lady Earl Grey\'s loyal knight. His pot-lid shield takes 2 off every hit. Charges along the red line, then is out of breath for 2 turns: no shield, and every hit does 2 more.'],
   teacup:['Teacup','One of Lady Earl Grey\'s cups. Small, rude and chipped.'],
   looking_glass:['Lady Looking Glass','A very vain mirror. Hits 1 harder while a will-o\'-wisp lives, and her mirror shield halves spell damage. Drops magic shards on the red tiles, swaps you and Whiskers, and now and then forgets the fight to admire herself.'],
-  heal_wisp:['Heal-o\'-wisp','A little green will-o\'-wisp. Never attacks: every third turn it mends the most hurt monster nearby, Lady Looking Glass first and most.'],
+  heal_wisp:['Heal-o\'-wisp','The will-o\'-wisp\'s green cousin. Never attacks: every third turn it mends the most hurt monster nearby, so defeat it first. Flame does 1 less.'],
   sock_serpent:['Sock Serpent','Sewn from odd socks. Bites from two tiles away along a straight line. A hit of 3 or more ties it in a knot for a turn.'],
   baron:['Baron Von Wardrobe','A grand old wardrobe with a monocle, who keeps every missing sock. Throws socks along the diagonals and hangers along straight lines, calls sock goblins and sock serpents (never more than 3), and his drawer pins you like a web. Below 40% health the whole laundry comes out at once.'],
   storm_cloud:['Storm Cloud','A grumpy little cloud. Marks the tile you stand on, and lightning strikes it next turn. Flies over lava and water.'],
-  flying_book:['Flying Book','A book that got tired of its shelf. Flutters about, and flies over lava and water, so Catnip cannot drown it.'],
+  flying_book:['Flying Book','The same book, but with ambitions. Swoops in, bites once and flutters out of reach for 2 turns, over lava and water too. Paper burns: Flame does 1 more.'],
   grimble:['Grimble','The Lord of Mischief. Blinks around, burns the red tiles and borrows a trick from every boss you met on the way.'],
   storm:['Lightning','Bottled weather, unbottled.'],
   hedgehog:['Hedgehog','Curls up into a prickly ball every other turn. Nothing hurts it then: hit it when it uncurls. Lives only in the garden.'],
   gold_mouse:['Golden mouse','Very rare. Runs away and slips back into its hole after 10 turns. Corner it for 12 coins.']};
 // Friends who live in a room: sprite and name
 const FOLK={owl:['owl','Mrs. Hoot, the librarian'],agatha:['ancestor_act','Great-Grandma Agatha']};
-const SPR={snapdragon:'red_mushroom',dust_puff:'dust_bunny',mirror_witch:'elis_walk',gold_mouse:'mouse'};
+const SPR={snapdragon:'red_mushroom',mirror_witch:'elis_walk',gold_mouse:'mouse'};
 const sk=k=>k==='snapdragon'&&F.snapdragon?k:SPR[k]||k; // the drawn snapdragon (tools/drawn.py); the red mushroom only if it is missing
 const PROPER=['slime_king','spider_queen','skeleton_king','patchwork','grimble','kevin','mother_fluff','lady_grey','sir_kettle','looking_glass','baron'];
 const nm=k=>NAMES[k][0];
@@ -212,9 +212,9 @@ const the=k=>k==='bomb'?'the bomb':PROPER.includes(k)?nm(k):'the '+nm(k).toLower
 // pl(3,'coin'): '3 coins'. Polish has three forms (1 moneta, 2 monety, 5 monet); PF holds them, filled by pl.js.
 const PF={},pl=(n,w)=>{const f=PF[w];if(!f)return n+' '+w+(n===1?'':'s');const t=n%10,h=n%100;return n+' '+(n===1?f[0]:t>1&&t<5&&(h<12||h>14)?f[1]:f[2])};
 const The=k=>the(k).replace(/^the/,'The');
-const SRC={broom:'Your broom',fire:'Flame',cat:'Whiskers',trade:'Trick swap',burn:'Fire',thorns:'Your thorned dress',bomb:'The blast',ally:'Your new friend',storm:'Lightning',toy:'A toy block'};
+const SRC={broom:'Your broom',fire:'Flame',cat:'Whiskers',trade:'Trick swap',burn:'Fire',thorns:'Your thorned dress',bomb:'The blast',ally:'Your new friend',storm:'Lightning',toy:'A toy block',duster:'The feather duster'};
 const SAY={stun:k=>`${The(k)} sees little stars and is stunned for 2 turns.`,rage:n=>`Battle broom: your broom now hits ${n} harder.`,spread:k=>`The fire jumps to ${the(k)}.`,shield:()=>'Your magic shield takes the hit. No damage.',guard:()=>'A magic shield surrounds you. It stops the next hit.',ignite:k=>`${The(k)} is on fire and not happy about it.`,trade:k=>`Cruel trade: you and ${the(k)} swap places.`,loyal:n=>`Whiskers feels appreciated. He stays brave for ${n} turns.`,feral:()=>'Whiskers runs off into the dark to be wild for a few turns.',melt:([k,c])=>`${The(k)} falls into the lava. Bloop. You get ${pl(c,'coin')}.`,soak:k=>`${The(k)} lands in the water and is stunned for 2 turns.`,douse:()=>'The water puts the magic fire out. You are unharmed, and very clean.',fuse:()=>'A bomb is lit! It explodes after your next move. Get off the red tiles!',boom:()=>'The bomb explodes!',kickbomb:()=>'You knock the bomb away with your broom. Witches do not do this in the brochure.',fizzle:()=>'The bomb lands in the water and goes out, embarrassed.',purr:()=>'Whiskers purrs in his sleep and heals you for 1.',loot:n=>`Whiskers brought you ${pl(n,'coin')}. Do not ask.`,lootpot:()=>'Whiskers also stole a potion for you.',
-hit:o=>`${SRC[o.src]} hits ${the(o.k)} for <b>${o.n}</b>`+(o.armour?o.k==='sir_kettle'?` (his pot-lid shield blocked ${o.armour})`:o.k==='looking_glass'?` (her mirror shield turned away ${o.armour})`:` (armour blocked ${o.armour})`:'')+(o.extra?` (+${o.extra}: it cannot defend itself)`:'')+(o.left?`, ${o.left} health left.`:'.'),kill:([k,c])=>`${The(k)} is defeated.`+(c?` You get ${pl(c,'coin')}.`:''),
+hit:o=>`${SRC[o.src]} hits ${the(o.k)} for <b>${o.n}</b>`+(o.armour?o.k==='sir_kettle'?` (his pot-lid shield blocked ${o.armour})`:o.k==='looking_glass'?` (her mirror shield turned away ${o.armour})`:o.by==='wisp'?' (fire hardly bothers a wisp)':o.by==='union'?` (the cupcake union took ${o.armour} of it)`:` (${o.by==='sweater'?'its sweater':'its pot'} blocked ${o.armour})`:'')+(o.extra?o.by==='paper'?` (+${o.extra}: paper burns well)`:` (+${o.extra}: it cannot defend itself)`:'')+(o.left?`, ${o.left} health left.`:'.'),kill:([k,c])=>`${The(k)} is defeated.`+(c?` You get ${pl(c,'coin')}.`:''),
 bones:()=>'The skeleton falls apart, but it will get up again in 4 turns. Step on the bones to stop it.',ward:()=>'Your amulet blocks the blow completely.',ouch:([k,n])=>`${The(k)} hits you for <b>${n}</b>.`,spell:([k,n])=>`You stood on a red tile: ${the(k)} hits you for <b>${n}</b>.`,aim:([k,n])=>`${The(k)} takes aim. Red tiles will be hit next turn for ${n}. Step off them!`,
 bonecat:()=>'Whiskers steals a bone. That skeleton stays down for good.',bonekick:()=>'You scatter the bones. That skeleton stays down for good.',locked:()=>'The stairs are locked. Defeat the boss to open them.',pot:()=>'You drink a potion and recover up to 6 health. Strawberry.',
 fire:()=>'You cast Flame.',swap:()=>'You cast Swap: you and Whiskers trade places. He was comfortable there.',nip:k=>`You throw Catnip: Whiskers leaps at ${the(k)} and knocks it back.`,gold:n=>`You pick up ${pl(n,'coin')}.`,chest:n=>`You open a chest: ${pl(n,'coin')} and a smell of old socks.`,potion:()=>'You find a potion. Press 4 to drink it.',fish:()=>'Whiskers eats the fish. For 15 turns he fears nothing, never naps and hits 1 harder.',
@@ -230,7 +230,15 @@ snack:r=>({mushrooms:'You eat a glowing mushroom. Heals 2. Your ears tingle.',ba
 cats:()=>'Cats everywhere, all very busy. Whiskers refuses to comment for legal reasons. Your bond grows by 5.',lull:()=>'The bard\'s ballad has reached the boss first. It is still sniffling: stunned for 3 turns.',
 storm:()=>'Thunder rumbles in a bottle. Lightning will strike the red tiles next turn, monsters too.',tick:()=>'All the clocks strike at once. Every monster freezes for a turn, and your spells recharge a little.',
 raise:()=>'King Rattlebones claps twice. Two skeletons get up to help him.',
-fluffsplit:()=>'Mother Fluff shakes herself. Two fluffballs tumble out of her, and she gets a little smaller.',fluffs:()=>'The fluffball falls apart into two flufflings.',
+fluffsplit:()=>'Mother Fluff shakes herself. Two dust bunnies, her children, tumble out of her, and she gets a little smaller.',
+sweater:f=>f?'The spider\'s sweater goes up in smoke. Now every hit counts.':'Snip! The tin opener finds the right thread and the spider\'s sweater unravels. Now every hit counts.',
+snooze:()=>'You hit the snooze button. The alarm clock starts counting from 5 again.',
+ring:()=>'RRRING! Everybody is awake, and everybody is in a hurry: monsters take two steps a turn for 3 turns.',
+sheep:n=>['','“One,” says the sheep, and jumps over you.','“Two,” says the sheep. You yawn. One more and you are asleep!','“Three.” Your eyes close all by themselves...'][n],
+nod:()=>'You nod off and lose a turn. It was a very nice dream.',awake:()=>'One sheep fewer. The counting starts again from the beginning.',
+sheepcat:()=>'A sheep jumps over Whiskers. He is asleep before it lands.',herd:()=>'Daffy barks once. The sheep line up and forget what they were counting.',
+duster:n=>`You wave the feather duster. ${n===1?'One monster gets':n+' monsters get'} swept off ${n===1?'its':'their'} feet.`,
+shh:()=>'“SHHH!” says Mrs. Hoot. Every book in the room goes quiet at once.',knitfriends:()=>'The armoured spiders recognise Great-Grandma\'s knitting: it is their sweater pattern! They are on your side for 20 turns.',
 sneeze:([k,n])=>`${The(k)} takes a big, ticklish breath. A dusty sneeze will hit the red tiles next turn for <b>${n}</b>.`,
 pour:([k,n])=>`${The(k)} tips forward. Hot tea will splash on the red tiles next turn for <b>${n}</b>.`,
 cups:()=>'“Cups! To me!” Two teacups hop off the table to help Lady Earl Grey.',
@@ -256,7 +264,7 @@ kettleko:()=>'Sir Kettle falls over with a clang. He is just a kettle now. Lady 
 zap:([k,n])=>`${The(k)} rumbles over your head. Lightning will strike the red tile next turn for <b>${n}</b>. Step off it!`,patch2:()=>'Professor Patchwork unscrews his arm and screws on a toy-making arm. “Experiment two!”',patch3:()=>'Professor Patchwork fits a spring to his feet. He will charge along red lines now.',toys:k=>k==='grimble'?'Grimble giggles and sews a dust bunny together.':'Professor Patchwork sews a dust bunny together. It has opinions already.'});
 // short words that pop up on the board: text, p = over the witch, c = over the cat
 const POP={guard:['Shield!','p'],shield:['Blocked!','p'],trade:['Trick swap!','p'],rage:['+1 broom','p'],purr:['Purr','c'],douse:['Safe!','p'],fire:['Flame!','p'],swap:['Swap!','p'],nip:['Catnip!','c'],nap:['Nap time','c'],sulk:['Hmph!','c'],fish:['Brave!','c'],web:['Webbed!','p'],ward:['Blocked!','p'],catback:['Meow','c'],potion:['+1 potion','p'],locked:['Locked','p'],rewind:['Tick tock','p'],cocoa:['Slurp','p'],globe:['Brrr!','p'],love:['Aww','p'],turnip:['Poof!','p'],eat:['Crunch','p'],page:['New magic!','p'],found:['Ooh!','p'],sockweb:['Nope','p'],bell:['Jingle','c']};
-Object.assign(POP,{minilocked:['Locked','p'],mirrorswap:['Swap!','p'],steal:['Thief!','p'],sockback:['+coins','p'],potoff:['Clang!','p'],flip:['Flip!','p'],shy:['Eep!','p'],candle:['Light!','p'],boxpop:['Boo!','p'],boxfish:['Fish!','c'],storm:['Rumble','p'],tick:['Tick!','p'],snack:['Yum','p'],cats:['Meow?','c']});
+Object.assign(POP,{minilocked:['Locked','p'],mirrorswap:['Swap!','p'],steal:['Thief!','p'],sockback:['+coins','p'],potoff:['Clang!','p'],flip:['Flip!','p'],shy:['Eep!','p'],candle:['Light!','p'],boxpop:['Boo!','p'],boxfish:['Fish!','c'],storm:['Rumble','p'],tick:['Tick!','p'],snack:['Yum','p'],cats:['Meow?','c'],snooze:['Snooze!','p'],ring:['RRRING!','p'],nod:['Zzz','p'],awake:['Awake!','p'],sheepcat:['Zzz','c'],herd:['Woof!','p'],duster:['Swish!','p'],shh:['Shhh!','p'],knitfriends:['Friends!','p'],sweater:['Unravelled!','p']});
 const ITEM={gold_coins:'Coins. You keep them after death.',wooden_chest:'A chest full of coins.',health_potion:'A potion. Adds one to your bag.',fish:'A fish. Walk over it to feed Whiskers: he becomes brave for 15 turns.',turnip:'A turnip. It used to be someone. Heals 2.',charm_page:'A glowing page. Teaches you a random charm.',hex_page:'A page that whispers. Teaches you a random hex.',diary:'A page of the Family Grimoire. Grimble dropped it.',snack:'A snack. Walk over it to heal 2.',late_book:'An overdue library book. Bring it to Mrs. Hoot.'};
 // [icon, name, what it does, a remark]. One thing to wear and one thing to use at a time.
 const T={socks:['socks','Nana\'s wool socks','Spider webs no longer make you lose a turn','Itchy. Unstoppable.'],
@@ -264,13 +272,16 @@ boots:['boots','Duck boots','You can walk on water, where nobody can follow and 
 slippers:['slippers','Toasty slippers','You can walk across lava','Tested by a dragon. The dragon kept a pair.'],
 bell:['bell','Little bell','Whiskers no longer runs off when a monster hits him','He hates it. He will not take it off.'],
 cosy:['cosy','Tea cosy hat','You start every floor with a shield that stops one hit','Keeps your head warm and mostly attached.'],
-cheese:['cheese','Very old cheese','Mice and rats leave you alone unless you hit them first','Possibly older than Nana. Nobody is brave enough to ask.'],
+cheese:['cheese','Very old cheese','Mice leave you alone unless you hit them first, and the golden mouse forgets to run away','Possibly older than Nana. Nobody is brave enough to ask.'],
 glasses:['glasses','Reading glasses','Flame reaches 6 tiles instead of 4, and you can spot hungry books','Also good for small print.'],
+opener:['opener','Nana\'s tin opener','Your broom goes straight through pots, pot lids and knitted sweaters, and nothing jumps out of the jars and boxes you open','It opens anything. Once, by accident, the neighbours\' car.'],
+mitts:['mitts','Oven mitts','Red tiles hurt you 1 less, but always at least 1','Two left hands. Nana says that is the point.'],
 letter:['letter','Love letter','The nearest ordinary monster within 5 tiles fights for you for 12 turns','“Do you like me? Tick yes or yes.”'],
 watch:['watch','Pocket watch','Goes back 3 turns: health, monsters, everything','It is always ten to tea.'],
 globe:['globe','Snow globe','All monsters in sight freeze for 3 turns, bosses for 1','Contains one very small, very confused village.'],
 cocoa:['cocoa','Endless cocoa','Heals you 4','With marshmallows. This is not negotiable.'],
-turnip:['twand','Turnip wand','Turns the nearest ordinary monster within 5 tiles into a turnip. Eat it to heal 2','It was supposed to make princes.']};
+turnip:['twand','Turnip wand','Turns the nearest ordinary monster within 5 tiles into a turnip. Eat it to heal 2','It was supposed to make princes.'],
+duster:['duster','Feather duster','Sweeps every monster next to you two tiles away. Dust bunnies are simply gone, and Mother Fluff loses 5','Mama approves. This worries you.']};
 // The look and words of each room: name, what you see coming in, floor, other floor, wall, colour (hue, saturation, light),
 // furniture for the solid blocks, the thing you break (box), and what bombs look like
 const RM={
@@ -280,14 +291,14 @@ playroom:{n:'The Forgotten Playroom',i:'Old toys with Mama\'s and Nana\'s names 
 mushrooms:{n:'Nana\'s Mushroom Nursery',i:'The mushrooms here are taller than you. Some glow, some sneeze. The glowing ones heal.',f:'tile_mossy_floor',a:'tile_stone',w:'wall_mossy_brick',h:[150,.9,0],props:['cauldron','barrel','alchemy_table','crate','barrel']},
 garden:{n:'The Hungry Garden',i:'Nana\'s plants have developed an appetite. Something in the corner just burped. Hedgehogs live here: every other turn they curl up.',f:'tile_mossy_floor',a:'stone_floor',w:'wall_mossy_brick',h:[100,1.1,0],props:['barrel','crate','cauldron','barrel','sack']},
 bath:{n:'The Frog Bathhouse',i:'An old bathroom full of steam and spilt soap. The frogs left a note: “Back in five minutes. Do not touch the towels.” Soap is slippery.',f:'tile_stone',a:'tile_grate',w:'brick_wall',h:[180,.7,.05],props:['barrel','crate','barrel','cauldron','crate']},
-library:{n:'The Overdue Library',i:'Every book Nana forgot to return is down here, and they have been counting the days. Mrs. Hoot, the librarian, is missing one of them. Book piles break open.',f:'stone_floor',a:'cracked_stone_floor',w:'wall_red_brick',h:[20,.5,0],props:['bookshelf','bookshelf','candelabra','bookshelf','alchemy_table'],box:'spellbook'},
-clocks:{n:'The Clockwork Closet',i:'Hundreds of broken clocks, all ticking at different speeds. Every sixth turn they agree, and everything stops.',f:'tile_cracked',a:'tile_stone',w:'wall_orange_brick',h:[35,.4,0],props:['crate','candelabra','barrel','crate','bookshelf']},
+library:{n:'The Overdue Library',i:'Every book Nana forgot to return is down here, and they have been counting the days. Mrs. Hoot, the librarian, is missing one of them, and she could make the rest behave. Book piles break open.',f:'stone_floor',a:'cracked_stone_floor',w:'wall_red_brick',h:[20,.5,0],props:['bookshelf','bookshelf','candelabra','bookshelf','alchemy_table'],box:'spellbook'},
+clocks:{n:'The Clockwork Closet',i:'Hundreds of broken clocks, all ticking at different speeds. Every sixth turn they agree, and everything stops. The alarm clocks do not agree: hit one to make it snooze.',f:'tile_cracked',a:'tile_stone',w:'wall_orange_brick',h:[35,.4,0],props:['crate','candelabra','barrel','crate','bookshelf']},
 mirrors:{n:'The Hall of Silly Reflections',i:'Mirrors everywhere. One of your reflections waves a little too late. It copies your steps, left to right.',mi:'Mirrors everywhere, and every one of them is admiring the same golden mirror at the end of the hall.',f:'tile_stone',a:'stone_floor',w:'brick_wall',h:[260,.4,.08],props:['candelabra','crate','banner','candelabra','barrel']},
 lab:{n:'Mama\'s Old Potion Laboratory',i:'A sign on the door: MAMA\'S LAB. KEEP OUT. THIS MEANS YOU, NANA. The handwriting is about nine years old.',f:'tile_cracked',a:'tile_stone',w:'wall_mossy_brick',h:[290,.6,0],props:['alchemy_table','cauldron','alchemy_table','barrel','bookshelf'],box:'magic_potion',bomb:'poison_potion'},
-bakery:{n:'The Unfinished Bakery',i:'It smells wonderful. The cupcakes have formed a union. Mind the hot trays: the conveyor belts carry whoever stands still towards them.',f:'stone_floor',a:'cracked_stone_floor',w:'wall_orange_brick',h:[28,.8,.04],props:['barrel','cauldron','crate','barrel','sack'],lava:'Hot tray'},
+bakery:{n:'The Unfinished Bakery',i:'It smells wonderful. The cupcakes have formed a union. Members standing together are harder to hurt. Mind the hot trays: the conveyor belts carry whoever stands still towards them.',f:'stone_floor',a:'cracked_stone_floor',w:'wall_orange_brick',h:[28,.8,.04],props:['barrel','cauldron','crate','barrel','sack'],lava:'Hot tray'},
 weather:{n:'The Weather Cupboard',i:'Nana keeps weather in bottles for later. Someone has taken the corks out. Every fourth turn, lightning.',f:'tile_stone',a:'tile_grate',w:'brick_wall',h:[205,.3,-.05],props:['barrel','crate','barrel','crate','alchemy_table']},
-candles:{n:'The Cave of a Thousand Candles',i:'It is very dark. Each candle holds a family memory. Walk into one to light it. Somebody is knitting in the dark.',f:'cracked_stone_floor',a:'stone_floor',w:'brick_wall',h:[30,.5,-.1],props:['candelabra','crate','barrel','candelabra','crate'],box:'candle'},
-moon:{n:'The Moon\'s Bedroom',i:'Shh. The moon sleeps here while the sun is out. Moonbeams on the floor heal you.',f:'tile_stone',a:'stone_floor',w:'wall_red_brick',h:[235,.6,-.05],props:['bed','candelabra','bookshelf','bed','crate']},
+candles:{n:'The Cave of a Thousand Candles',i:'It is very dark. Each candle holds a family memory. Walk into one to light it. Somebody is knitting in the dark, and the spiders are wearing it.',f:'cracked_stone_floor',a:'stone_floor',w:'brick_wall',h:[30,.5,-.1],props:['candelabra','crate','barrel','candelabra','crate'],box:'candle'},
+moon:{n:'The Moon\'s Bedroom',i:'Shh. The moon sleeps here while the sun is out. Moonbeams on the floor heal you. The sheep are on duty: do not let them count to three.',f:'tile_stone',a:'stone_floor',w:'wall_red_brick',h:[235,.6,-.05],props:['bed','candelabra','bookshelf','bed','crate']},
 cats:{n:'The Secret Kingdom of Cats',i:'A whole kingdom, known only to cats. A sign says: NO DOGS. NO BATHS. FISH ON FRIDAYS.',f:'tile_stone',a:'stone_floor',w:'wall_orange_brick',h:[45,.9,.05],props:['barrel','sack','banner','crate','barrel']},
 sticky:{n:'The Sticky Kingdom',i:'A whole kingdom made of jam. The throne is wobbling.',f:'stone_floor',a:'cracked_stone_floor',w:'wall_mossy_brick',h:[300,.8,0],props:['barrel','crate','barrel','crate','barrel']},
 silken:{n:'The Silken Palace',i:'Curtains, curtains, curtains. All handmade. Please wipe your feet.',f:'tile_stone',a:'stone_floor',w:'wall_red_brick',h:[320,.5,.06],props:['banner','candelabra','bookshelf','banner','crate']},
@@ -301,7 +312,7 @@ kitchen:{n:'The kitchen',i:''}};
 const CHAT=['Whiskers inspects a brick. The brick passes.','Whiskers walks ahead as if this was all his idea.','Whiskers sneezes. Somewhere in the dark, a spider says “bless you”.','Whiskers stops to wash one paw. Just the one.','Whiskers looks at you. He knows you talk to the broom.','From far below you hear giggling. It is Grimble. It is definitely Grimble.','Whiskers pushes a pebble off a ledge. Justice.','It smells of plum jam down here. It always has.','Whiskers accepts no responsibility for recent events.','Your broom leaves a clean stripe on the floor. Mama would be proud. Mama must never know.','Whiskers has decided that this is your problem.','A sign on the wall says: “No running. No cursing. Tea at four.” It is Nana\'s handwriting.','Whiskers refuses to comment without his lawyer.','You find a hair clip in Mama\'s colours. Mama was definitely down here once.','A torn page flutters past. It says “Grimble likes:” and then nothing. Rude.','Whiskers has redistributed the available resources.'];
 const LOWCHAT=['Whiskers counts his lives, then looks at yours. He frowns.','Whiskers sits on your foot. It is either love or a hint about potions.','Whiskers would like to point out that there is a potion for this sort of thing.','Whiskers walks a little closer to you. If you mention it, he will deny it.'];
 // shown once, the first time something happens
-const TIP={glass:'Lady Looking Glass hits 1 harder while a will-o\'-wisp lives, and the green heal-o\'-wisp mends her: catch them first. Her mirror shield halves spells, but your broom and Whiskers hit her in full.',knot:'Hit a sock serpent for 3 or more and it ties itself in a knot for a turn.',lava:'Nobody walks into lava, but Catnip knocks monsters back two tiles. If lava is behind them, bloop.',fly:'Storm clouds and flying books fly over lava and water. Catnip cannot drown them there, but your broom still reaches them.',kettletired:'Sir Kettle is out of breath. His shield is down for 2 turns: hit him now!',fluffsplit:'Each fluffball falls apart into two flufflings. They have only 1 health: one broom hit each.',water:'You need duck boots to cross water. Monsters knocked into it are stunned.',bomb:'Walk into a bomb to knock it away and light it. It explodes after your next move and hurts everyone near it, you too. Flame lights bombs next to its target.',nap:'Whiskers sometimes naps where he stands. While asleep he will not fight or move. He has no regrets.',aim:'Red tiles are a warning. Whatever stands there after your next move gets hit. Move off them, or attack and take the damage.',bones:'A skeleton gets up once. Walk over its bones, or let Whiskers steal one.',fish:'A fed cat attacks even big monsters and bosses.',web:'Spiders make you lose a turn. Burn them with Flame before they reach you, or find some wool socks.',sulk:'Whiskers cannot die, but a hit makes him leave for a while.',hide:'Whiskers is scared of big monsters and will not fight them by himself. Catnip makes him attack anyway.',hunt:'A sword over Whiskers means he has picked a target and will go after it.',found:'You have one slot for something to wear and one for something to use. If the slot is full, you can swap. Press 5 to use an item.',page:'Pages on the floor teach you magic for free. Gold pages hold charms, red pages hold hexes.'};
+const TIP={glass:'Lady Looking Glass hits 1 harder while a will-o\'-wisp lives, and the green heal-o\'-wisp mends her: catch them first. One of your reflections helps her too: it copies your steps. Her mirror shield halves spells, but your broom and Whiskers hit her in full.',knot:'Hit a sock serpent for 3 or more and it ties itself in a knot for a turn.',lava:'Nobody walks into lava, but Catnip knocks monsters back two tiles. If lava is behind them, bloop.',fly:'Storm clouds and flying books fly over lava and water. Catnip cannot drown them there, but your broom still reaches them.',kettletired:'Sir Kettle is out of breath. His shield is down for 2 turns: hit him now!',fluffsplit:'Each dust bunny falls apart into two little ones. They have only 1 health: one broom hit each. A feather duster removes them all at once.',water:'You need duck boots to cross water. Monsters knocked into it are stunned.',bomb:'Walk into a bomb to knock it away and light it. It explodes after your next move and hurts everyone near it, you too. Flame lights bombs next to its target.',nap:'Whiskers sometimes naps where he stands. While asleep he will not fight or move. He has no regrets.',aim:'Red tiles are a warning. Whatever stands there after your next move gets hit. Move off them, or attack and take the damage.',bones:'A skeleton gets up once. Walk over its bones, or let Whiskers steal one.',fish:'A fed cat attacks even big monsters and bosses.',web:'Spiders make you lose a turn. Burn them with Flame before they reach you, or find some wool socks.',sulk:'Whiskers cannot die, but a hit makes him leave for a while.',hide:'Whiskers is scared of big monsters and will not fight them by himself. Catnip makes him attack anyway.',hunt:'A sword over Whiskers means he has picked a target and will go after it.',found:'You have one slot for something to wear and one for something to use. If the slot is full, you can swap. Press 5 to use an item.',page:'Pages on the floor teach you magic for free. Gold pages hold charms, red pages hold hexes.'};
 Object.assign(TIP,{box:'Jars, baskets and book piles break when you walk into them: coins, potions, fish, or now and then a monster.',jam:'Jam is sticky. A monster that walks or is knocked into it is stuck for a while. Your boots are jam-proof.',steal:'Sock Goblins steal coins and run. Whiskers loves hunting them, and Flame reaches far.',storm:'Lightning hits the red tiles next turn. It hits monsters too, so lure them there.',tick:'In the Clockwork Closet everything freezes every sixth turn. Plan your big hit for that moment.',candle:'Lit candles show things on the floor. Each candle can be lit once.',shy:'A shy monster does not fight back while it hides its face. Chase it!',flip:'A flipped Pot Crab is helpless for 3 turns, and every hit does 2 more.'});
 const on=k=>G.boons[k]||0;
 const SP={fire:['purple_flame',()=>on('hearth')?'Hearthfire':on('hell')?'Wildfire':'Flame',()=>`Burns the ${on('hearth')>1?'2 nearest enemies':'nearest enemy'} within ${flameRange(G)} tiles for <b>${flameDmg(G)}</b>${on('hearth')?on('hearth')>1?' and heals you 1 for each':' and heals you 1':''}${on('hell')?`, then it burns for <b>${burnDmg(G)}</b> a turn, 4 turns`+(on('hell')>1?'. If it dies burning, the fire spreads':''):''}. Walls block it.`],
@@ -345,7 +356,7 @@ mother_fluff:'Mother Fluff shrinks into a small, sleepy dust ball with a bow. �
 lady_grey:'Lady Earl Grey cools down at last. “Perhaps a family table would suit me,” she says. Sir Kettle offers to boil the water. They both come home with you.',
 baron:'Baron Von Wardrobe creaks shut with a sigh. Inside, on a velvet cushion, lies the Legendary Missing Sock. He hands it over in a miniature wardrobe. “Return it to Nana. With my compliments.”'};
 // What the bosses say before the fight
-const BOSSTALK={looking_glass:['A tall golden mirror turns to face you. “Mirror, mirror on the wall…” says Lady Looking Glass. “Oh, never mind. It is obviously me.”','“You are not even a person,” you say.','“Jealousy is terribly unflattering, darling.” Two will-o\'-wisps and a little green one gather round her frame.'],
+const BOSSTALK={looking_glass:['A tall golden mirror turns to face you. “Mirror, mirror on the wall…” says Lady Looking Glass. “Oh, never mind. It is obviously me.”','“You are not even a person,” you say.','“Jealousy is terribly unflattering, darling.” A blue wisp and a green one settle on her frame. Your own reflection steps out of it and waves.'],
 baron:['A huge old wardrobe creaks at the end of the room. A monocle glints. “Every missing sock belongs to me!” booms Baron Von Wardrobe.','“Even Nana\'s woolly ones?” you ask.','“ESPECIALLY those.” Whiskers spots a suspiciously familiar sock on the top shelf.'],
 slime_king:['“HALT!” says King Jellybelly. “Bow before the ruler of the Sticky Kingdom!”','“It is a jam jar,” you say.','“It is a KINGDOM jar.” Behind him, a small slime called Kevin nods very seriously.'],
 spider_queen:['“Do you know how long it took me to make those curtains?” asks Queen Silka.','“They are very pretty,” you say.','“Thank you. I shall attack you slightly less enthusiastically.”'],
@@ -405,8 +416,13 @@ Object.assign(TIP,{soap:'Soap is slippery: step on it and you slide to the far s
 chute:'The two laundry chutes are joined: step into one and you come out of the other. Monsters knocked into one go too.',
 belt:'Conveyor belts carry whoever stands still on them one tile every turn, the way the arrows point. Walking across is fine. Monsters ride too, even into the hot trays.',
 toy:'Walk into a toy block to push it. It fills lava or water, bonks a monster for 3, and topples over if it cannot move.',
-owl:'Mrs. Hoot, the librarian, lives here. Walk into her to talk. Her overdue book is lying somewhere on this floor.',
-agatha:'Great-Grandma Agatha lives here. Walk into her to talk. She would like a little more light.',
+owl:'Mrs. Hoot, the librarian, lives here. Walk into her to talk. Her overdue book is lying somewhere on this floor. Bring it back and she will hush all the other books.',
+agatha:'Great-Grandma Agatha lives here. Walk into her to talk. She would like a little more light. She also knits for the spiders, and they listen to her.',
+alarm_clock:'The number over an alarm clock is a countdown. When it rings, all the other monsters hurry. Any hit makes it start again from 5.',
+sheep:'A sheep does no damage, but it counts. At three you fall asleep and lose a turn. Defeat a sheep and the counting starts again.',
+cupcake:'A small shield over a monster means the cupcake union protects it: every hit does 1 less. Knock them apart with Catnip, or defeat the cupcake first.',
+armored_spider:'The sweater takes 2 off every hit. Wool burns: one Flame and it is gone.',
+flying_book:'A flying book bites once and then keeps away for 2 turns. Paper burns: Flame does 1 more to books.',
 hedgehog:'Hedgehogs curl up every other turn, and then nothing hurts them. Hit them when they uncurl. Catnip still knocks them back.',
 goldmouse:'Golden mice never fight. They run, and they go home after 10 turns. Whiskers loves chasing them.'});
 Object.assign(TIP,{t_move:'Walk with the arrow keys or WASD; on a phone, tap the board next to the Little Witch. Walk into a monster to hit it with your broom.',
@@ -490,6 +506,7 @@ function draw(now=performance.now()){
     const vt=aim==='swap'&&tradeTarget(G);if(vt){ln(G.p,vt);ring(G.p,'#ff5470');ring(vt,'#ff5470')}
     else if(aim==='swap'&&!G.cat.away){ln(G.p,G.cat);ring(G.p,'#ffd27a');ring(G.cat,'#ffd27a')}
     if(aim==='item'&&(G.active==='letter'||G.active==='turnip')){const v=victim(G);if(v){ln(G.p,v);ring(v,'#ffd27a')}}
+    if(aim==='item'&&G.active==='duster')dusty(G).forEach(v=>ring(v,'#ffb0e0'));
     if(aim==='item'&&G.active==='globe')targets(G,G.p,9).forEach(v=>ring(v,'#9fe3ff'));
     if(aim==='nip'){const q=nipSpot(G);if(q){if(!G.cat.away)ln(G.cat,q.e);ring(q.e,'#ffd27a');if(!FOES[q.e.k].boss){const n={x:q.e.x+q.dx*(q.into?1.4:1),y:q.e.y+q.dy*(q.into?1.4:1)};g.save();g.translate(n.x*S+32,n.y*S+32);g.rotate(Math.atan2(q.dy,q.dx));g.fillStyle=q.into?'#ff7a3c':'#ffd27a';g.strokeStyle='#1a1024';g.lineWidth=4;g.beginPath();g.moveTo(20,0);g.lineTo(-8,-18);g.lineTo(-8,18);g.closePath();g.stroke();g.fill();g.restore()}}}}
   for(const o of G.items){const y=o.y+(calm?0:Math.sin(now/300+o.x)*.03),big=o.k==='trinket'||/page|diary|book/.test(o.k);
@@ -513,10 +530,16 @@ function draw(now=performance.now()){
       else if(e.plan!=='follow')spr(e.plan==='hunt'?'sword':'shield',x+.28,y-.42,{s:.8});
       if(e.fed)spr('fish',x-.3,y-.45,{s:.7})}
     else if(e.down)spr('skeleton_bones',x,y);
-    else if(e.asleep){spr('mimic_book',x,y,{s:.8});if(G.passive==='glasses')spr('skull',x+.3,y-.45,{s:.8})}
-    else{const n=frame(e);spr(n,x,y,{...br,flip:e.k==='mirror_witch'?G.p.x>e.x:G.p.x<e.x,s:e.k==='dust_puff'?.7:e.k==='mother_fluff'?1.1-.1*(e.ph||1):1,img:e.k==='mirror_witch'?tint('mirror','elis_walk',(h,s,l)=>[205,.45,Math.min(.92,l*.6+.4)]):e.k==='gold_mouse'?tint('goldm','mouse',(h,s,l)=>[46,.95,Math.min(.92,l*1.1+.12)]):null});
+    else if(e.asleep){spr('mimic_book_shut',x,y,{s:.9});if(G.passive==='glasses')spr('skull',x+.3,y-.45,{s:.8})}
+    else{const n=frame(e);spr(n,x,y,{...br,flip:e.k==='mirror_witch'?G.p.x>e.x:G.p.x<e.x,s:e.k==='mother_fluff'?1.1-.1*(e.ph||1):1,img:e.k==='mirror_witch'?tint('mirror','elis_walk',(h,s,l)=>[205,.45,Math.min(.92,l*.6+.4)]):e.k==='gold_mouse'?tint('goldm','mouse',(h,s,l)=>[46,.95,Math.min(.92,l*1.1+.12)]):null});
       if(e.k==='gold_mouse'){spr('sparkle',x+.3+(calm?0:.05*Math.sin(now/150)),y-.4,{s:.55,a:.8});g.fillStyle='#ffd76a';g.font='600 18px "Pixelify Sans",monospace';g.fillText(10-(e.run||0)+'',x*S+4,y*S+10)}
       if(e.shy&&e.k==='towel_ghost'){g.fillStyle='#ffd1e0';g.font='600 18px "Pixelify Sans",monospace';g.fillText(L.eep,x*S+38,y*S+10)}
+      // the alarm clock's countdown, what the sheep have counted so far, the cupcake union's shield and monsters in a hurry
+      const note=(t,c)=>{g.font='600 22px "Pixelify Sans",monospace';g.textAlign='center';g.lineWidth=5;g.strokeStyle='#1a1024';g.strokeText(t,x*S+32,y*S-2);g.fillStyle=c;g.fillText(t,x*S+32,y*S-2);g.textAlign='left'};
+      if(e.k==='alarm_clock'&&!e.ally&&!e.stun)note((e.ring||5)+'',(e.ring||5)<3?'#ff8d7a':'#ffe9a8');
+      if(e.k==='sheep'&&!e.ally&&!e.stun&&G.sheep)note(G.sheep+'/3',G.sheep>1?'#ff8d7a':'#ffe9a8');
+      if(e.hurry&&!e.stun&&!FOES[e.k].still)note('» »','#ffb75e');
+      if(union(G,e))spr('shield',x+.3,y-.4,{s:.6});
       if(e.loot){spr('gold_coins',x+.3,y-.5,{s:.6});g.fillStyle='#ffd76a';g.font='600 18px "Pixelify Sans",monospace';g.fillText(6-(e.run||0)+'',x*S+4,y*S+10)}
       if(e.ally)spr('heart',x,y-.75+(calm?0:.05*Math.sin(now/200)),{s:1});
       if(e.burn)spr('purple_flame',x+(calm?0:Math.sin(now/90)*.04),y-.3,{s:1.1,a:.9,img:look.fire()});
@@ -547,12 +570,13 @@ const frame=e=>{const k=sk(e.k);if(e.k==='pot_crab')return e.flip?'pot_crab_act'
   if(e.k==='lady_grey')return e.call?'lady_grey_cups':e.act?'lady_grey_act':e.rage?'lady_grey_angry':k;
   // Lady Looking Glass: admiring herself, throwing shards, swapping you, attacking, shielding, being mended; blue while a wisp lives, cracked when nearly beaten
   if(e.k==='looking_glass'){const t=G.turn;return e.vain===t?k+'_vain':e.mv==='shatter'?k+'_shatter':e.swap===t?k+'_swap':e.act?k+'_act':e.shield>=t?k+'_shield':e.healed===t?k+'_green':G.foes.some(o=>o.k==='will_o_wisp'&&!o.ally)?k+'_blue':e.hp<=e.max/4?k+'_cracked':e.hp<=e.max/2?k+'_angry':k}
-  if(e.k==='heal_wisp')return e.act?k+'_act':e.stun?k+'_hurt':e.hp<e.max?k+'_sad':k;
+  if(e.k==='armored_spider'&&e.bare)return k+'_bare';
+  if(e.k==='will_o_wisp'||e.k==='heal_wisp')return e.act?k+'_act':e.stun?k+'_hurt':e.k==='heal_wisp'&&e.hp<e.max?k+'_sad':k;
   if(e.k==='sock_serpent')return e.knot?k+'_tangle':e.stun?k+'_dizzy':e.act?k+'_act':k;
   // the Baron shows what he is about to do; surprised when a new phase starts, cross in the last one
   if(e.k==='baron')return e.mv?k+'_'+(e.mv==='socks'?'socks':e.mv):e.phat===G.turn?k+'_surprised':e.ph===3?k+'_angry':k;
   if(e.k==='mother_fluff'&&e.call)return 'mother_fluff_split';if(e.k==='flying_book'&&e.stun)return 'flying_book_act';if(e.k==='snapdragon'&&F.snapdragon_act)return Math.abs(G.p.x-e.x)+Math.abs(G.p.y-e.y)<=2?'snapdragon_act':k; // jaws open as a warning one step before it can bite
-  return (e.act||e.shy||e.loot||e.curl)&&F[k+'_act']?k+'_act':k};
+  return (e.act||e.shy||e.loot||e.curl||e.k==='sheep'&&e.rest)&&F[k+'_act']?k+'_act':k};
 let leap=0;
 const x0=(o,now)=>o.lit&&!calm?o.x+.03*Math.sin(now/25):o.x;
 const loop=n=>{draw(n);requestAnimationFrame(loop)};
@@ -676,7 +700,7 @@ const how=()=>{const li=(n,t)=>`<div>${ic(n,40)}<span>${t}</span></div>`;return 
 ${L.more.map(([h,f])=>`<details><summary>${h}</summary>${f(li)}</details>`).join('')}
 </div><div class="row">${btn('calm',calm?L.motionOn:L.motionOff,'')}</div>${btn('close',G&&G.state==='play'?L.backGame:L.gotIt)}`};
 const EV={merchant:['Pim, travelling merchant','“Location, location, location,” says Pim, sitting on the stairs of a magic cellar. “No competition down here. No customers either, but still.” You pay with the same coins as for upgrades in the kitchen.'],wizard:['Bartholomew the Mostly Wise','“Ah! I was just tidying.” He is not tidying. He has fallen asleep on a pile of magic things. “Take one. One! I am a generous man, not a shop.”'],ghost:['Gerald, a ghost','“Boo,” says Gerald. “Sorry. Habit. I used to rent the room upstairs. Your Nana still owes me a jar of plum.” He would like to help. His help is a little chilly.'],raven:['Ms. Quill, a raven','She looks you up and down and writes something in a tiny notebook. You have a feeling it is a mark out of ten.'],
-knight:['A lost knight','A very small knight in very large armour, holding a map upside down. “Fear not, young witch! I know exactly where we are.” He does not.'],
+knight:['A lost knight','A very small knight in very large armour, holding a map upside down. “Fear not, young witch! I know exactly where we are.” He does not. A tin opener hangs on his belt, for getting out of the armour.'],
 bard:['Rosie the Bard','A cheerful woman in a green feathered hat tunes her lute. “I write songs about the bosses down here. They hate it. Want one?”'],
 fortune:['Madame Opaline','An old lady in a purple shawl peers into a crystal ball. “I see... a cat. A black cat. He is behind you.” He is.'],
 smith:['Bjorn the Blacksmith','A big bearded man in a leather apron. He has a hammer in one hand and knitting needles in the other. “Broom work or knitting. I am good at both.”'],
@@ -692,7 +716,7 @@ ballad:()=>['bard','A sad ballad about the next boss','She goes ahead and sings 
 gamble:o=>['fortune_act','Pay for a fortune',o.done?(o.got==='skill'?`The ball shows you a spell: you learn <b>${BN[o.s2][1]}</b>.`:GOT[o.got]):'A potion, a fish, 15 coins or a new skill. Nobody knows which, least of all Madame Opaline.'],
 sharpen:()=>['smith_act','Sharpen your broom','+1 broom damage until this attempt ends. “Bristles of steel. Well, of bristles. But sharp.”'],
 study:o=>['tortoise',`Study together: learn ${BN[o.s[0]][1]}`,`${tag(o.s[0])}${btext(o.s[0])}. It takes so long that Whiskers sleeps through the first 6 turns of the next floor.`],
-nap:()=>['tortoise_act','Have a little nap with him','Recover all your health. Whiskers joins in: your bond grows by 2.']};
+nap:()=>['tortoise_act','Have a little nap with him','You wake up stronger: 2 more health until this attempt ends. Whiskers joins in: your bond grows by 2.']};
 const no=o=>L.no(o);
 const event=()=>{const k=G.event.k;return `${cast([[SPN[k],4],['cat_walk',3]])}<h2>${EV[k][0]}</h2><p>${EV[k][1]}</p><p class="soft">${L.eventStats(G.hp,G.max,G.pot,meta.coins)}</p><div class="cards">${G.event.o.map((o,i)=>{const [a,b,c]=OPT[o.a](o),ok=canTake(G,o);return `<button data-a="event" data-k="${i}" class="${ok?'':'no'}">${BN[a]?bic(a,44):ic(a,44)}<span><b>${i+1}. ${b}</b>${c}</span><u>${!ok?no(o):o.c?ic('cat_token',22)+o.c:''}</u></button>`}).join('')}</div>${btn('leave',k==='merchant'||G.event.o.some(o=>o.done)?L.goStairs:L.noThanks)}`};
 const boon=()=>`<h2>${L.chooseSkill}</h2><p class="soft">${L.chooseInfo}</p><div class="cards">${R.map((k,i)=>`<button data-a="boon" data-k="${k}" class="${kind(k)}">${bic(k,48)}<span>${tag(k)}<b>${i+1}. ${BN[k][1]}</b>${btext(k)}.</span></button>`).join('')}</div>`;
@@ -747,12 +771,12 @@ let chatIn=7, quiet=0;
 function record(){
   const l=G.log.map(([k,o])=>SAY[k](o)),now=performance.now();if(l.length)hist.unshift(l);hist.length=Math.min(hist.length,6);
   if(G.log.some(([k])=>k==='dogvisit'||k==='dogthanks'))setTimeout(()=>beep('dog'),140);
-  const row={p:0,c:0};G.log.forEach(([k])=>{const q=POP[k];if(q){const o=q[1]==='c'?G.cat:G.p;fx.push({x:o.x,y:o.y-.5-.5*row[q[1]]++,n:q[0],s:now,d:1300})}});
+  const row={p:0,c:0};G.log.forEach(([k])=>{const q=k==='sheep'?[G.sheep||3,'p']:POP[k];if(q){const o=q[1]==='c'?G.cat:G.p;fx.push({x:o.x,y:o.y-.5-.5*row[q[1]]++,n:q[0]+'',s:now,d:1300})}});
   quiet=!l.length;if(tip&&--tip.n<=0)tip=null;
   if(G.state==='play'&&--chatIn<=0&&!l.length){const a=G.hp<=G.max*.35&&Math.random()<.7?LOWCHAT:CHAT;hist.unshift([`<span class="chat">${a[Math.floor(Math.random()*a.length)]}</span>`]);quiet=0;chatIn=9+Math.floor(Math.random()*9)}
   tut(); // the first descent's basics come before everything else
   const on=k=>G.haz.some(l=>l.includes(k))?k:'';
-  const k=[...G.log.map(e=>e[0]),...(tip?[]:[G.bombs.length?'bomb':'',(G.boxes||[]).length&&roomOf(G).rule!=='dark'?'box':'',on('lava'),on('water'),on('jam'),on('soap'),on('chute'),G.haz.some(l=>l.some(z=>typeof z==='string'&&z.startsWith('belt')))?'belt':'',(G.toys||[]).length?'toy':'',G.npc?G.npc.k:'',G.foes.some(e=>e.k==='hedgehog')?'hedgehog':'',G.foes.some(e=>FOES[e.k].fly)?'fly':'',G.foes.some(e=>e.k==='looking_glass')?'glass':'']),G.cat.away?'':G.cat.plan].find(k=>TIP[k]&&!meta.tips[k]);if(k&&!(tip&&tip.k.startsWith('t_'))){meta.tips[k]=1;tip={k,n:6}}
+  const k=[...G.log.map(e=>e[0]),...(tip?[]:[G.bombs.length?'bomb':'',(G.boxes||[]).length&&roomOf(G).rule!=='dark'?'box':'',on('lava'),on('water'),on('jam'),on('soap'),on('chute'),G.haz.some(l=>l.some(z=>typeof z==='string'&&z.startsWith('belt')))?'belt':'',(G.toys||[]).length?'toy':'',G.npc?G.npc.k:'',G.foes.some(e=>e.k==='hedgehog')?'hedgehog':'',...['alarm_clock','sheep','cupcake','armored_spider','flying_book'].map(k=>G.foes.some(e=>e.k===k&&!e.ally)?k:''),G.foes.some(e=>FOES[e.k].fly)?'fly':'',G.foes.some(e=>e.k==='looking_glass')?'glass':'']),G.cat.away?'':G.cat.plan].find(k=>TIP[k]&&!meta.tips[k]);if(k&&!(tip&&tip.k.startsWith('t_'))){meta.tips[k]=1;tip={k,n:6}}
 }
 function go(a){
   if(screen||!G||G.state!=='play')return;
@@ -773,7 +797,7 @@ function after2(){
   const st=G.state;
   if(st==='find'){show(find);return}if(st==='diary'){show(pageFound);return}
   if(st==='boon'){if(!R.length){next();return}setTimeout(()=>show(boon),150)}
-  else setTimeout(()=>{if(st!=='dead')beep('win');show(st==='dead'?(G.daily?dailyEnd:hub):st==='memory'?memory:win)},700);
+  else setTimeout(()=>{if(G.state!==st)return;if(st!=='dead')beep('win');show(st==='dead'?(G.daily?dailyEnd:hub):st==='memory'?memory:win)},700);
 }
 const KEY={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0],1:'fire',2:'swap',3:'nip',4:'pot',5:'item',' ':'wait'};
 addEventListener('keydown',e=>{

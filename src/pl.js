@@ -12,22 +12,24 @@ const pn=k=>k==='bomb'?'bomba':PROPER.includes(k)?nm(k):nm(k).toLowerCase(), pN=
 const BASEG={Flame:'Płomienia',Swap:'Zamiany',Catnip:'Kocimiętki',Broom:'Miotły'};
 
 Object.assign(NAMES,{mouse:['Mysz','Słaba i płochliwa. Przyszła tu głównie po dżem.','mysz'],
-  green_slime:['Glut','Rusza się co drugą turę, ale ciągle rośnie. Bez urazy. Bez żadnych uczuć.','gluta'],
+  green_slime:['Glut','Rusza się co drugą turę, ale ciągle rośnie, więc nie czekaj. Dżem go nie zatrzyma. Bez urazy. Bez żadnych uczuć.','gluta'],
   small_bat:['Nietoperz','Lata, jak mu się podoba. Nawet on sam jest zaskoczony.','nietoperza'],
   red_spider:['Pająk','Jego ugryzienie oplata cię siecią i tracisz turę. On myśli, że to przytulanie.','pająka'],
   green_mushroom:['Grzyb','Nie chodzi. Co kilka tur kicha zarodnikami na czerwone pola.','grzyba'],
-  giant_rat:['Olbrzymi szczur','Silny. Wąsik się go boi i wolałby, żebyś o tym nie wspominała.','olbrzymiego szczura'],
   skeleton:['Szkielet','Raz wstaje po upadku. Wejdź na kości, żeby je rozrzucić.','szkielet'],
-  mimic_book:['Głodna książka','Wygląda jak zwykła książka, dopóki nie podejdziesz. Przeczytała już wielu ludzi.','głodną książkę'],
-  will_o_wisp:['Błędny ognik','Strzela po linii prostej. Zejdź z czerwonych pól.','błędnego ognika'],
-  armored_spider:['Pancerny pająk','Pancerz zmniejsza każdy cios o 1. Zrobił go sobie na drutach.','pancernego pająka'],
-  grumpy_jam:['Zrzędliwy Dżem','Chlapie lepkim dżemem na czerwone pola wokół siebie. Jest zły, odkąd ktoś nakleił mu etykietę „truskawkowy”.','Zrzędliwy Dżem'],
+  mimic_book:['Głodna książka','Wygląda jak zwykła książka, dopóki nie podejdziesz. Papier się pali: Płomień zadaje o 1 więcej. Przeczytała już wielu ludzi.','głodną książkę'],
+  will_o_wisp:['Błędny ognik','Rzuca ogniem po linii prostej: zejdź z czerwonych pól. Sam jest z ognia, więc Płomień zadaje o 1 mniej. Lepsza jest miotła albo Wąsik.','błędnego ognika'],
+  armored_spider:['Pancerny pająk','Sweter zrobiła mu na drutach prababcia Agata. Odejmuje 2 od każdego ciosu. Płomień go spala.','pancernego pająka'],
+  grumpy_jam:['Zrzędliwy Dżem','Chlapie lepkim dżemem na czerwone pola wokół siebie, a sam nigdy nie grzęźnie. Jest zły, odkąd ktoś nakleił mu etykietę „truskawkowy”.','Zrzędliwy Dżem'],
   sock_goblin:['Skarpetkowy Goblin','Nikogo nie bije. Kradnie monety i ucieka. Złap go w ciągu 6 tur, żeby je odzyskać.','Skarpetkowego Goblina'],
-  dust_bunny:['Kłębek Kurzu','Gdy oberwie, rozpada się na dwa małe, zdziwione kłębuszki.','Kłębek Kurzu'],
-  dust_puff:['Mały kłębuszek','Pół kłębka kurzu. Dwa razy bardziej zdziwiony.','mały kłębuszek'],
+  dust_bunny:['Kłębek Kurzu','Jedno z wielu dzieci Matki Kłębuszki. Gdy oberwie, rozpada się na dwa małe, chyba że masz miotełkę z piór.','Kłębek Kurzu'],
+  dust_puff:['Mały kłębuszek','Pół Kłębka Kurzu. Dwa razy bardziej zdziwiony. Wystarczy jeden cios.','mały kłębuszek'],
+  alarm_clock:['Budzik','Odlicza od 5 i dzwoni: wtedy wszystkie inne potwory spieszą się przez 3 tury, a kto spał, ten wstaje. Uderz go, żeby włączyć drzemkę.','budzik'],
+  sheep:['Licząca owca','Nie rani. Przeskakuje nad tobą i liczy: przy trzech zasypiasz i tracisz turę. Wąsik zasypia przy jednej. Pokonaj owcę, a liczenie zacznie się od nowa.','liczącą owcę'],
+  cupcake:['Babeczka ze związku','Przewodzi związkowi babeczek. Potwory obok niej dostają o 1 mniej z każdego ciosu. Rozdziel ich albo najpierw pokonaj ją. Zostawia przekąskę.','babeczkę ze związku'],
   towel_ghost:['Ręcznikowy Duch','Nieśmiały. Po ciosie chowa twarz na 2 tury i się wycofuje.','Ręcznikowego Ducha'],
   angry_teapot:['Wściekły Czajniczek','Nie chodzi. Dmucha parą po linii prostej, na czerwone pola. Wiecznie obrażony.','Wściekły Czajniczek'],
-  pot_crab:['Krab w Garnku','Garnek zatrzymuje po 2 obrażenia z dwóch pierwszych ciosów. Odrzuć go Kocimiętką albo bombą, żeby go przewrócić: utknie na 3 tury i będzie dostawał o 2 więcej.','Kraba w Garnku'],
+  pot_crab:['Krab w Garnku','Garnek zatrzymuje po 2 obrażenia z dwóch pierwszych ciosów. Odrzuć go Kocimiętką albo bombą, żeby go przewrócić: utknie na 3 tury i będzie dostawał o 2 więcej. Otwieracz do konserw też działa.','Kraba w Garnku'],
   snapdragon:['Lwia Paszcza','Jedna z roślin Nany. Nie chodzi, ale gryzie wszystko, co stanie obok, koty też.','Lwią Paszczę'],
   mirror_witch:['Lustrzana Wiedźma','Głupiutkie odbicie. Powtarza każdy twój krok, tylko z lewa na prawo.','Lustrzaną Wiedźmę'],
   kevin:['Kevin','Mały glut w muszce. Wszystkie nazywają się Kevin.','Kevina'],
@@ -36,20 +38,18 @@ Object.assign(NAMES,{mouse:['Mysz','Słaba i płochliwa. Przyszła tu głównie 
   skeleton_king:['Król Kościotrzask','Twierdzi, że wszystko, co zginęło w tym domu, należy do niego. Szarżuje po czerwonej linii, a ranny wzywa dwa szkielety. Nosi kapcie Nany.','Króla Kościotrzaska'],
   patchwork:['Profesor Łatka','Olbrzymi pluszowy miś zszyty z nieudanych eksperymentów. W trakcie walki dwa razy zmienia sztuczki.','Profesora Łatkę'],
   grimble:['Grymas','Władca Psot. Znika i pojawia się gdzie indziej, pali czerwone pola i pożycza sztuczkę od każdego bossa, którego spotkałaś po drodze.','Grymasa'],
-  mother_fluff:['Matka Kłębuszka','Najstarszy kłąb kurzu spod wielkiego łóżka, z kokardą. Kicha kurzem na czerwone pola. Gdy oberwie, odpadają od niej dwa kłaczki, a ona robi się mniejsza.','Matkę Kłębuszkę'],
-  fluffball:['Kłaczek','Kawałek Matki Kłębuszki. Rozpada się na dwa małe kłaczki.','kłaczka'],
-  fluffling:['Mały kłaczek','Najmniejszy pyłek, jaki istnieje. Wciąż jest o to obrażony.','małego kłaczka'],
+  mother_fluff:['Matka Kłębuszka','Najstarszy kłąb kurzu spod wielkiego łóżka, z kokardą. Kicha kurzem na czerwone pola. Gdy oberwie, zeskakują z niej dwa Kłębki Kurzu, a ona robi się mniejsza.','Matkę Kłębuszkę'],
   lady_grey:['Lady Earl Grey','Bardzo dystyngowany porcelanowy imbryk. Leje gorącą herbatę w czterech prostych liniach, w połowie pusta woła dwie filiżanki, a gdy padnie jej rycerz, leje częściej.','Lady Earl Grey'],
   sir_kettle:['Sir Czajnik','Wierny rycerz Lady Earl Grey. Tarcza z pokrywki odejmuje 2 od każdego ciosu. Szarżuje po czerwonej linii, a potem przez 2 tury łapie oddech: nie ma wtedy tarczy, a każdy cios zadaje mu o 2 więcej.','Sira Czajnika'],
   teacup:['Filiżanka','Jedna z filiżanek Lady Earl Grey. Mała, niegrzeczna i wyszczerbiona.','filiżankę'],
   looking_glass:['Pani Zwierciadło','Bardzo próżne lustro. Bije o 1 mocniej, póki żyje jakiś błędny ognik, a jej lustrzana tarcza zmniejsza o połowę obrażenia od czarów. Zrzuca magiczne odłamki na czerwone pola, zamienia cię miejscami z Wąsikiem, a czasem zapomina o walce i podziwia samą siebie.','Panią Zwierciadło'],
-  heal_wisp:['Leczący ognik','Mały zielony błędny ognik. Nigdy nie atakuje: co trzecią turę leczy najbardziej poobijanego potwora w pobliżu, przede wszystkim i najmocniej Panią Zwierciadło.','leczącego ognika'],
+  heal_wisp:['Leczący ognik','Zielony kuzyn błędnego ognika. Nigdy nie atakuje: co trzecią turę leczy najbardziej poobijanego potwora w pobliżu, więc pokonaj go najpierw. Płomień zadaje o 1 mniej.','leczącego ognika'],
   sock_serpent:['Skarpetkowy wąż','Uszyty z niesparowanych skarpet. Gryzie z odległości dwóch pól w linii prostej. Cios za 3 lub więcej zawiązuje go na supeł na jedną turę.','skarpetkowego węża'],
   baron:['Baron Szafiński','Wielka stara szafa z monoklem, która trzyma u siebie każdą zaginioną skarpetkę. Rzuca skarpetkami po skosach i wieszakami w linii prostej, wzywa skarpetkowe gobliny i skarpetkowe węże (nigdy więcej niż 3), a jego szuflada przyszpila cię jak sieć. Poniżej 40% zdrowia wylatuje z niego całe pranie naraz.','Barona Szafińskiego'],
   storm_cloud:['Burzowa chmurka','Naburmuszona chmurka. Zaznacza pole, na którym stoisz, a w następnej turze uderza w nie piorun. Lata nad lawą i wodą.','burzową chmurkę'],
-  flying_book:['Latająca książka','Książka, której znudziła się półka. Fruwa tu i tam, także nad lawą i wodą, więc Kocimiętka jej nie utopi.','latającą książkę'],
+  flying_book:['Latająca książka','Ta sama książka, tylko z ambicjami. Nadlatuje, gryzie raz i na 2 tury odfruwa, także nad lawę i wodę. Papier się pali: Płomień zadaje o 1 więcej.','latającą książkę'],
   storm:['Piorun','Pogoda z butelki, wypuszczona z butelki.','piorun']});
-Object.assign(SRC,{broom:'Twoja miotła',fire:'Płomień',cat:'Wąsik',trade:'Podstępna zamiana',burn:'Ogień',thorns:'Twoja ciernista sukienka',bomb:'Wybuch',ally:'Twój nowy przyjaciel',storm:'Piorun'});
+Object.assign(SRC,{broom:'Twoja miotła',fire:'Płomień',cat:'Wąsik',trade:'Podstępna zamiana',burn:'Ogień',thorns:'Twoja ciernista sukienka',bomb:'Wybuch',ally:'Twój nowy przyjaciel',storm:'Piorun',duster:'Miotełka z piór'});
 
 Object.assign(SAY,{stun:k=>`${pN(k)} widzi gwiazdki: 2 tury ogłuszenia.`,rage:n=>`Bojowa miotła: twoja miotła bije teraz o ${n} mocniej.`,spread:k=>`Ogień przeskakuje na ${pa(k)}.`,
 shield:()=>'Magiczna tarcza przyjmuje cios. Zero obrażeń.',guard:()=>'Otacza cię magiczna tarcza. Zatrzyma następny cios.',ignite:k=>`${pN(k)} płonie i wcale się z tego nie cieszy.`,
@@ -57,7 +57,7 @@ trade:k=>`Okrutna zamiana: ty i ${pn(k)} zamieniacie się miejscami.`,loyal:n=>`
 melt:([k,c])=>`${pN(k)} wpada do lawy. Bul. Dostajesz ${pl(c,'coin')}.`,soak:k=>`${pN(k)} ląduje w wodzie: 2 tury ogłuszenia.`,douse:()=>'Woda gasi magiczny ogień. Nic ci nie jest, a do tego jesteś bardzo czysta.',
 fuse:()=>'Bomba się pali! Wybuchnie po twoim następnym ruchu. Zejdź z czerwonych pól!',boom:()=>'Bomba wybucha!',kickbomb:()=>'Odbijasz bombę miotłą. W poradniku dla wiedźm tego nie było.',
 fizzle:()=>'Bomba ląduje w wodzie i gaśnie, zawstydzona.',purr:()=>'Wąsik mruczy przez sen i leczy cię o 1.',loot:n=>`Wąsik przyniósł ci ${pl(n,'coin')}. Nie pytaj skąd.`,lootpot:()=>'Wąsik ukradł dla ciebie jeszcze eliksir.',
-hit:o=>`${SRC[o.src]} trafia ${pa(o.k)} za <b>${o.n}</b>`+(o.armour?o.k==='sir_kettle'?` (tarcza z pokrywki zatrzymała ${o.armour})`:o.k==='looking_glass'?` (lustrzana tarcza odbiła ${o.armour})`:` (pancerz zatrzymał ${o.armour})`:'')+(o.extra?` (+${o.extra}: nie może się bronić)`:'')+(o.left?`, zostało ${o.left} zdrowia.`:'.'),kill:([k,c])=>`${pN(k)}: koniec walki.`+(c?` Dostajesz ${pl(c,'coin')}.`:''),
+hit:o=>`${SRC[o.src]} trafia ${pa(o.k)} za <b>${o.n}</b>`+(o.armour?o.k==='sir_kettle'?` (tarcza z pokrywki zatrzymała ${o.armour})`:o.k==='looking_glass'?` (lustrzana tarcza odbiła ${o.armour})`:o.by==='wisp'?' (ogień prawie nie rusza ognika)':o.by==='union'?` (związek babeczek wziął na siebie ${o.armour})`:` (${o.by==='sweater'?'sweter':'garnek'} zatrzymał ${o.armour})`:'')+(o.extra?o.by==='paper'?` (+${o.extra}: papier dobrze się pali)`:` (+${o.extra}: nie może się bronić)`:'')+(o.left?`, zostało ${o.left} zdrowia.`:'.'),kill:([k,c])=>`${pN(k)}: koniec walki.`+(c?` Dostajesz ${pl(c,'coin')}.`:''),
 bones:()=>'Szkielet się rozsypuje, ale za 4 tury znowu wstanie. Wejdź na kości, żeby go powstrzymać.',ward:()=>'Amulet całkiem zatrzymuje cios.',ouch:([k,n])=>`${pN(k)} trafia cię za <b>${n}</b>.`,
 spell:([k,n])=>`Stoisz na czerwonym polu: ${pn(k)} trafia cię za <b>${n}</b>.`,aim:([k,n])=>`${pN(k)} celuje. W następnej turze czerwone pola dostaną za ${n}. Zejdź z nich!`,
 bonecat:()=>'Wąsik kradnie kość. Ten szkielet już nie wstanie.',bonekick:()=>'Rozrzucasz kości. Ten szkielet już nie wstanie.',locked:()=>'Schody są zamknięte. Pokonaj bossa, żeby je otworzyć.',
@@ -83,7 +83,15 @@ snack:r=>({mushrooms:'Zjadasz świecącego grzyba. Leczy 2. Mrowią cię uszy.',
 cats:()=>'Wszędzie koty, wszystkie bardzo zajęte. Wąsik z przyczyn prawnych odmawia komentarza. Wasza więź rośnie o 5.',lull:()=>'Ballada bardki dotarła do bossa pierwsza. Wciąż pociąga nosem: 3 tury ogłuszenia.',
 storm:()=>'W butelce grzmi. W następnej turze piorun uderzy w czerwone pola, w potwory też.',tick:()=>'Wszystkie zegary biją naraz. Każdy potwór zamiera na turę, a twoje zaklęcia trochę się ładują.',
 raise:()=>'Król Kościotrzask klaszcze dwa razy. Wstają dwa szkielety, żeby mu pomóc.',
-fluffsplit:()=>'Matka Kłębuszka otrzepuje się. Wypadają z niej dwa kłaczki, a ona robi się odrobinę mniejsza.',fluffs:()=>'Kłaczek rozpada się na dwa małe kłaczki.',
+fluffsplit:()=>'Matka Kłębuszka otrzepuje się. Wypadają z niej dwa Kłębki Kurzu, jej dzieci, a ona robi się odrobinę mniejsza.',
+sweater:f=>f?'Sweter pająka idzie z dymem. Teraz liczy się każdy cios.':'Ciach! Otwieracz trafia na właściwą nitkę i sweter pająka się pruje. Teraz liczy się każdy cios.',
+snooze:()=>'Wciskasz drzemkę. Budzik znowu liczy od 5.',
+ring:()=>'DRRRYŃ! Wszyscy wstali i wszystkim się spieszy: przez 3 tury potwory robią po dwa kroki.',
+sheep:n=>['','„Raz” – mówi owca i przeskakuje nad tobą.','„Dwa” – mówi owca. Ziewasz. Jeszcze jedna i zaśniesz!','„Trzy”. Oczy same ci się zamykają...'][n],
+nod:()=>'Zasypiasz i tracisz turę. To był bardzo ładny sen.',awake:()=>'Jedna owca mniej. Liczenie zaczyna się od początku.',
+sheepcat:()=>'Owca przeskakuje nad Wąsikiem. Kot śpi, zanim ona wyląduje.',herd:()=>'Daffinek szczeka raz. Owce ustawiają się w rządku i zapominają, ile naliczyły.',
+duster:n=>`Machasz miotełką z piór. ${n===1?'Jeden potwór odlatuje':`Odlatują potwory: ${n}`}.`,
+shh:()=>'„CIIICHO!” – mówi Pani Huhu. Wszystkie książki w pokoju od razu milkną.',knitfriends:()=>'Pancerne pająki poznają robótkę prababci: to wzór z ich swetrów! Przez 20 tur są po twojej stronie.',
 sneeze:([k,n])=>`${pN(k)} bierze wielki, łaskoczący wdech. W następnej turze kichnięcie pełne kurzu trafi czerwone pola za <b>${n}</b>.`,
 pour:([k,n])=>`${pN(k)} pochyla się do przodu. W następnej turze gorąca herbata chluśnie na czerwone pola za <b>${n}</b>.`,
 cups:()=>'„Filiżanki, do mnie!” Dwie filiżanki zeskakują ze stołu na pomoc Lady Earl Grey.',
@@ -109,7 +117,7 @@ kettleko:()=>'Sir Czajnik przewraca się z brzękiem. Jest teraz zwykłym czajni
 zap:([k,n])=>`${pN(k)} grzmi ci nad głową. W następnej turze piorun uderzy w czerwone pole za <b>${n}</b>. Zejdź z niego!`,patch2:()=>'Profesor Łatka odkręca sobie rękę i przykręca rękę do robienia zabawek. „Eksperyment drugi!”',
 patch3:()=>'Profesor Łatka montuje sobie sprężyny w stopach. Teraz będzie szarżował po czerwonych liniach.',toys:k=>k==='grimble'?'Grymas chichocze i zszywa Kłębek Kurzu.':'Profesor Łatka zszywa Kłębek Kurzu. Ten już ma swoje zdanie.'});
 const POPL={minilocked:'Zamknięte',mirrorswap:'Zamiana!',guard:'Tarcza!',shield:'Blok!',trade:'Zamiana!',rage:'+1 miotła',purr:'Mrr',douse:'Uff!',fire:'Płomień!',swap:'Zamiana!',nip:'Kocimiętka!',nap:'Drzemka',sulk:'Hmpf!',fish:'Odwaga!',web:'Sieć!',ward:'Blok!',catback:'Miau',potion:'+1 eliksir',locked:'Zamknięte',rewind:'Tik tak',cocoa:'Siorb',globe:'Brrr!',love:'Ojej',turnip:'Puf!',eat:'Chrup',page:'Nowa magia!',found:'Ooo!',sockweb:'Nic z tego',bell:'Dzyń',
-  steal:'Złodziej!',sockback:'+monety',potoff:'Brzdęk!',flip:'Fik!',shy:'Ojej!',candle:'Światło!',boxpop:'Bu!',boxfish:'Ryba!',storm:'Grzmot',tick:'Tik!',snack:'Mniam',cats:'Miau?'};
+  steal:'Złodziej!',sockback:'+monety',potoff:'Brzdęk!',flip:'Fik!',shy:'Ojej!',candle:'Światło!',boxpop:'Bu!',boxfish:'Ryba!',storm:'Grzmot',tick:'Tik!',snack:'Mniam',cats:'Miau?',snooze:'Drzemka!',ring:'DRRRYŃ!',nod:'Chrr',awake:'Pobudka!',sheepcat:'Chrr',herd:'Hau!',duster:'Fruu!',shh:'Ciii!',knitfriends:'Przyjaciele!',sweater:'Sprute!'};
 for(const k in POPL)if(POP[k])POP[k]=[POPL[k],POP[k][1]];
 Object.assign(ITEM,{gold_coins:'Monety. Zostają ci nawet po porażce.',wooden_chest:'Skrzynia pełna monet.',health_potion:'Eliksir. Trafia do twojej torby.',fish:'Ryba. Przejdź po niej, żeby nakarmić Wąsika: przez 15 tur będzie odważny.',turnip:'Rzepa. Kiedyś była kimś. Leczy 2.',charm_page:'Świecąca strona. Uczy losowego uroku.',hex_page:'Szepcząca strona. Uczy losowej klątwy.',diary:'Strona Rodzinnej Księgi. Zgubił ją Grymas.',snack:'Przekąska. Przejdź po niej, żeby odzyskać 2 zdrowia.'});
 const TPL={socks:['Wełniane skarpety Nany','Przez sieci pająków nie tracisz już tury','Gryzą. Nie do zatrzymania.'],
@@ -117,13 +125,16 @@ const TPL={socks:['Wełniane skarpety Nany','Przez sieci pająków nie tracisz j
   slippers:['Cieplutkie kapcie','Możesz przechodzić przez lawę','Testowane przez smoka. Smok zatrzymał sobie parę.'],
   bell:['Dzwoneczek','Wąsik nie ucieka już, gdy trafi go potwór','Nienawidzi go. Nie zdejmie go.'],
   cosy:['Czapka z ocieplacza na czajnik','Każde piętro zaczynasz z tarczą, która zatrzymuje jeden cios','Grzeje głowę i trzyma ją raczej na miejscu.'],
-  cheese:['Bardzo stary ser','Myszy i szczury zostawiają cię w spokoju, dopóki pierwsza ich nie uderzysz','Możliwe, że starszy niż Nana. Nikt nie ma odwagi zapytać.'],
+  cheese:['Bardzo stary ser','Myszy zostawiają cię w spokoju, dopóki pierwsza ich nie uderzysz, a złota mysz zapomina uciekać','Możliwe, że starszy niż Nana. Nikt nie ma odwagi zapytać.'],
   glasses:['Okulary do czytania','Płomień sięga 6 pól zamiast 4 i widzisz głodne książki','Przydają się też do drobnego druku.'],
+  opener:['Otwieracz do konserw Nany','Twoja miotła przebija się przez garnki, pokrywki i swetry, a z otwieranych słoików i skrzynek nic nie wyskakuje','Otwiera wszystko. Raz, przez przypadek, samochód sąsiadów.'],
+  mitts:['Rękawice kuchenne','Czerwone pola ranią cię o 1 mniej, ale zawsze co najmniej o 1','Dwie lewe. Nana mówi, że tak ma być.'],
   letter:['List miłosny','Najbliższy zwykły potwór w zasięgu 5 pól walczy po twojej stronie przez 12 tur','„Lubisz mnie? Zaznacz: tak albo tak.”'],
   watch:['Zegarek kieszonkowy','Cofa czas o 3 tury: zdrowie, potwory, wszystko','Zawsze jest za dziesięć podwieczorek.'],
   globe:['Śnieżna kula','Wszystkie potwory w zasięgu wzroku zamarzają na 3 tury, bossowie na 1','W środku jest jedna bardzo mała, bardzo zdezorientowana wioska.'],
   cocoa:['Niekończące się kakao','Leczy 4','Z piankami. To nie podlega negocjacjom.'],
-  turnip:['Różdżka rzepowa','Zamienia najbliższego zwykłego potwora w zasięgu 5 pól w rzepę. Zjedz ją, żeby odzyskać 2','Miała robić książąt.']};
+  turnip:['Różdżka rzepowa','Zamienia najbliższego zwykłego potwora w zasięgu 5 pól w rzepę. Zjedz ją, żeby odzyskać 2','Miała robić książąt.'],
+  duster:['Miotełka z piór','Odrzuca każdego potwora obok ciebie o dwa pola. Kłębki Kurzu po prostu znikają, a Matka Kłębuszka traci 5 zdrowia','Mama ją chwali. To niepokojące.']};
 for(const k in TPL)T[k]=[T[k][0],...TPL[k]];
 const RMPL={pantry:['Spiżarnia Nany','Półki ze słoikami dżemu, jak okiem sięgnąć. Niektóre słoiki się na ciebie gapią. Słoiki pękają, gdy w nie wejdziesz.'],
   socks:['Biuro Zaginionych Skarpet','Każda skarpeta, która zniknęła w praniu, ląduje tutaj, pod opieką Barona, wielkiej starej szafy. Jego gobliny i węże chowają się w koszach na pranie. Dwa zsypy na pranie łączą się pod podłogą.'],
@@ -131,14 +142,14 @@ const RMPL={pantry:['Spiżarnia Nany','Półki ze słoikami dżemu, jak okiem si
   mushrooms:['Grzybowa Szkółka Nany','Grzyby są tu wyższe od ciebie. Niektóre świecą, niektóre kichają. Świecące leczą.'],
   garden:['Głodny Ogród','Rośliny Nany nabrały apetytu. Coś w kącie właśnie beknęło. Mieszkają tu jeże: co drugą turę zwijają się w kulkę.'],
   bath:['Żabia Łaźnia','Stara łazienka pełna pary i rozlanego mydła. Żaby zostawiły kartkę: „Zaraz wracamy. Nie ruszać ręczników.” Mydło jest śliskie.'],
-  library:['Biblioteka Przetrzymanych Książek','Każda książka, której Nana zapomniała oddać, jest tutaj i wszystkie liczą dni. Pani Huhu, bibliotekarce, brakuje jednej z nich. Stosy książek da się rozbić.'],
-  clocks:['Szafa z Zegarami','Setki zepsutych zegarów, każdy tyka w innym tempie. Co szóstą turę się zgadzają i wszystko staje.'],
+  library:['Biblioteka Przetrzymanych Książek','Każda książka, której Nana zapomniała oddać, jest tutaj i wszystkie liczą dni. Pani Huhu, bibliotekarce, brakuje jednej z nich, a ona umiałaby uciszyć resztę. Stosy książek da się rozbić.'],
+  clocks:['Szafa z Zegarami','Setki zepsutych zegarów, każdy tyka w innym tempie. Co szóstą turę się zgadzają i wszystko staje. Budziki się nie zgadzają: uderz, żeby włączyć drzemkę.'],
   mirrors:['Sala Głupich Odbić','Wszędzie lustra. Jedno z odbić macha odrobinę za późno. Powtarza twoje kroki, z lewa na prawo.','Wszędzie lustra i każde z nich podziwia to samo złote lustro na końcu sali.'],
   lab:['Stare Laboratorium Mamy','Na drzwiach kartka: LABORATORIUM MAMY. NIE WCHODZIĆ. TO DO CIEBIE, MAMO. Pismo ma jakieś dziewięć lat.'],
-  bakery:['Niedokończona Piekarnia','Pachnie cudownie. Babeczki założyły związek zawodowy. Uważaj na gorące blachy: taśmy wiozą w ich stronę każdego, kto stoi w miejscu.'],
+  bakery:['Niedokończona Piekarnia','Pachnie cudownie. Babeczki założyły związek zawodowy. Kto stoi obok związkowca, dostaje słabiej. Uważaj na gorące blachy: taśmy wiozą w ich stronę każdego, kto stoi w miejscu.'],
   weather:['Szafka z Pogodą','Nana trzyma pogodę w butelkach na później. Ktoś powyjmował korki. Co czwartą turę piorun.'],
-  candles:['Jaskinia Tysiąca Świec','Jest bardzo ciemno. Każda świeca kryje rodzinne wspomnienie. Wejdź w świecę, żeby ją zapalić. Ktoś robi w ciemności na drutach.'],
-  moon:['Sypialnia Księżyca','Ćśś. Księżyc śpi tu, kiedy świeci słońce. Promienie księżyca na podłodze leczą.'],
+  candles:['Jaskinia Tysiąca Świec','Jest bardzo ciemno. Każda świeca kryje rodzinne wspomnienie. Wejdź w świecę, żeby ją zapalić. Ktoś robi w ciemności na drutach, a pająki to noszą.'],
+  moon:['Sypialnia Księżyca','Ćśś. Księżyc śpi tu, kiedy świeci słońce. Promienie księżyca na podłodze leczą. Owce mają dyżur: nie daj im doliczyć do trzech.'],
   cats:['Tajne Królestwo Kotów','Całe królestwo, o którym wiedzą tylko koty. Tabliczka: ZAKAZ PSÓW. ZAKAZ KĄPIELI. W PIĄTKI RYBA.'],
   sticky:['Lepkie Królestwo','Całe królestwo z dżemu. Tron się chwieje.'],
   silken:['Jedwabny Pałac','Zasłony, zasłony, zasłony. Wszystkie ręcznie robione. Prosimy wytrzeć nogi.'],
@@ -151,7 +162,7 @@ const RMPL={pantry:['Spiżarnia Nany','Półki ze słoikami dżemu, jak okiem si
 for(const k in RMPL)if(RM[k])Object.assign(RM[k],{n:RMPL[k][0],i:RMPL[k][1]},RMPL[k][2]?{mi:RMPL[k][2]}:{});
 put(CHAT,['Wąsik sprawdza cegłę. Cegła zdała.','Wąsik idzie przodem, jakby to wszystko był jego pomysł.','Wąsik kicha. Gdzieś w ciemności pająk mówi „na zdrowie”.','Wąsik zatrzymuje się, żeby umyć łapę. Tylko jedną.','Wąsik na ciebie patrzy. Wie, że rozmawiasz z miotłą.','Z dołu dobiega chichot. To Grymas. To na pewno Grymas.','Wąsik zrzuca kamyk z półki. Sprawiedliwości stało się zadość.','Pachnie tu dżemem śliwkowym. Zawsze pachniało.','Wąsik nie bierze odpowiedzialności za ostatnie wydarzenia.','Twoja miotła zostawia czysty pas na podłodze. Mama byłaby dumna. Mama nie może się o tym dowiedzieć.','Wąsik uznał, że to twój problem.','Na ścianie tabliczka: „Nie biegać. Nie przeklinać. Podwieczorek o czwartej.” To pismo Nany.','Wąsik odmawia komentarza bez obecności adwokata.','Znajdujesz spinkę do włosów w kolorach Mamy. Mama na pewno kiedyś tu była.','Obok przelatuje wyrwana kartka. Jest na niej „Grymas lubi:” i nic więcej. Niegrzecznie.','Wąsik dokonał redystrybucji dostępnych zasobów.']);
 put(LOWCHAT,['Wąsik liczy swoje życia, potem patrzy na twoje zdrowie. Marszczy brwi.','Wąsik siada ci na stopie. To albo miłość, albo aluzja do eliksirów.','Wąsik pragnie zauważyć, że na takie rzeczy jest eliksir.','Wąsik idzie trochę bliżej ciebie. Jeśli o tym wspomnisz, zaprzeczy.']);
-Object.assign(TIP,{glass:'Pani Zwierciadło bije o 1 mocniej, póki żyje jakiś błędny ognik, a zielony leczący ognik ją łata: najpierw złap ogniki. Lustrzana tarcza zmniejsza o połowę czary, ale miotła i Wąsik trafiają ją w pełni.',knot:'Uderz skarpetkowego węża za 3 lub więcej, a zawiąże się na supeł na jedną turę.',fly:'Burzowe chmurki i latające książki latają nad lawą i wodą. Kocimiętka ich tam nie utopi, ale miotła wciąż je dosięgnie.',kettletired:'Sir Czajnik łapie oddech. Przez 2 tury nie ma tarczy: uderz teraz!',fluffsplit:'Każdy kłaczek rozpada się na dwa małe kłaczki. Mają tylko 1 zdrowia: jeden cios miotłą na każdego.',lava:'Nikt nie wchodzi do lawy, ale Kocimiętka odrzuca potwory o dwa pola. Jeśli za nimi jest lawa: bul.',water:'Żeby przejść przez wodę, potrzebujesz kaloszy. Potwory wrzucone do wody są ogłuszone.',
+Object.assign(TIP,{glass:'Pani Zwierciadło bije o 1 mocniej, póki żyje jakiś błędny ognik, a zielony leczący ognik ją łata: najpierw złap ogniki. Pomaga jej też jedno z twoich odbić: powtarza twoje kroki. Lustrzana tarcza zmniejsza o połowę czary, ale miotła i Wąsik trafiają ją w pełni.',knot:'Uderz skarpetkowego węża za 3 lub więcej, a zawiąże się na supeł na jedną turę.',fly:'Burzowe chmurki i latające książki latają nad lawą i wodą. Kocimiętka ich tam nie utopi, ale miotła wciąż je dosięgnie.',kettletired:'Sir Czajnik łapie oddech. Przez 2 tury nie ma tarczy: uderz teraz!',fluffsplit:'Każdy Kłębek Kurzu rozpada się na dwa małe. Mają tylko 1 zdrowia: jeden cios miotłą na każdego. Miotełka z piór usuwa je wszystkie naraz.',lava:'Nikt nie wchodzi do lawy, ale Kocimiętka odrzuca potwory o dwa pola. Jeśli za nimi jest lawa: bul.',water:'Żeby przejść przez wodę, potrzebujesz kaloszy. Potwory wrzucone do wody są ogłuszone.',
   bomb:'Wejdź w bombę, żeby ją odbić i zapalić. Wybucha po twoim następnym ruchu i rani wszystkich w pobliżu, ciebie też. Płomień zapala bomby obok celu.',
   nap:'Wąsik czasem zasypia tam, gdzie stoi. Śpiąc, nie walczy i się nie rusza. Niczego nie żałuje.',
   aim:'Czerwone pola to ostrzeżenie. Cokolwiek stoi na nich po twoim następnym ruchu, dostaje cios. Zejdź z nich albo atakuj i przyjmij obrażenia.',
@@ -190,7 +201,7 @@ put(MEM,[['Liścik od Grymasa','Do bossa przykleiła się etykieta od dżemu, z 
 Object.assign(TROPHY,{baron:'Baron Szafiński zamyka się ze skrzypnięciem i westchnieniem. W środku, na aksamitnej poduszce, leży Legendarna Zaginiona Skarpetka. Oddaje ci ją w miniaturowej szafie. „Zwróć ją Nanie. Z wyrazami szacunku.”',slime_king:'Król Trzęsibrzuch upuszcza malutką koronę i przyjaznego glucika. Glucik wraca z tobą do domu w słoiku po dżemie.',spider_queen:'Królowa Silka daje ci zasłonę, „w zamian za te, po których deptałaś”. Jest piękna. I odrobinę się klei.',skeleton_king:'Król Kościotrzask oddaje kapcie Nany. „Niech je sobie weźmie. Uwierają.”',patchwork:'Profesor Łatka kurczy się z powrotem do małego, lekko przypalonego misia. Zabierasz go do domu. Chyba mu ulżyło.',
   mother_fluff:'Matka Kłębuszka kurczy się do małej, zaspanej kulki kurzu z kokardą. „No dobrze. Zamieszkam pod WASZYM stołem. Tam nikt nie zamiata.” Wraca z tobą do domu w kieszeni.',
   lady_grey:'Lady Earl Grey wreszcie stygnie. „Może rodzinny stół by mi odpowiadał” – mówi. Sir Czajnik zgłasza się do gotowania wody. Oboje wracają z tobą do domu.'});
-Object.assign(BOSSTALK,{looking_glass:['Wysokie złote lustro obraca się w twoją stronę. „Lustereczko, powiedz przecie…” – zaczyna Pani Zwierciadło. „Ach, nieważne. To oczywiste, że ja.”','„Przecież ty nawet nie jesteś osobą” – mówisz.','„Zazdrość, kochanie, jest okropnie nietwarzowa.” Wokół jej ramy zbierają się dwa błędne ogniki i jeden mały, zielony.'],
+Object.assign(BOSSTALK,{looking_glass:['Wysokie złote lustro obraca się w twoją stronę. „Lustereczko, powiedz przecie…” – zaczyna Pani Zwierciadło. „Ach, nieważne. To oczywiste, że ja.”','„Przecież ty nawet nie jesteś osobą” – mówisz.','„Zazdrość, kochanie, jest okropnie nietwarzowa.” Na jej ramie siadają dwa ogniki, niebieski i zielony. Z lustra wychodzi twoje odbicie i macha.'],
   baron:['Na końcu sali skrzypi ogromna stara szafa. Błyska monokl. „Każda zaginiona skarpetka należy do mnie!” – grzmi Baron Szafiński.','„Nawet wełniane skarpety Nany?” – pytasz.','„ZWŁASZCZA te.” Wąsik dostrzega na górnej półce podejrzanie znajomą skarpetkę.'],
   slime_king:['„STAĆ!” woła Król Trzęsibrzuch. „Pokłoń się władcy Lepkiego Królestwa!”','„To słoik po dżemie” – mówisz.','„To KRÓLEWSKI słoik.” Za nim mały glut imieniem Kevin kiwa głową bardzo poważnie.'],
   spider_queen:['„Wiesz, ile czasu robiłam te zasłony?” pyta Królowa Silka.','„Są bardzo ładne” – mówisz.','„Dziękuję. Zaatakuję cię odrobinę mniej entuzjastycznie.”'],
@@ -229,7 +240,7 @@ Object.assign(EV,{merchant:['Pim, wędrowny kupiec','„Lokalizacja, lokalizacja
   wizard:['Bartłomiej Prawie Mądry','„Ach! Właśnie sprzątałem.” Wcale nie sprząta. Zasnął na stercie magicznych rzeczy. „Weź jedną. Jedną! Jestem hojny, ale to nie sklep.”'],
   ghost:['Gerald, duch','„Uuu” – mówi Gerald. „Przepraszam. Nawyk. Wynajmowałem kiedyś pokój na górze. Twoja Nana wciąż wisi mi słoik śliwkowego.” Chętnie pomoże. Jego pomoc jest trochę chłodna.'],
   raven:['Pani Pióro, kruczyca','Mierzy cię wzrokiem od stóp do głów i notuje coś w malutkim notesiku. Masz wrażenie, że to ocena w skali od jednego do dziesięciu.'],
-  knight:['Zagubiony rycerz','Bardzo mały rycerz w bardzo dużej zbroi trzyma mapę do góry nogami. „Nie lękaj się, młoda wiedźmo! Wiem dokładnie, gdzie jesteśmy.” Nie wie.'],
+  knight:['Zagubiony rycerz','Bardzo mały rycerz w bardzo dużej zbroi trzyma mapę do góry nogami. „Nie lękaj się, młoda wiedźmo! Wiem dokładnie, gdzie jesteśmy.” Nie wie. U pasa ma otwieracz do konserw, żeby wyjść ze zbroi.'],
   bard:['Rózia Bardka','Wesoła pani w zielonym kapeluszu z piórem stroi lutnię. „Piszę piosenki o tutejszych bossach. Nie znoszą ich. Chcesz jedną?”'],
   fortune:['Madame Opaline','Starsza pani w fioletowym szalu wpatruje się w kryształową kulę. „Widzę... kota. Czarnego kota. Stoi za tobą.” Stoi.'],
   smith:['Bjorn Kowal','Duży brodaty mężczyzna w skórzanym fartuchu. W jednej ręce młot, w drugiej druty. „Miotły albo robótki. W obu jestem dobry.”'],
@@ -249,7 +260,7 @@ Object.assign(OPT,{trinket:o=>[T[o.t][0],o.knit?`Zrobione dla ciebie na drutach:
   gamble:o=>['fortune_act','Zapłać za wróżbę',o.done?(o.got==='skill'?`Kula pokazuje ci zaklęcie. Uczysz się: <b>${BN[o.s2][1]}</b>.`:GOT[o.got]):'Eliksir, ryba, 15 monet albo nowa umiejętność. Nikt nie wie co, a już najmniej Madame Opaline.'],
   sharpen:()=>['smith_act','Naostrz miotłę','+1 obrażenie miotły do końca tej wyprawy. „Włosie ze stali. No, z włosia. Ale ostre.”'],
   study:o=>['tortoise',`Uczcie się razem: ${BN[o.s[0]][1]}`,`${tag(o.s[0])}${btext(o.s[0])}. Trwa to tak długo, że Wąsik przesypia pierwsze 6 tur następnego piętra.`],
-  nap:()=>['tortoise_act','Utnij sobie z nim drzemkę','Odzyskujesz całe zdrowie. Wąsik się dołącza: wasza więź rośnie o 2.']});
+  nap:()=>['tortoise_act','Utnij sobie z nim drzemkę','Budzisz się w lepszej formie: 2 zdrowia więcej do końca tej próby. Wąsik się dołącza: wasza więź rośnie o 2.']});
 Object.assign(END,{little:['Dobra Wiedźma',['Nie walczysz z Grymasem. Siadasz obok niego na podłodze, tak jak Mama siada przy tobie, kiedy jest ci smutno, i czekasz.',
   'Po chwili przestaje migotać. „Nikt nigdy na mnie nie czeka” – mówi bardzo cicho. Wyciągasz rękę. „Chodź na górę. Jest herbata, jest ciasto i nikt cię nie zamknie w słoiku.”',
   'Na górze Nana patrzy na niego tylko raz i dostawia talerzyk. Mama wzdycha i przynosi czwartą poduszkę. Grymas je pierwsze ciasto od pięćdziesięciu lat i podpala tylko jedną serwetkę. Wąsik pozwala mu siedzieć na krześle obok swojego. Tylko ten jeden raz. Codziennie.']],
@@ -263,7 +274,7 @@ Object.assign(END,{little:['Dobra Wiedźma',['Nie walczysz z Grymasem. Siadasz o
   'Wąsik mija cię, siada przed Grymasem i długo mu się przygląda. Potem dotyka nosem jego nosa. Iskra, mruczenie i na podłodze siedzi mały fioletowy kotek o świecących oczach, bardzo zdziwiony, że ma łapy.',
   '„Kot wiedźmy ma dziewięć żyć po to, żeby mógł je oddawać” – szepcze Nana. „Tylko komuś, kogo sam wybrał.” Na górze nastawia się czajnik i cała rodzina ściska się przy stole, z nowym małym kotem pośrodku. Wąsik ma teraz młodszego brata. Udaje, że go to nie obchodzi, i co wieczór myje kotkowi uszy.']]});
 
-const SHORT={socks:'Skarpety',boots:'Kalosze',slippers:'Kapcie',bell:'Dzwonek',cosy:'Czapka',cheese:'Ser',glasses:'Okulary',letter:'List',watch:'Zegarek',globe:'Kula',cocoa:'Kakao',turnip:'Różdżka'};
+const SHORT={socks:'Skarpety',boots:'Kalosze',slippers:'Kapcie',bell:'Dzwonek',cosy:'Czapka',cheese:'Ser',glasses:'Okulary',letter:'List',watch:'Zegarek',globe:'Kula',cocoa:'Kakao',turnip:'Różdżka',opener:'Otwieracz',mitts:'Rękawice',duster:'Miotełka'};
 Object.assign(L,{
   help:'Jak grać',helpShort:'Pomoc',other:'English',otherAria:'Switch the game to English (zmień język na angielski)',
   snd:['Cisza','Dźwięki','Muzyka'],sndAria:['Dźwięk wyłączony','Same dźwięki, bez muzyki','Muzyka i dźwięki'],
@@ -308,7 +319,7 @@ Object.assign(L,{
   emptySpot:'Puste miejsce',forEnd:'Na coś z samego dna piwnicy.',forBoss:'Czeka na bossa.',
   fireT:'Przy kominku',fireSub:'Tu rodzina opowiada historie. Nowe pojawiają się, gdy znajdujesz kolejne strony Księgi.',moreStories:'Więcej historii, gdy znajdziesz więcej stron.',
   tableT:'Kuchenny stół',tableSub:'Herbata, ciasteczka i tablica obwieszona listami Mamy.',notice:'Tablica',
-  noticeText:(m,seen)=>`Najgłębsze piętro: <b>${m.best}</b> z 9. Ile razy Wąsik przyniósł cię do domu: <b>${m.deaths}</b>. Złapany Grymas: <b>${m.wins}</b> ${m.wins===1?'raz':'razy'}.<br>Odwiedzone pokoje piwnicy: <b>${seen} z 20</b>. Strony Księgi: <b>${m.pages||0} z ${DIARY}</b>.${m.lastDaily?`<br>Codzienna piwnica: najlepiej ${m.dailyBest>9?'złapany Grymas':'piętro '+m.dailyBest}, seria ${m.streak||0}.`:''}`,
+  noticeText:(m,seen)=>`Najgłębsze piętro: <b>${m.best}</b> z 9. Ile razy Wąsik przyniósł cię do domu: <b>${m.deaths}</b>. Złapany Grymas: <b>${m.wins}</b> ${m.wins===1?'raz':'razy'}.<br>Odwiedzone pokoje piwnicy: <b>${seen} z ${Object.keys(ROOMS).length}</b>. Strony Księgi: <b>${m.pages||0} z ${DIARY}</b>.${m.lastDaily?`<br>Codzienna piwnica: najlepiej ${m.dailyBest>9?'złapany Grymas':'piętro '+m.dailyBest}, seria ${m.streak||0}.`:''}`,
   endings:'Zakończenia',endingsHint:'Łagodna magia, potężna magia albo trochę obu: uroki i klątwy, które wybierasz, decydują o zakończeniu.',
   doorT:'Drzwi do piwnicy',doorSub:'Drzwi nie są zamknięte. Nigdy nie były. To jakoś jeszcze gorzej.',
   doorInfo:'Za każdym razem, gdy ktoś je otwiera, piwnica się przestawia: dziewięć pięter, pięć pokoi do zwiedzenia, trzech bossów i Grymas na samym dnie.',
@@ -339,7 +350,7 @@ ${li('elis_walk','<b>Tury.</b> Najpierw ty, potem Wąsik, potem potwory. Nic si�
 ${li('grimble','<b>Czerwone pola.</b> Dostaną cios zaraz po twoim następnym ruchu. Zejdź z nich.')}
 ${li('cat_walk','<b>Wąsik.</b> Chodzi i walczy sam. Ikonka nad jego głową pokazuje, co kombinuje.')}
 ${li('purple_flame','<b>Zaklęcia (1, 2, 3).</b> Płomień, Zamiana i Kocimiętka. Po rzuceniu zaklęcie potrzebuje kilku tur, żeby się naładować.')}`,
-  more:[['Piwnica',li=>`${li('jam_jar','<b>Pokoje.</b> Piwnica za każdym razem się przestawia. Każda wyprawa odwiedza 9 z 20 pokoi, każdy z własnymi sztuczkami.')}
+  more:[['Piwnica',li=>`${li('jam_jar','<b>Pokoje.</b> Piwnica za każdym razem się przestawia. Każda wyprawa odwiedza 9 z ${Object.keys(ROOMS).length} pokoi, każdy z własnymi sztuczkami.')}
 ${li('tile_lava','<b>Lawa.</b> Nikt do niej nie wchodzi. Potwory do niej wrzucone spalają się. Bossowie są za ciężcy, żeby ich odrzucić.')}
 ${li('tile_water','<b>Woda.</b> Nikt jej nie przejdzie bez kaloszy. Potwory do niej wrzucone są ogłuszone.')}
 ${li('kevin','<b>Dżem.</b> Klei się. Potwory, które w niego wejdą albo zostaną w niego wrzucone, grzęzną. Ty nie.')}
@@ -405,8 +416,13 @@ Object.assign(TIP,{soap:'Mydło jest śliskie: wejdź na nie, a prześlizgniesz 
   chute:'Dwa zsypy na pranie są połączone: wejdź do jednego, a wyjdziesz drugim. Odrzucone do zsypu potwory też.',
   belt:'Taśmy co turę przesuwają o jedno pole, w stronę strzałek, każdego, kto na nich stoi w miejscu. Przejść po nich można bez problemu. Potwory też jadą, nawet na gorące blachy.',
   toy:'Wejdź w klocek, żeby go pchnąć. Zasypuje lawę albo wodę, trafia potwora za 3, a jeśli nie ma gdzie się przesunąć, przewraca się.',
-  owl:'Mieszka tu Pani Huhu, bibliotekarka. Wejdź w nią, żeby porozmawiać. Gdzieś na tym piętrze leży jej przetrzymana książka.',
-  agatha:'Mieszka tu prababcia Agata. Wejdź w nią, żeby porozmawiać. Przydałoby się jej trochę więcej światła.',
+  owl:'Mieszka tu Pani Huhu, bibliotekarka. Wejdź w nią, żeby porozmawiać. Gdzieś na tym piętrze leży jej przetrzymana książka. Oddaj ją, a uciszy wszystkie inne.',
+  agatha:'Mieszka tu prababcia Agata. Wejdź w nią, żeby porozmawiać. Przydałoby się jej trochę więcej światła. Robi też swetry dla pająków, a one jej słuchają.',
+  alarm_clock:'Liczba nad budzikiem to odliczanie. Gdy zadzwoni, wszystkie inne potwory zaczną się spieszyć. Każdy cios sprawia, że liczy od nowa od 5.',
+  sheep:'Owca nie rani, ale liczy. Przy trzech zasypiasz i tracisz turę. Pokonaj owcę, a liczenie zacznie się od początku.',
+  cupcake:'Mała tarcza nad potworem znaczy, że chroni go związek babeczek: każdy cios zadaje o 1 mniej. Rozdziel ich Kocimiętką albo najpierw pokonaj babeczkę.',
+  armored_spider:'Sweter odejmuje 2 od każdego ciosu. Wełna się pali: jeden Płomień i po swetrze.',
+  flying_book:'Latająca książka gryzie raz, a potem przez 2 tury trzyma się z daleka. Papier się pali: Płomień zadaje książkom o 1 więcej.',
   hedgehog:'Jeże co drugą turę zwijają się w kulkę i wtedy nic ich nie rani. Uderz, kiedy się rozwiną. Kocimiętka i tak je odrzuca.',
   goldmouse:'Złote myszy nigdy nie walczą. Uciekają, a po 10 turach wracają do domu. Wąsik uwielbia je gonić.'});
 Object.assign(L,{lookWall:'<b>Ściana.</b> Nikt przez nią nie przejdzie.',lookProp:'<b>Mebel.</b> Stoi na drodze: nikt przez niego nie przejdzie.',lookFloor:'<b>Podłoga.</b> Możesz tu wejść.',

@@ -1,4 +1,4 @@
-"""The ten classic monsters and the bones, redrawn in code so they match the household monsters:
+"""Seven classic monsters and the bones, redrawn in code so they match the household monsters:
 a face with a mood, one cosy detail each, shaded from the top left, dark outline. They face right.
 
     python tools/drawn.py    # draws these too (after tools/sprites.py); then python tools/build.py --atlas
@@ -85,41 +85,6 @@ def spider():
     return c
 
 
-def mushroom():
-    c = Canvas(32)
-    stem = c.poly([(11, 19), (21, 19), (22.5, 30.5), (9.5, 30.5)])
-    c.shade(stem, ["#fff2d8", "#efd8b0", "#d6b88a"], 11, 19, 12)
-    cap = (c.ellipse(16, 18, 12.5, 9) & (c.y < 20.5))
-    c.shade(cap, ["#c8f29a", "#8fd65a", "#5fae3e", "#3f8a2e"], 9, 10, 16)
-    c.fill(c.ellipse(10, 14, 2.4, 1.8) | c.ellipse(17, 11.5, 2, 1.6) | c.ellipse(22.5, 15.5, 2.2, 1.7) | c.ellipse(14, 18, 1.4, 1.2), "#f2ffd8")
-    c.fill(c.poly([(6, 19.6), (26, 19.6), (26, 21), (6, 21)]) & cap.copy().__or__(c.ellipse(16, 20, 12, 1.4)), "#2f6e26")
-    # sleepy eyes, pink cheeks and a nose that is about to sneeze
-    for ex in (13, 19):
-        c.fill(c.ellipse(ex, 24, 1.6, 1) & (c.y > 24), "#3a2618")
-    c.fill(c.ellipse(11, 26.5, 1.4, .9) | c.ellipse(21, 26.5, 1.4, .9), "#f2a0a0")
-    c.fill(c.ellipse(16, 27.5, 1.3, 1.2), "#3a2618")
-    c.outline("#1e2a14")
-    c.fill(c.ellipse(26.5, 24, .8, .8) | c.ellipse(28.5, 22, .6, .6) | c.ellipse(27.8, 26.4, .5, .5), "#d8ff9a")  # a few spores
-    return c
-
-
-def rat():
-    c = Canvas(32)
-    fur = ["#9a8a8a", "#76666e", "#5a4c56", "#3e3440"]
-    c.fill(c.line(5, 26, 2, 21, 1.6) | c.line(2, 21, 3, 15, 1.4), "#d88a9a")             # long tail
-    c.shade(c.ellipse(13, 22.5, 9.5, 7.5) | c.ellipse(22, 20, 6, 5.5) | c.poly([(25, 17), (31, 21.5), (25, 24)]), fur, 11, 15, 19)
-    c.fill(c.ellipse(17.5, 14.5, 3.5, 3.8), "#76666e")
-    c.fill(c.ellipse(17.5, 14.5, 2, 2.3), "#d88a9a")                                      # ear
-    c.fill(c.ellipse(12, 25, 6, 3.5), "#a89aa0")                                           # paler belly
-    c.fill(c.ellipse(30.5, 21.5, 1.3, 1.2), "#e0607e")                                     # nose
-    c.fill(c.poly([(26.5, 24), (28.5, 24), (28.5, 26.5), (26.5, 26.5)]), "#fff2d8")         # buck teeth
-    eye(c, 23.5, 19.5, 2, .6)
-    c.fill(c.line(21, 16.6, 25.5, 17.6, 1.2), "#2a1e2a")                                   # a grumpy eyebrow
-    c.fill(c.ellipse(9, 30, 2.4, 1.1) | c.ellipse(19, 30, 2.4, 1.1), "#d88a9a")
-    c.outline("#1e141e")
-    return c
-
-
 BONE = ["#fffbe8", "#efe4c4", "#d6c8a0", "#b8a67c"]
 
 
@@ -160,45 +125,6 @@ def bones():
     return c
 
 
-def book():
-    c = Canvas(32)
-    pages_low = c.poly([(6, 22), (27, 22), (27, 27), (6, 27)])
-    cover_low = c.poly([(5, 27), (28, 27), (28, 30.5), (5, 30.5)])
-    cover_up = c.poly([(5, 19), (6, 9), (28, 10.5), (27, 14)])                             # the lid, open like a jaw
-    c.fill(c.poly([(6, 18), (27, 13.5), (27, 22.5), (6, 22.5)]), "#3a0f1a")                 # inside the mouth
-    c.fill(c.poly([(6, 17.5), (27, 13.5), (27, 15.5), (6, 19.5)]), "#fff2d8")               # upper pages
-    c.fill(pages_low, "#fff2d8")
-    c.fill(pages_low & (c.y > 25.5), "#e6d4b0")
-    for x in (11, 15, 19, 23):                                                              # page-teeth
-        top = 15.5 + (27 - x) * 4 / 21
-        c.fill(c.poly([(x - 1.5, top - .5), (x + 1.5, top - 1), (x, top + 2.2)]), "#fffbe8")
-        c.fill(c.poly([(x + 2 - 1.5, 22), (x + 2 + 1.5, 22), (x + 2, 19.6)]), "#fffbe8")
-    c.fill(c.ellipse(13, 21.5, 3, 1.3) & (c.y < 22.2), "#e05a8a")                          # a bookmark for a tongue
-    red = ["#ff8a7a", "#e04848", "#b82a3a", "#8a1a2a"]
-    c.shade(cover_up, red, 8, 10, 22)
-    c.shade(cover_low, red, 6, 26, 22)
-    c.fill(c.line(5.6, 18, 6.5, 10, 1.2) | c.line(5.5, 27.5, 5.5, 30, 1.2), "#ffd75e")     # gold spine
-    c.fill(c.line(9, 11.5, 25, 12.6, 1) | c.line(9, 28.8, 26, 28.8, 1), "#ffd75e")         # gold edging
-    c.fill(c.ellipse(15, 13.6, 2.6, 2), "#fff2d8")                                          # one eye on the cover
-    c.fill(c.ellipse(15.8, 13.8, 1.2, 1.4), "#1a0f1a")
-    c.outline("#2a0a14")
-    return c
-
-
-def wisp():
-    c = Canvas(32)
-    flame = c.ellipse(16, 21, 7.5, 7) | c.poly([(10, 18), (16, 2), (22, 18)]) | c.poly([(19, 15), (25, 7), (23, 18)]) | c.poly([(9, 18), (7, 9), (13, 16)])
-    d = np.hypot(c.x - 16, (c.y - 22) * 1.1)
-    for r, col in ((99, "#2a5ab8"), (8.5, "#3a8ae8"), (6.5, "#6ac0ff"), (4, "#bfeaff")):
-        c.px[flame & (d <= r)] = np.array([int(col[i:i + 2], 16) for i in (1, 3, 5)] + [255], np.uint8)
-    eye(c, 13.3, 21, 1.6, .4)
-    eye(c, 18.7, 21, 1.6, .4)
-    c.fill(c.ellipse(16, 24.5, 1.6, 1.2), "#1a2a5a")                                        # a small "oh"
-    c.outline("#101c48")
-    c.fill(c.ellipse(9, 29, .8, .8) | c.ellipse(23, 28, .9, .9) | c.ellipse(16, 30.5, .6, .6), "#8fd8ff")  # sparks
-    return c
-
-
 def armored():
     c = Canvas(32)
     legs(c, 15, 21, 14, "#4a3248", 1.2)
@@ -220,8 +146,7 @@ def armored():
     return c
 
 
-ALL = {"mouse": mouse, "green_slime": slime, "small_bat": bat, "red_spider": spider, "green_mushroom": mushroom,
-       "giant_rat": rat, "skeleton": skeleton, "skeleton_bones": bones, "mimic_book": book, "will_o_wisp": wisp,
+ALL = {"mouse": mouse, "green_slime": slime, "small_bat": bat, "red_spider": spider, "skeleton": skeleton, "skeleton_bones": bones,
        "armored_spider": armored}
 
 def save_all():

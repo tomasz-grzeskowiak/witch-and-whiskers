@@ -88,7 +88,7 @@ for name, (pre, js, (w, h)) in shots.items():
     print('wrote', png.relative_to(root))
 
 # the rooms picture: eight boards with their names, laid out in a page with the game's fonts
-names = {k: v.replace("\\'", "'") for k, v in re.findall(r"^([a-z]+):\{n:'((?:[^'\\]|\\.)*)'", (root / 'src/ui.js').read_text(encoding='utf-8'), re.M)}
+names = {k: v[1:-1].replace("\\'", "'") for k, v in re.findall(r"""^ +([a-z]+): \{\n +n: ('(?:[^'\\]|\\.)*'|"[^"]*"),""", (root / 'src/ui.js').read_text(encoding='utf-8'), re.M)}
 cards = ''.join(f'<figure><img src="{(tmp / ("room-" + k + ".png")).as_uri()}"><figcaption><b>{names.get(k, k)}</b>{t}</figcaption></figure>' for k, t in ROOMSHOT)
 page = tmp / 'rooms.html'
 page.write_text(f'''<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@600&family=Atkinson+Hyperlegible&display=swap">

@@ -52,7 +52,7 @@ def build():
     frames = json.dumps(json.loads(read(ASSETS / "atlas.json")), separators=(",", ":"))
     kitchen = base64.b64encode((ASSETS / "kitchen.webp").read_bytes()).decode()
     # the Polish words (src/pl.js) go inside the UI block, where they can reach its word tables
-    ui = (read(SRC / "ui.js").replace("/*PL*/", read(SRC / "pl.js")).replace("/*ATLAS*/", "data:image/png;base64," + png).replace("/*FRAMES*/null", frames)
+    ui = (read(SRC / "ui.js").replace("/*PL*/", read(SRC / "pl.js")).replace("/*ATLAS*/", "data:image/png;base64," + png).replace("/*FRAMES*/ null", frames)
           .replace("/*KITCHEN*/", "data:image/webp;base64," + kitchen))
     page = read(SRC / "index.html").replace("/*ENGINE*/", read(SRC / "engine.js")).replace("/*UI*/", ui)
     out = ROOT / "dist" / "index.html"

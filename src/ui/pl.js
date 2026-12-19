@@ -1,6 +1,5 @@
-// Polish words. tools/build.py puts this file inside the UI block of src/ui.js (where /*PL*/ is), so it can reach the
-// English word tables there and replace them when the player picks Polish. Only words live here: the rules are in
-// engine.js and the drawing in ui.js. A key missing here simply stays in English.
+// Polish words. They replace the tables of words.js, story.js and kitchen.js when the player picks Polish.
+// Only words live here. A key missing here simply stays in English.
 if (PLL) {
   document.title = 'Witch & Whiskers: Dziewięć żyć pod podłogą';
   const put = (a, b) => a.splice(0, a.length, ...b),

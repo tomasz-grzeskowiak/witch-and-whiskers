@@ -1,6 +1,7 @@
 // Plays many games without drawing anything, to check the balance.
 //   node tools/bot.js [cat] [seed] [style] [players]
 //   cat: hunter, thief, lazy or "" for a mix; style: charm, hex or "" for random picks
+//   JSON=1 node tools/bot.js  prints the raw counts instead of the report
 //   DAILY=1 node tools/bot.js  plays one Daily Cellar per player instead (no upgrades, one attempt)
 // One player keeps dying and buying upgrades until the first win.
 const PLAYERS = +process.argv[5] || 150;
@@ -215,6 +216,13 @@ for (let i = 0; i < PLAYERS; i++) {
   }
   bonds.push(m.bond);
   wd.push(won ? m.deaths : 99);
+}
+// the raw counts, for tools/balance_chart.js
+if (process.env.JSON) {
+  const bosses = Object.fromEntries(Object.entries(byBoss).map(([k, o]) => [k, { won: o.won.length, lost: o.lost }]));
+  bosses.grimble = { won: wd.filter(n => n < 99).length, lost: deathF[9] || 0 };
+  console.log(JSON.stringify({ deaths: wd, bosses }));
+  process.exit(0);
 }
 const q = (a, p) => a.slice().sort((x, y) => x - y)[Math.floor(a.length * p)];
 const won = wd.filter(n => n < 99).length;

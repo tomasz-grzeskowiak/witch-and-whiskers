@@ -13,6 +13,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SRC, ASSETS = ROOT / "src", ROOT / "assets"
 WIDTH = 320
+# The files of src/ui, joined in this order into one block. pl.js comes after every table of words it replaces.
+UI = ["state", "sprites", "words", "story", "sound", "board", "panel", "kitchen", "screens", "pl", "input"]
 
 
 def rebuild_atlas():
@@ -51,9 +53,15 @@ def build():
     png = base64.b64encode((ASSETS / "atlas.png").read_bytes()).decode()
     frames = json.dumps(json.loads(read(ASSETS / "atlas.json")), separators=(",", ":"))
     kitchen = base64.b64encode((ASSETS / "kitchen.webp").read_bytes()).decode()
-    # the Polish words (src/pl.js) go inside the UI block, where they can reach its word tables
-    ui = (read(SRC / "ui.js").replace("/*PL*/", read(SRC / "pl.js")).replace("/*ATLAS*/", "data:image/png;base64," + png).replace("/*FRAMES*/ null", frames)
-          .replace("/*KITCHEN*/", "data:image/webp;base64," + kitchen))
+    ui = "{\n" + "\n".join(read(SRC / "ui" / f"{name}.js") for name in UI) + "}\n"
+    for mark, value in {
+        "/*ATLAS*/": "data:image/png;base64," + png,
+        "/*FRAMES*/ null": frames,
+        "/*KITCHEN*/": "data:image/webp;base64," + kitchen,
+    }.items():
+        if ui.count(mark) != 1:
+            sys.exit(f"{mark} should be in src/ui exactly once")
+        ui = ui.replace(mark, value)
     page = read(SRC / "index.html").replace("/*ENGINE*/", read(SRC / "engine.js")).replace("/*UI*/", ui)
     out = ROOT / "dist" / "index.html"
     out.parent.mkdir(exist_ok=True)

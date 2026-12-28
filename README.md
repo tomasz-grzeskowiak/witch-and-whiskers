@@ -197,16 +197,16 @@ Open `dist/index.html#dev` to get a `DEV` object in the browser console (`DEV.G`
 | Colours of the page | `:root` in `src/index.html` |
 | The tune | `TUNE` and `BASS` in `src/ui/sound.js` |
 
+## License
+
+The code is under the [MIT License](LICENSE).
+
 ## Credits
 
 *For Elżbietka, my niece and goddaughter: the real little witch.*
 
-Made by Tomasz Grześkowiak: the idea, the story and characters, the game design and the development, built with AI-assisted coding. Most sprites and the kitchen picture started as AI-generated art that `tools/sprites.py` turns into 32 x 32 (or 48 x 48) pixel art; the broom, Grimble, Professor Patchwork, the snapdragon and the ten classic monsters are drawn in code. Fonts: Pixelify Sans and Atkinson Hyperlegible, loaded from Google Fonts. The music box tune is generated in code with the Web Audio API.
+**Author: Tomasz Grześkowiak** · [Portfolio](https://tomasz-grzeskowiak.github.io/) ([this project in my portfolio](https://tomasz-grzeskowiak.github.io/#/project/witch-and-whiskers)) · [LinkedIn](https://www.linkedin.com/in/tomasz-grzeskowiak)<br>The idea, the story and characters, the game design and the code, with AI support in coding and in making the graphics.
 
-## Author
-
-Tomasz Grześkowiak · [Portfolio](https://tomasz-grzeskowiak.github.io/) ([this project in my portfolio](https://tomasz-grzeskowiak.github.io/#/project/witch-and-whiskers)) · [LinkedIn](https://www.linkedin.com/in/tomasz-grzeskowiak)
-
-## License
-
-The code is under the [MIT License](LICENSE).
+- **Graphics:** most sprites and the kitchen picture started as AI-generated art that `tools/sprites.py` turns into 32 x 32 (or 48 x 48) pixel art; the broom, Grimble, Professor Patchwork, the snapdragon and the ten classic monsters are drawn in code.
+- **Fonts:** Pixelify Sans and Atkinson Hyperlegible, loaded from Google Fonts.
+- **Music:** the music box tune is generated in code with the Web Audio API.
